@@ -143,7 +143,7 @@ export class ConflictExpansion {
     colony.blockades.push({attacker: attacker.id, target: target.id});
     attacker.conflictData.blockades++;
     attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
-    const free = attacker.tableau.corporations().some((corp) => corp.name === CardName.CORSAIR_LOGISTICS) && attacker.conflictData.blockades === 1;
+    const free = attacker.tableau.has(CardName.CORSAIR_LOGISTICS) && attacker.conflictData.blockades === 1;
     if (!free) {
       this.addHostility(attacker, RAID_HOSTILITY, {log: true});
     }
