@@ -89,5 +89,9 @@
   "+3 attack": "+3 Angriff",
   "+1 attack": "+1 Angriff",
   "Liberation Front": "Befreiungsfront",
-  "Remove an occupation marker from one of your cities and gain 2 troops.": "Entferne eine Besetzungsmarke von einer deiner Städte und erhalte 2 Truppen."
+  "Remove an occupation marker from one of your cities and gain 2 troops.": "Entferne eine Besetzungsmarke von einer deiner Städte und erhalte 2 Truppen.",
+  "Spy Satellite": "Spionagesatellit",
+  "Use an opponent's blue card action. That opponent gains 2 M€.": "Nutze die Aktion einer blauen Karte eines Gegners. Dieser Gegner erhält 2 M€.",
+  "Select action of an opponent to use": "Wähle die Aktion eines Gegners zum Nutzen",
+  "opponent": "Gegner"
 }
