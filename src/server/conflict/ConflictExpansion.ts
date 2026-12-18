@@ -143,12 +143,13 @@ export class ConflictExpansion {
   }
 
   /**
-   * True if `target` has a colony on `colony` and is not yet blockaded there.
+   * True if `target` has a colony on `colony`, is not yet blockaded there and doesn't have Blockade Runner.
    *
    * Colonies that cost their owners something, like Titania, can't be blockaded.
    */
   public static isBlockadeTarget(target: IPlayer, colony: IColony): boolean {
-    return colony.metadata.colony.type !== ColonyBenefit.LOSE_RESOURCES &&
+    return !target.tableau.has(CardName.BLOCKADE_RUNNER) &&
+      colony.metadata.colony.type !== ColonyBenefit.LOSE_RESOURCES &&
       colony.colonies.includes(target.id) &&
       colony.blockades.every((blockade) => blockade.target !== target.id);
   }

@@ -1095,6 +1095,8 @@ export enum CardName {
   DRONE_CARRIER = 'Drone Carrier',
   PRIVATEER_FLEET = 'Privateer Fleet',
   NEUTRALITY_PACT = 'Neutrality Pact',
+  BLOCKADE_RUNNER = 'Blockade Runner',
+  COUNTERINTELLIGENCE = 'Counterintelligence',
   VALKYRIE_SECURITY = 'Valkyrie Security',
   BASTION_HOLDINGS = 'Bastion Holdings',
   CORSAIR_LOGISTICS = 'Corsair Logistics',

@@ -14,7 +14,7 @@ describe('CorsairLogistics', () => {
   function setup() {
     const [game, player, player2, player3] = testGame(3, {
       expansions: {colonies: true, conflict: true},
-      customColoniesList: [ColonyName.LUNA, ColonyName.PLUTO, ColonyName.MERCURY, ColonyName.IO, ColonyName.EUROPA, ColonyName.TRITON],
+      customColoniesList: [ColonyName.LUNA, ColonyName.PLUTO, ColonyName.MERCURY, ColonyName.IO, ColonyName.EUROPA],
     });
     const luna = game.colonies.find((c) => c.name === ColonyName.LUNA)!;
     const pluto = game.colonies.find((c) => c.name === ColonyName.PLUTO)!;

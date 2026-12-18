@@ -1,3 +1,4 @@
+import {CardName} from '@/common/cards/CardName';
 import {ESPIONAGE_CARDS} from '@/common/conflict/constants';
 import {inplaceRemove} from '@/common/utils/utils';
 import {IProjectCard} from '@/server/cards/IProjectCard';
@@ -13,7 +14,7 @@ export class EspionageRaid implements IRaidHandler {
   public readonly label = 'Espionage';
 
   public canAffect({target}: RaidRequest): boolean {
-    return target.cardsInHand.length > 0;
+    return target.cardsInHand.length > 0 && !target.tableau.has(CardName.COUNTERINTELLIGENCE);
   }
 
   public applyEffect(request: RaidRequest): PlayerInput | undefined {
