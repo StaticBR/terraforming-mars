@@ -74,13 +74,13 @@ describe('ColoniesFilter', () => {
     expect(selected).not.to.include(ColonyName.DEIMOS);
   });
 
-  it('passes three groups (Official, Community, Pathfinders)', () => {
+  it('passes four groups (Official, Community, Pathfinders, Red Planet Conflict)', () => {
     const wrapper = shallowMount(ColoniesFilter, {
       ...globalConfig,
       props: {expansions: {...DEFAULT_EXPANSIONS, colonies: true}, selected: []},
     });
     const groups: Array<{key: string; label: string}> = findModuleItemFilter(wrapper).props('groups');
-    expect(groups.map((g) => g.label)).to.deep.eq(['Official', 'Community', 'Pathfinders']);
+    expect(groups.map((g) => g.label)).to.deep.eq(['Official', 'Community', 'Pathfinders', 'Red Planet Conflict']);
   });
 
   it('emits colonies-list-changed when ModuleItemFilter emits update:selected', async () => {

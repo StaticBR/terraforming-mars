@@ -31,6 +31,7 @@ import {TileType} from '../../../src/common/TileType';
 import {ErodeSpacesDeferred} from '../underworld/ErodeSpacesDeferred';
 import {CardName} from '../../common/cards/CardName';
 import {GlobalParameter} from '@/common/GlobalParameter';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 import {SelectTradeBlockade} from '@/server/conflict/SelectTradeBlockade';
 
 export abstract class Colony implements IColony {
@@ -415,6 +416,14 @@ export abstract class Colony implements IColony {
       if (mc > 0) {
         player.stock.add(Resource.MEGACREDITS, mc, {log: true});
       }
+      return undefined;
+
+    case ColonyBenefit.GAIN_TROOPS:
+      ConflictExpansion.addTroops(player, quantity, {log: true});
+      return undefined;
+
+    case ColonyBenefit.GAIN_TROOP_PRODUCTION:
+      ConflictExpansion.addTroopProduction(player, quantity, {log: true});
       return undefined;
 
     default:

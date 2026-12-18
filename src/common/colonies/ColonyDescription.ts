@@ -24,4 +24,5 @@ export const COLONY_DESCRIPTIONS = {
   [ColonyName.DEIMOS]: 'Hazards',
   [ColonyName.TERRA]: 'World Government',
   [ColonyName.KUIPER]: 'Asteroids',
+  [ColonyName.DEIMOS_GARRISON]: 'Troops',
 } satisfies Record<ColonyName, string>;

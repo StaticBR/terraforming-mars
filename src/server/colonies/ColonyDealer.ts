@@ -1,7 +1,7 @@
 import {IColony} from './IColony';
 import {ColonyName} from '../../common/colonies/ColonyName';
 import {Random} from '../../common/utils/Random';
-import {ALL_COLONIES_TILES, BASE_COLONIES_TILES, COMMUNITY_COLONIES_TILES, PATHFINDERS_COLONIES_TILES} from './ColonyManifest';
+import {ALL_COLONIES_TILES, BASE_COLONIES_TILES, COMMUNITY_COLONIES_TILES, CONFLICT_COLONIES_TILES, PATHFINDERS_COLONIES_TILES} from './ColonyManifest';
 import {GameOptions} from '../game/GameOptions';
 import {comparing} from '../../common/utils/Ordering';
 import {toName} from '../../common/utils/utils';
@@ -28,6 +28,9 @@ export class ColonyDealer {
     if (gameOptions.expansions.moon && !this.gameOptions.expansions.pathfinders) {
       // Leavitt II isn't built yet but this is pre-emptive
       colonyTiles.filter((c) => c.colonyName !== ColonyName.LEAVITT_II);
+    }
+    if (gameOptions.expansions.conflict) {
+      colonyTiles = colonyTiles.concat(CONFLICT_COLONIES_TILES);
     }
     if (!gameOptions.expansions.venus) {
       colonyTiles = colonyTiles.filter((c) => c.colonyName !== ColonyName.VENUS);

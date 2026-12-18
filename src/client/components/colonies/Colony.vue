@@ -66,6 +66,7 @@
       <div v-if="colony.name === ColonyName.TERRA" class="terra-colony-bonus">
         <div class="resource megacredits">1</div> / 3&nbsp;<span class="tag tag-earth red-outline" style="transform:scale(0.8);margin-top:-4px;"></span>
       </div>
+      <div v-if="metadata.colony.type === ColonyBenefit.GAIN_TROOPS" class="resource troop"></div>
       <span class="colony-background-color">
         <template v-if="colony.name !== ColonyName.TITANIA"><span v-i18n>Bonus</span></template>
         <template v-else><span v-i18n>Colony Fee</span></template>
@@ -76,6 +77,10 @@
       <!-- Bonus for player who trades -->
       <template v-if="metadata.trade.type === ColonyBenefit.GAIN_RESOURCES">
         <div style="margin-left:20px;" class="resource" :class="metadata.trade.resource"></div>
+        <div class="white-x"></div>
+      </template>
+      <template v-if="metadata.trade.type === ColonyBenefit.GAIN_TROOPS">
+        <div style="margin-left:20px;" class="resource troop"></div>
         <div class="white-x"></div>
       </template>
       <template v-if="metadata.trade.type === ColonyBenefit.ADD_RESOURCES_TO_CARD">
