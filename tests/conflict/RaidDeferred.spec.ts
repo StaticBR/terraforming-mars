@@ -2,6 +2,7 @@ import {expect} from 'chai';
 import {CardName} from '@/common/cards/CardName';
 import {Units} from '@/common/Units';
 import {cast} from '@/common/utils/utils';
+import {Game} from '@/server/Game';
 import {IGame} from '@/server/IGame';
 import {RaidDeferred} from '@/server/conflict/RaidDeferred';
 import {OrOptions} from '@/server/inputs/OrOptions';
@@ -159,4 +160,83 @@ describe('RaidDeferred', () => {
       }).deep.eq(run.expected);
     });
   }
+
+  describe('defender response', () => {
+    beforeEach(() => {
+      player2.steel = 3;
+      player2.conflictData.troops = 3;
+    });
+
+    function defenderPrompt(troops: number) {
+      startRaid().cb(troops);
+      runAllActions(game);
+      return cast(player2.popWaitingFor(), SelectAmount);
+    }
+
+    for (const run of [
+      {committed: 2, expected: {steel: 0, hostility: 0, raided: false, defenderTroops: 1}},
+      {committed: 1, expected: {steel: 3, hostility: 1, raided: true, defenderTroops: 2}},
+      {committed: 0, expected: {steel: 3, hostility: 1, raided: true, defenderTroops: 3}},
+    ] as const) {
+      it('commit ' + JSON.stringify(run), () => {
+        const prompt = defenderPrompt(2);
+        expect(prompt.min).eq(0);
+        expect(prompt.max).eq(3);
+        expect(formatMessage(prompt.title)).contains('2 troops would stop it');
+        prompt.cb(run.committed);
+        runAllActions(game);
+        player.popWaitingFor();
+
+        expect(player.conflictData.troops).eq(3);
+        expect({
+          steel: player.steel,
+          hostility: player.conflictData.hostility,
+          raided: player2.conflictData.raided,
+          defenderTroops: player2.conflictData.troops,
+        }).deep.eq(run.expected);
+      });
+    }
+
+    it('logs the final attack and defense', () => {
+      defenderPrompt(2).cb(1);
+      runAllActions(game);
+
+      const entry = game.gameLog.map((log) => formatMessage(log)).find((text) => text.includes(' raided '));
+      expect(entry).contains('Attack 2, Defense 1');
+    });
+
+    it('is not asked when the raid already fails', () => {
+      const selectAmount = startRaid();
+      player2.conflictData.defense = 4;
+      selectAmount.cb(1);
+      runAllActions(game);
+      expect(player2.popWaitingFor()).is.undefined;
+    });
+
+    it('is not asked without troops', () => {
+      player2.conflictData.troops = 0;
+      startRaid().cb(1);
+      runAllActions(game);
+      expect(player2.popWaitingFor()).is.undefined;
+      expect(player.conflictData.hostility).eq(1);
+    });
+
+    it('is mentioned in the attacker prompt', () => {
+      expect(formatMessage(startRaid().title)).contains('has 3 troops');
+    });
+
+    it('reloads to the state before the raid', () => {
+      player.conflictData.nextRaidAttack = 1;
+      const before = JSON.stringify(game.serialize());
+
+      defenderPrompt(2);
+
+      expect(JSON.stringify(game.serialize())).eq(before);
+      const loaded = Game.deserialize(JSON.parse(before));
+      const [attacker, defender] = loaded.players;
+      expect(attacker.conflictData).deep.include({troops: 5, nextRaidAttack: 1, hostility: 0});
+      expect(defender.conflictData).deep.include({troops: 3, raided: false});
+      expect(RaidDeferred.getRaids(attacker)).has.length(1);
+    });
+  });
 });
