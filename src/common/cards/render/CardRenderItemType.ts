@@ -77,6 +77,12 @@ export const CardRenderItemType = {
   CORRUPTION_SHIELD: 'corruptive-block',
   GEOSCAN_ICON: 'geoscan-icon',
   UNDERGROUND_SHELTERS: 'underground-shelters',
+
+  // Red Planet Conflict
+  TROOP: 'troop',
+  DEFENSE: 'defense',
+  HOSTILITY: 'hostility',
+  RAID: 'raid',
 } as const;
 
 export type CardRenderItemType = typeof CardRenderItemType[keyof typeof CardRenderItemType];

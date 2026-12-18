@@ -9,24 +9,24 @@ type Options = {log?: boolean};
 
 const LOG_MESSAGES: Record<Track, {gained: string, lost: string}> = {
   troops: {
-    gained: '${0} gained ${1} troop(s)',
-    lost: '${0} lost ${1} troop(s)',
+    gained: '${0} gained ${1}:r:troop:',
+    lost: '${0} lost ${1}:r:troop:',
   },
   troopProduction: {
-    gained: '${0} gained ${1} troop production',
-    lost: '${0} lost ${1} troop production',
+    gained: '${0} gained ${1}:r:troop: production',
+    lost: '${0} lost ${1}:r:troop: production',
   },
   defense: {
-    gained: '${0} gained ${1} Defense',
-    lost: '${0} lost ${1} Defense',
+    gained: '${0} gained ${1}:r:defense:',
+    lost: '${0} lost ${1}:r:defense:',
   },
   temporaryDefense: {
-    gained: '${0} gained ${1} temporary defense',
-    lost: '${0} lost ${1} temporary defense',
+    gained: '${0} gained ${1} temporary :r:defense:',
+    lost: '${0} lost ${1} temporary :r:defense:',
   },
   hostility: {
-    gained: '${0} gained ${1} Hostility',
-    lost: '${0} lost ${1} Hostility',
+    gained: '${0} gained ${1}:r:hostility:',
+    lost: '${0} lost ${1}:r:hostility:',
   },
 };
 

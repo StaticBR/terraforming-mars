@@ -472,6 +472,22 @@ abstract class Builder<T> {
     return this._appendToRow(item);
   }
 
+  public troops(count: number = 1, options?: ItemOptions) {
+    return this._appendToRow(new CardRenderItem(CardRenderItemType.TROOP, count, options));
+  }
+
+  public defense(count: number = 1, options?: ItemOptions) {
+    return this._appendToRow(new CardRenderItem(CardRenderItemType.DEFENSE, count, options));
+  }
+
+  public hostility(count: number = 1, options?: ItemOptions) {
+    return this._appendToRow(new CardRenderItem(CardRenderItemType.HOSTILITY, count, options));
+  }
+
+  public raid() {
+    return this._appendToRow(new CardRenderItem(CardRenderItemType.RAID));
+  }
+
   public geoscan() {
     const item = new CardRenderItem(CardRenderItemType.GEOSCAN_ICON, 1, {});
     return this._appendToRow(item);
