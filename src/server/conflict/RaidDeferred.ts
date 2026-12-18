@@ -72,11 +72,10 @@ export class RaidDeferred extends DeferredAction {
 
   public execute(): PlayerInput {
     const {attacker, target, space} = this.request;
-    const title = message('${0}: Commit troops against ${1} (Defense ${2})', (b) =>
-      b.string(this.handler.label).player(target).number(Raid.getDefense(target, space)));
+    const title = message('${0}: Commit troops against ${1} (Defense ${2}, ${1} has ${3} troops)', (b) =>
+      b.string(this.handler.label).player(target).number(Raid.getDefense(target, space)).number(target.conflictData.troops));
     return new SelectAmount(title, 'Commit troops', Raid.getTroopsNeeded(this.request), attacker.conflictData.troops)
       .andThen((troops) => {
-        ConflictExpansion.addTroops(attacker, -troops, {log: true});
         this.resolve(troops);
         return undefined;
       });
@@ -86,6 +85,28 @@ export class RaidDeferred extends DeferredAction {
     const {attacker, target, type, space} = this.request;
     const attack = troops + Raid.getAttackBonus(this.request);
     const defense = Raid.getDefense(target, space);
+
+    const margin = RAID_MARGINS[type];
+    const defenderTroops = target.conflictData.troops;
+    if (attack - defense < margin || defenderTroops === 0) {
+      this.conclude(troops, attack, defense);
+      return;
+    }
+    const stopping = attack - margin + 1 - defense;
+    const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3}). ${4} troops would stop it', (b) =>
+      b.player(attacker).string(this.handler.label).number(attack).number(defense).number(stopping));
+    target.defer(() => {
+      return new SelectAmount(title, 'Commit troops', 0, defenderTroops).andThen((committed) => {
+        ConflictExpansion.addTroops(target, -committed, {log: true});
+        this.conclude(troops, attack, defense + committed);
+        return undefined;
+      });
+    }, Priority.MAYBE_BLOCK_ATTACK);
+  }
+
+  private conclude(troops: number, attack: number, defense: number): void {
+    const {attacker, target, type} = this.request;
+    ConflictExpansion.addTroops(attacker, -troops, {log: true});
     attacker.conflictData.nextRaidAttack = 0;
     attacker.game.log('${0} raided ${1} (${2}): Attack ${3}, Defense ${4}', (b) =>
       b.player(attacker).player(target).string(this.handler.label).number(attack).number(defense));
