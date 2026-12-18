@@ -40,6 +40,12 @@
       <template v-else-if="title === CardName.ATHENA">
         <div class="card-athena-logo">Athena</div>
       </template>
+      <template v-else-if="title === CardName.BASTION_HOLDINGS">
+        <div class="card-bastion-holdings-logo" style="font-size:12px;">
+          <span style="color:white;background:#4a4a4a;padding:0 4px;">BASTION</span>
+          <span style="color:#4a4a4a;background:white;padding:0 4px;">HOLDINGS</span>
+        </div>
+      </template>
       <template v-else-if="title === CardName.HOTSPRINGS">
         <div class="card-hotsprings-logo">Hotsprings</div>
       </template>
@@ -323,6 +329,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.ASTRODRILL]: 'bespoke',
   [CardName.ATHENA]: 'bespoke',
   [CardName.AURORAI]: 'image',
+  [CardName.BASTION_HOLDINGS]: 'bespoke',
   [CardName.BIO_SOL]: 'image',
   [CardName.CELESTIC]: 'bespoke',
   [CardName.CHEUNG_SHING_MARS]: 'bespoke',

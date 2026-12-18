@@ -177,5 +177,8 @@ export class RaidDeferred extends DeferredAction {
   private fail(): void {
     const {attacker, target} = this.request;
     attacker.game.log('The raid by ${0} on ${1} failed', (b) => b.player(attacker).player(target));
+    for (const card of target.tableau.asArray()) {
+      card.onRaidDefended?.(target, attacker);
+    }
   }
 }
