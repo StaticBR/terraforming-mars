@@ -61,5 +61,17 @@
   "Take card": "Karte nehmen",
   "Select espionage against ${0}": "Wähle die Spionage gegen ${0}",
   "${0} took a card from the hand of ${1}": "${0} nahm eine Karte aus der Hand von ${1}",
-  "${0} took ${1} from the hand of ${2}": "${0} nahm ${1} aus der Hand von ${2}"
+  "${0} took ${1} from the hand of ${2}": "${0} nahm ${1} aus der Hand von ${2}",
+  "Militia Recruitment": "Milizrekrutierung",
+  "Mercenary Contract": "Söldnervertrag",
+  "Armory": "Waffenkammer",
+  "Bunker Network": "Bunkernetzwerk",
+  "Orbital Defense Grid": "Orbitales Verteidigungsgitter",
+  "Planetary Shield Generator": "Planetarer Schildgenerator",
+  "Increase your troop production 1 step.": "Erhöhe deine Truppenproduktion um 1.",
+  "Increase your troop production 2 steps and decrease your M€ production 1 step.": "Erhöhe deine Truppenproduktion um 2 und senke deine M€-Produktion um 1.",
+  "Increase your troop production 1 step and your steel production 1 step.": "Erhöhe deine Truppenproduktion um 1 und deine Stahl-Produktion um 1.",
+  "Requires 1 city. Increase your Defense 2 steps.": "Benötigt 1 Stadt. Erhöhe deine Verteidigung um 2.",
+  "Increase your Defense 3 steps.": "Erhöhe deine Verteidigung um 3.",
+  "Requires 6% oxygen. Increase your Defense 4 steps and decrease your energy production 1 step.": "Benötigt Sauerstoffgehalt von 6% oder mehr. Erhöhe deine Verteidigung um 4 und senke deine Energie-Produktion um 1."
 }

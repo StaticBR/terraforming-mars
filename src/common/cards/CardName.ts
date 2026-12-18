@@ -1077,6 +1077,14 @@ export enum CardName {
   FORTIFY_STANDARD_PROJECT = 'Fortify:SP',
   LIBERATE_STANDARD_PROJECT = 'Liberate:SP',
 
+  // Red Planet Conflict automated cards
+  MILITIA_RECRUITMENT = 'Militia Recruitment',
+  MERCENARY_CONTRACT = 'Mercenary Contract',
+  ARMORY = 'Armory',
+  BUNKER_NETWORK = 'Bunker Network',
+  ORBITAL_DEFENSE_GRID = 'Orbital Defense Grid',
+  PLANETARY_SHIELD_GENERATOR = 'Planetary Shield Generator',
+
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',
   HACKERS_UNDERWORLD = 'Hackers:u',
