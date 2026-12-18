@@ -19,6 +19,13 @@ export interface IRaidHandler {
   /** The name of the raid type, shown to players. */
   readonly label: string;
 
+  /**
+   * True if a successful raid of this type only applies its effect.
+   *
+   * It then neither gives Hostility, nor marks the target as raided, nor gives it temporary Defense.
+   */
+  readonly skipsRaidConsequences?: boolean;
+
   /** Set when the attacker must choose a place before committing troops. */
   readonly places?: RaidPlaces;
 

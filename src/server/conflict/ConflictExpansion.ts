@@ -1,6 +1,8 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
+import {Resource} from '@/common/Resource';
+import {Space} from '../boards/Space';
 import {IPlayer} from '../IPlayer';
 import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
 
@@ -82,6 +84,24 @@ export class ConflictExpansion {
       const messages = LOG_MESSAGES[track];
       player.game.log(delta > 0 ? messages.gained : messages.lost, (b) => b.player(player).number(Math.abs(delta)));
     }
+  }
+
+  /**
+   * Removes the occupation marker from `space`.
+   *
+   * The occupier loses 1 M€ production if they can, and the owner gains 1 regardless.
+   */
+  public static liberate(space: Space): void {
+    const {occupier, player: owner} = space;
+    if (occupier === undefined || owner === undefined) {
+      throw new Error('No occupied city to liberate');
+    }
+    space.occupier = undefined;
+    owner.game.log('${0} liberated their city at ${1} from ${2}', (b) => b.player(owner).space(space).player(occupier));
+    if (occupier.canHaveProductionReduced(Resource.MEGACREDITS, 1, owner)) {
+      occupier.production.add(Resource.MEGACREDITS, -1, {log: true, from: {player: owner}});
+    }
+    owner.production.add(Resource.MEGACREDITS, 1, {log: true});
   }
 
   /** Adds the victory points from occupied cities and the points lost to Hostility. */

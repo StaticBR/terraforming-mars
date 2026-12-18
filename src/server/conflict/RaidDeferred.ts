@@ -10,6 +10,7 @@ import {message} from '../logs/MessageBuilder';
 import {PlayerInput} from '../PlayerInput';
 import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler} from './IRaidHandler';
+import {LiberateRaid} from './LiberateRaid';
 import {OccupyRaid} from './OccupyRaid';
 import {PlunderRaid} from './PlunderRaid';
 import {SabotageRaid} from './SabotageRaid';
@@ -21,6 +22,7 @@ const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHan
   ['seize', new SeizeRaid()],
   ['sabotage', new SabotageRaid()],
   ['occupy', new OccupyRaid()],
+  ['liberate', new LiberateRaid()],
 ]);
 
 type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {
@@ -157,9 +159,11 @@ export class RaidDeferred extends DeferredAction {
   private succeed(): void {
     const {attacker, target} = this.request;
     attacker.game.log('The raid by ${0} on ${1} succeeded', (b) => b.player(attacker).player(target));
-    ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
-    target.conflictData.raided = true;
-    ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});
+    if (this.handler.skipsRaidConsequences !== true) {
+      ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
+      target.conflictData.raided = true;
+      ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});
+    }
     attacker.defer(() => this.handler.applyEffect(this.request));
   }
 
