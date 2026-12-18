@@ -41,6 +41,9 @@ export class UndergroundResearchCenter extends Card implements IProjectCard {
     const tags = [...ALL_TAGS];
     inplaceRemove(tags, Tag.WILD);
     inplaceRemove(tags, Tag.CLONE);
+    if (!player.game.tags.includes(Tag.MILITARY)) {
+      inplaceRemove(tags, Tag.MILITARY);
+    }
 
     const options = tags.map((tag) => {
       return new SelectOption(tag).andThen(() => {

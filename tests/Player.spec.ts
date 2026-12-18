@@ -12,7 +12,9 @@ import {SerializedTimer} from '../src/common/SerializedTimer';
 import {Player} from '../src/server/Player';
 import {Color} from '../src/common/Color';
 import {CardName} from '../src/common/cards/CardName';
-import {doWait, formatMessage, getSendADelegateOption, runAllActions, setRulingParty} from './TestingUtils';
+import {Tag} from '../src/common/cards/Tag';
+import {doWait, fakeCard, formatMessage, getSendADelegateOption, runAllActions, setRulingParty} from './TestingUtils';
+import {MartianLumberCorp} from '../src/server/cards/promo/MartianLumberCorp';
 import {SelfReplicatingRobots} from '../src/server/cards/promo/SelfReplicatingRobots';
 import {IProjectCard} from '../src/server/cards/IProjectCard';
 import {Pets} from '../src/server/cards/base/Pets';
@@ -370,6 +372,36 @@ describe('Player', () => {
     delete json.conflictData;
 
     expect(Player.deserialize(json).conflictData).deep.eq(ConflictExpansion.initializePlayer());
+  });
+
+  for (const run of [
+    {tags: [Tag.MILITARY], expected: {steel: true, titanium: false, plants: false}},
+    {tags: [Tag.SPACE, Tag.MILITARY], expected: {steel: true, titanium: true, plants: false}},
+    {tags: [Tag.BUILDING], expected: {steel: true, titanium: false, plants: true}},
+  ]) {
+    it('payment options with Martian Lumber Corp ' + JSON.stringify(run), () => {
+      const [/* game */, player] = testGame(1);
+      player.playedCards.push(new MartianLumberCorp());
+
+      const {steel, titanium, plants} = player.affordOptionsForCard(fakeCard({tags: run.tags}));
+
+      expect({steel, titanium, plants}).deep.eq(run.expected);
+    });
+  }
+
+  it('pays for a space and military card with steel and titanium', () => {
+    const [/* game */, player] = testGame(1);
+    const card = fakeCard({cost: 5, tags: [Tag.SPACE, Tag.MILITARY]});
+    player.cardsInHand = [card];
+    player.stock.steel = 1;
+    player.stock.titanium = 1;
+
+    expect(player.canPlay(card)).is.true;
+    player.checkPaymentAndPlayCard(card, Payment.of({steel: 1, titanium: 1}));
+
+    expect(player.stock.steel).eq(0);
+    expect(player.stock.titanium).eq(0);
+    expect(player.playedCards.has(card.name)).is.true;
   });
 
   it('pulls self replicating robots target cards', () => {

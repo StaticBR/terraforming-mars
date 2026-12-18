@@ -54,4 +54,25 @@ describe('UndergroundResearchCenter', () => {
 
     expect(player.production.energy).eq(0);
   });
+
+  for (const run of [
+    {gameHasMilitaryTags: false},
+    {gameHasMilitaryTags: true},
+  ] as const) {
+    it('offers the military tag only when the game has it ' + JSON.stringify(run), () => {
+      const card = new UndergroundResearchCenter();
+      const [game, player] = testGame(2, {expansions: {underworld: true}});
+      if (run.gameHasMilitaryTags) {
+        (game.tags as Array<Tag>).push(Tag.MILITARY);
+      }
+
+      card.play(player);
+      runAllActions(game);
+      assertIsExcavationAction(player, player.popWaitingFor());
+      runAllActions(game);
+
+      const options = cast(player.popWaitingFor(), OrOptions);
+      expect(options.options.some((option) => option.title === Tag.MILITARY)).eq(run.gameHasMilitaryTags);
+    });
+  }
 });

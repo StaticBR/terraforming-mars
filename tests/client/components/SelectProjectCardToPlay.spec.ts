@@ -2,6 +2,8 @@ import {mount} from '@vue/test-utils';
 import {globalConfig} from './getLocalVue';
 import {expect} from 'chai';
 import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
+import {getCardOrThrow} from '@/client/cards/ClientCardManifest';
 import SelectProjectCardToPlay from '@/client/components/SelectProjectCardToPlay.vue';
 import {SelectProjectCardToPlayModel} from '@/common/models/PlayerInputModel';
 import {PlayerViewModel, PublicPlayerModel} from '@/common/models/PlayerModel';
@@ -349,6 +351,27 @@ describe('SelectProjectCardToPlay', () => {
 
     await tester.clickSave();
     expect(saveResponse?.payment).deep.eq(Payment.of({titanium: 2, megacredits: 0}));
+  });
+
+  it('using steel for a military card', async () => {
+    const card = getCardOrThrow(CardName.BIRDS);
+    const tags = card.tags;
+    Object.assign(card, {tags: [Tag.MILITARY]});
+    try {
+      const wrapper = setupCardForPurchase(
+        CardName.BIRDS, 10,
+        {steel: 4, megacredits: 7, steelValue: 2},
+        {paymentOptions: {steel: true}});
+
+      const tester = new PaymentTester(wrapper);
+      await tester.nextTick();
+      tester.expectPayment({megacredits: 2, steel: 4});
+
+      await tester.clickSave();
+      expect(saveResponse?.payment).deep.eq(Payment.of({steel: 4, megacredits: 2}));
+    } finally {
+      Object.assign(card, {tags});
+    }
   });
 
   it('using steel and titanium with metal bonus', async () => {

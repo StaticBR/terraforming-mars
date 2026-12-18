@@ -75,6 +75,7 @@ const ORDER: Array<InterfaceTagsType> = [
   Tag.MOON,
   Tag.MARS,
   Tag.CRIME,
+  Tag.MILITARY,
   'separator',
   Tag.EVENT,
   SpecialTags.NONE,
@@ -105,6 +106,7 @@ const isInGame = (tag: InterfaceTagsType, game: GameModel): boolean => {
   case Tag.MOON:
   case Tag.MARS:
   case Tag.CRIME:
+  case Tag.MILITARY:
     return game.tags.includes(tag);
   }
   return true;

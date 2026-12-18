@@ -223,6 +223,7 @@ export default defineComponent({
           return this.playerinput.paymentOptions.heat === true;
         case 'steel':
           return this.tags.includes(Tag.BUILDING) ||
+          this.tags.includes(Tag.MILITARY) ||
           this.playerView.thisPlayer.lastCardPlayed === CardName.LAST_RESORT_INGENUITY;
         case 'titanium':
           return this.canUseTitaniumRegularly ||
