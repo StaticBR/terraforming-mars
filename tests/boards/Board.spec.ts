@@ -299,6 +299,23 @@ describe('Board', () => {
     expect(board.getSpaceOrThrow('05').cube).eq('martian-nature-wonders');
   });
 
+  it('serializes and deserializes an occupier', () => {
+    const player1 = new Player('name-1', 'red', false, 0, 'p-name-1-id');
+    const player2 = new Player('name-2', 'yellow', false, 0, 'p-name-2-id');
+    const board = new TestBoard(Board.deserialize({spaces: [{id: '05', spaceType: SpaceType.LAND, bonus: [], x: 6, y: 0}]}, []).spaces);
+    const space = board.getSpaceOrThrow('05');
+    space.tile = {tileType: TileType.CITY};
+    space.player = player1;
+    space.occupier = player2;
+
+    const serialized = board.serialize();
+    const deserialized = Board.deserialize(serialized, [player1, player2]);
+
+    expect(serialized.spaces[0].occupier).eq('p-name-2-id');
+    expect(deserialized.spaces[0].occupier).eq(player2);
+    expect(Board.deserialize({spaces: [{...serialized.spaces[0], occupier: undefined}]}, [player1, player2]).spaces[0].occupier).is.undefined;
+  });
+
   it('serialize cubes', () => {
     board.getSpaceOrThrow('05').cube = 'rey-skywalker';
 

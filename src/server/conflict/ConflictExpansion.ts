@@ -1,5 +1,5 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
-import {HOSTILITY_VP, MAX_DEFENSE} from '@/common/conflict/constants';
+import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
@@ -84,8 +84,12 @@ export class ConflictExpansion {
     }
   }
 
-  /** Adds the victory points lost to Hostility, if the player has any. */
+  /** Adds the victory points from occupied cities and the points lost to Hostility. */
   public static calculateVictoryPoints(player: IPlayer, builder: VictoryPointsBreakdownBuilder): void {
+    const occupied = player.game.board.spaces.filter((space) => space.occupier === player).length;
+    if (occupied > 0) {
+      builder.setVictoryPoints('victoryPoints', occupied * OCCUPIED_CITY_VP, 'Occupied cities');
+    }
     const hostility = player.conflictData.hostility;
     if (hostility > 0) {
       builder.setVictoryPoints('victoryPoints', hostility * HOSTILITY_VP, 'Hostility', undefined, /* bribable= */ false);

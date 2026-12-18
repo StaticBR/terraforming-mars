@@ -7,6 +7,9 @@ export const MAX_DEFENSE = 10;
 /** Victory points for each Hostility marker at game end. */
 export const HOSTILITY_VP = -1;
 
+/** Victory points the occupier scores for each occupied city at game end. */
+export const OCCUPIED_CITY_VP = 1;
+
 /** How far Attack must exceed Defense for each type of raid to succeed. */
 export const RAID_MARGINS: Readonly<Record<RaidType, number>> = {
   plunder: 1,
