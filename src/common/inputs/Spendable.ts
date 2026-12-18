@@ -8,7 +8,7 @@ export const SPENDABLE_STANDARD_RESOURCES = [
   'megacredits',
   // Helion corporation can spend heat as M€.
   'heat',
-  // Used for cards with building tags
+  // Used for cards with building or military tags
   'steel',
   // Used for cards with space tags, and as the Luna Trade Federation
   'titanium',

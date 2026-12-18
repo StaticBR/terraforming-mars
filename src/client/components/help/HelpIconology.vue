@@ -122,6 +122,7 @@ const CARD_TAGS: ReadonlyArray<IconEntry> = [
   {iconClass: 'tag-mars', label: 'Mars', official: false, expansions: ['pathfinders']},
   {iconClass: 'tag-clone', label: 'Clone', official: false, expansions: ['pathfinders']},
   {iconClass: 'tag-crime', label: 'Crime', official: false, expansions: ['underworld']},
+  {iconClass: 'tag-military', label: 'Military', official: false, expansions: ['conflict']},
 ];
 
 const STANDARD_RESOURCES: ReadonlyArray<IconEntry> = [

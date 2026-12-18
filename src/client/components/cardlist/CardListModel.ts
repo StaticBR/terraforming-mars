@@ -80,6 +80,7 @@ const TAG_ABBREVIATIONS = {
   [Tag.CLONE]: 'f',
   none: 'g',
   [Tag.CRIME]: 'h',
+  [Tag.MILITARY]: 'i',
 } satisfies Record<TagOption, string>;
 
 export function hashToModel(windowLocationHash: string): CardListModel {
@@ -136,6 +137,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
       moon: true,
       mars: true,
       crime: true,
+      military: true,
       wild: true,
       event: true,
       clone: true,
