@@ -128,7 +128,7 @@ export class RaidDeferred extends DeferredAction {
       return;
     }
     const stopping = attack - margin + 1 - defense;
-    const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3}). ${4} troops would stop it', (b) =>
+    const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3}). Troops needed to stop it: ${4}', (b) =>
       b.player(attacker).string(this.handler.label).number(attack).number(defense).number(stopping));
     target.defer(() => {
       return new SelectAmount(title, 'Commit troops', 0, defenderTroops).andThen((committed) => {

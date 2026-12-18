@@ -14,7 +14,7 @@
     <ol>
       <li v-i18n>Choose an opponent and a type of raid. Then commit at least 1 troop.</li>
       <li v-i18n>Your Attack is the troops you commit plus bonuses from cards.</li>
-      <li v-i18n>Their Defense is their Defense track plus temporary defense plus bonuses from cards. For Occupy and Liberate, add 1 if the city touches another tile of its owner.</li>
+      <li v-i18n>Their Defense is their Defense track plus temporary defense plus bonuses from cards. For Occupy and Liberate, add 1 if the city touches another tile of the defender.</li>
       <li v-i18n>The defender may then commit troops of their own. Each one adds 1 Defense.</li>
       <li v-i18n>The raid succeeds if your Attack beats their Defense by the margin of its type. A tie goes to the defender. A failed raid has no effect.</li>
       <li v-i18n>All committed troops are lost, whether the raid succeeds or not.</li>
