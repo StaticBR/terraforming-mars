@@ -35,6 +35,9 @@
   "${0} raids you: ${1} (Attack ${2}, Defense ${3}). ${4} troops would stop it": "${0} überfällt dich: ${1} (Angriff ${2}, Verteidigung ${3}). ${4} Truppen würden ihn stoppen",
   "Commit troops": "Truppen einsetzen",
   "Select what to steal from ${0}": "Wähle, was du von ${0} klaust",
+  "Sabotage production": "Produktion sabotieren",
+  "Select production to sabotage on ${0}": "Wähle, welche Produktion du bei ${0} sabotierst",
+  "Reduce ${0} production of ${1}": "Verringere die ${0}-Produktion von ${1}",
   "${0} raided ${1} (${2}): Attack ${3}, Defense ${4}": "${0} überfällt ${1} (${2}): Angriff ${3}, Verteidigung ${4}",
   "The raid by ${0} on ${1} succeeded": "Der Überfall von ${0} auf ${1} ist gelungen",
   "The raid by ${0} on ${1} failed": "Der Überfall von ${0} auf ${1} ist gescheitert"
