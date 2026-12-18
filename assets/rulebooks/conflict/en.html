@@ -55,6 +55,7 @@
     padding: 8px 12px;
     background: var(--note);
     border-left: 4px solid #e0a82e;
+    break-inside: avoid;
   }
   figure {
     margin: 0.9em 0;
@@ -73,7 +74,8 @@
   .pair > figure { flex: 1 1 280px; min-width: 0; }
   .cards figure { flex: 0 1 248px; }
   .cards img { background: none; border: none; }
-  table { width: 100%; border-collapse: collapse; margin: 0.6em 0; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0.6em 0; }
+  tr { break-inside: avoid; }
   th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { background: var(--soft); font-size: 0.9rem; }
   th.icon, td.icon { width: 44px; }
@@ -89,7 +91,7 @@
   .score { display: flex; gap: 10px; align-items: center; margin: 0.5em 0; break-inside: avoid; }
   .score img { width: 52px; height: 52px; flex: none; object-fit: contain; }
   .score p { margin: 0; }
-  dt { font-weight: 700; margin-top: 0.7em; }
+  dt { font-weight: 700; margin-top: 0.7em; break-after: avoid; }
   dd { margin: 0.1em 0 0 0; }
   footer { margin-top: 2em; color: var(--muted); font-size: 0.85rem; }
 
@@ -98,7 +100,6 @@
     header { flex-wrap: wrap; }
     h1 { font-size: 1.6rem; }
     th, td { padding: 5px 4px; }
-    table { table-layout: fixed; }
     th, td { hyphens: auto; overflow-wrap: break-word; font-size: 0.9rem; }
     th { font-size: 0.72rem; }
     th.icon, td.icon { width: 36px; }
@@ -145,8 +146,8 @@
 <ul>
   <li><img class="ic" src="troop.svg" alt="Troop icon"> <strong>Troops</strong> are a stock you spend on raids. You start with none. They are never a resource: no card that affects resources can give, take, copy or count them.</li>
   <li><img class="ic" src="troop.svg" alt="Troop icon"> <strong>Troop production</strong> is added to your troops in every production phase. It can't go below 0.</li>
-  <li><img class="ic" src="defense.svg" alt="Defense icon"> <strong>Defense</strong> is a track from 0 to 10. It is permanent and never spent. Anything above 10 is lost. Some cards add <em>temporary defense</em> that lasts until the end of the generation.</li>
-  <li><img class="ic" src="hostility.svg" alt="Hostility icon"> <strong>Hostility</strong> is what you earn by raiding. Each point is worth <strong>−1 VP</strong> at the end of the game and is never removed.</li>
+  <li><img class="ic" src="defense.svg" alt="Defense icon"> <strong>Defense</strong> is a track from 0 to 10. It is permanent and never spent. Anything above 10 is lost. The card Emergency Mobilization gives 3 <em>temporary defense</em>, which lasts until the end of the generation.</li>
+  <li><img class="ic" src="hostility.svg" alt="Hostility icon"> <strong>Hostility</strong> is what you earn by raiding. It is never removed. At the end of the game you lose <strong>1 VP for every 2 Hostility</strong>. An odd one costs nothing.</li>
   <li><img class="ic" src="tag-military.svg" alt="Military tag icon"> The <strong>Military</strong> tag is new. Steel can pay for cards with a Military tag. Cards with both Space and Military tags can be paid with steel and with titanium.</li>
 </ul>
 
@@ -155,7 +156,7 @@
   <thead><tr><th>Project</th><th>Cost</th><th>Effect</th></tr></thead>
   <tbody>
     <tr><td><strong>Recruit</strong></td><td class="nowrap">8 M€</td><td>Increase your troop production by 1.</td></tr>
-    <tr><td><strong>Fortify</strong></td><td class="nowrap">10 M€</td><td>Increase your Defense by 1. Not possible at Defense 10.</td></tr>
+    <tr><td><strong>Fortify</strong></td><td class="nowrap">8 M€</td><td>Increase your Defense by 1. Not possible at Defense 10.</td></tr>
     <tr><td><strong>Liberate</strong></td><td class="nowrap">12 M€</td><td>Remove an enemy marker from one of your occupied cities (see section 6). Only possible if you have one.</td></tr>
   </tbody>
 </table>
@@ -165,11 +166,13 @@
 <ol class="steps">
   <li><strong>Attack.</strong> Your Attack is the number of troops you commit, plus bonuses from cards.</li>
   <li><strong>Defense.</strong> Their Defense is their Defense track, plus temporary defense, plus bonuses from cards. For Occupy and Liberate there is 1 more if the city touches another tile of the defending player.</li>
-  <li><strong>Response.</strong> The defender may now commit troops of their own. Each one adds 1 Defense. This step is skipped if the defender has no troops or if the raid already fails.</li>
+  <li><strong>Response.</strong> The defender may now stop the raid. To do so, they lose exactly as many of their own troops as it takes: each one adds 1 Defense. Or they let it happen. This step is skipped if the raid already fails or if they don't have enough troops to stop it.</li>
   <li><strong>Result.</strong> The raid succeeds if your Attack is higher than their Defense by at least the <em>margin</em> of its type. Every margin is at least 1, so <strong>a tie goes to the defender</strong>. A failed raid has no effect at all.</li>
-  <li><strong>Losses.</strong> All committed troops are lost, from both sides, whether the raid succeeds or not.</li>
-  <li><strong>Afterwards.</strong> After a <em>successful</em> raid the attacker gains 1 Hostility. The target gets 2 temporary defense until the end of the generation and can't be successfully raided again in this generation.</li>
+  <li><strong>Losses.</strong> The troops you committed are always lost, whether the raid succeeds or not. The defender only loses troops if they stop the raid.</li>
+  <li><strong>Afterwards.</strong> After a <em>successful</em> raid you gain 1 Hostility, and the target can't be raided again in this generation.</li>
 </ol>
+
+<p class="note"><strong>Retaliation:</strong> if the target has more Hostility than you when your raid succeeds, you gain no Hostility.</p>
 
 <h3>Example</h3>
 <p>Ada has 5 troops. Ben has Defense 2 and 3 troops. Ada wants to plunder Ben, which has margin 1.</p>
@@ -178,14 +181,15 @@
     <figcaption>1. Ada picks “Plunder: Ben (Defense 2)”.</figcaption>
   </figure>
   <figure>
-    <img src="raid-commit-en.png" width="900" height="170" alt="Ada is asked how many troops to commit against Ben. The number field shows 3, the lowest possible amount.">
-    <figcaption>2. She needs Attack 3 (Defense 2 plus margin 1) and commits 3 troops. The prompt starts at that number.</figcaption>
+    <img src="raid-commit-en.png" width="900" height="170" alt="Ada is asked how many troops to commit against Ben, who has Defense 2 and 3 troops. The number field shows 4.">
+    <figcaption>2. She needs at least 3 troops (Defense 2 plus margin 1). She commits 4, so that the raid is harder to stop.</figcaption>
   </figure>
 <figure>
-  <img src="raid-defend-en.png" width="1000" height="170" alt="Ben is told that Ada raids him with Plunder, Attack 3 against Defense 2, and that 1 troop would stop it. The number field shows 0.">
-  <figcaption>3. Ben sees the raid and may respond. One troop of his would raise his Defense to 3. He commits 1.</figcaption>
+  <img src="raid-defend-en.png" width="1000" height="289" alt="Ben is told that Ada raids him with Plunder, Attack 4 against Defense 2. He can choose “Stop the raid (2 troops)” or “Let it happen”.">
+  <figcaption>3. Ben can lose 2 troops to raise his Defense to 4, or let the raid happen. He stops it.</figcaption>
 </figure>
-<p><strong>Result:</strong> Attack 3 against Defense 3 is a tie, and a tie goes to the defender. The raid fails and Ada steals nothing. Both lose the troops they committed: Ada 3, Ben 1. Ada gains no Hostility, and Ben gets no temporary defense. Ben spent 1 troop to save his loot. Had he committed nothing, he would have lost 5 M€.</p>
+<p><strong>Result:</strong> Attack 4 against Defense 4 is a tie, so the raid fails and Ada steals nothing. Ada loses 4 troops, Ben loses 2. Ada gains no Hostility.</p>
+<p>Had Ben let it happen, he would have kept his troops and lost 7 M€ or another loot of Ada's choice. Ada would have gained 1 Hostility, and nobody could have raided Ben again in this generation.</p>
 
 <h2>5. Types of raid</h2>
 <p>The margin is how far your Attack must exceed their Defense.</p>
@@ -195,32 +199,32 @@
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Plunder icon"><circle cx="16" cy="16" r="13" fill="#f2c14e" stroke="#1d242d" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#b9851a" stroke-width="1.5"/><path d="M12.500 21V11l3.500 5 3.500-5v10" fill="none" stroke="#1d242d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
       <td><strong>Plunder</strong></td><td class="margin">1</td>
-      <td>Steal one of: 5 M€, 3 steel, 2 titanium, 3 plants or 4 heat (or as much of it as they have).</td>
+      <td>Steal one of: 7 M€, 3 steel, 2 titanium, 3 plants or 6 heat (or as much of it as they have).</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Seize icon"><rect x="2" y="9" width="10" height="14" rx="2" fill="#dfe4ea" stroke="#1d242d" stroke-width="2.5"/><rect x="20" y="9" width="10" height="14" rx="2" fill="#9fb157" stroke="#1d242d" stroke-width="2.5"/><path d="M13.500 16h5M16.500 12.500 19.500 16l-3 3.500" fill="none" stroke="#1d242d" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
       <td><strong>Seize</strong></td><td class="margin">1</td>
-      <td>Move up to 2 animals, microbes or floaters from one of their cards to a matching card of yours.</td>
+      <td>Move 1 animal, or up to 2 microbes or 2 floaters, from one of their cards to a matching card of yours.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Sabotage icon"><rect x="3" y="4" width="26" height="9" rx="2" fill="#c98f5a" stroke="#1d242d" stroke-width="2.500"/><path d="M16 15v11M10.500 21 16 27l5.500-6" fill="none" stroke="#a8401f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
       <td><strong>Sabotage production</strong></td><td class="margin">2</td>
-      <td>They lose 1 production of one type, but not M€.</td>
+      <td>They lose 1 production of one type, but not M€. You gain 2 of that resource from the supply.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Espionage icon"><path d="M2 16C7 8 25 8 30 16 25 24 7 24 2 16z" fill="#fff" stroke="#1d242d" stroke-width="2.500" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="#3b4655" stroke="#1d242d" stroke-width="2"/><circle cx="17.500" cy="14.500" r="1.500" fill="#fff"/></svg></td>
       <td><strong>Espionage</strong></td><td class="margin">2</td>
-      <td>Use one blue card action of theirs, or take 1 random card from their hand.</td>
+      <td>Look at 2 random cards from their hand. Keep 1 for free and return the other. If they have only 1 card, take it.</td>
     </tr>
     <tr>
       <td class="icon"><img src="blockade-outline.svg" alt="Blockade icon"></td>
       <td><strong>Blockade</strong></td><td class="margin">2</td>
-      <td>Needs Colonies. Receive their colony bonuses from one colony tile until the end of the generation.</td>
+      <td>Needs Colonies. At once, gain the trade income of one colony tile and their colony bonuses there. You keep receiving their colony bonuses until the end of the next generation (see section 6).</td>
     </tr>
     <tr>
       <td class="icon"><img src="occupation-outline.svg" alt="Occupy icon"></td>
       <td><strong>Occupy</strong></td><td class="margin">3</td>
-      <td>Place your marker on one of their cities on Mars. 1 M€ production moves from them to you.</td>
+      <td>Place your marker on one of their cities on Mars. 1 M€ production moves from them to you. The city gives you 2 VP at the end of the game if you still hold it.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Liberate icon"><path d="M7 5c4.500-2.500 8.500 2.500 13.500 0 3.500-1.500 7-1 9.500.500-1.500 4-1.500 8.500 0 12.500-2.500-1.500-6-2-9.500-.500-5 2.500-9-2.500-13.500 0z" fill="#fff" stroke="#1d242d" stroke-width="2.500" stroke-linejoin="round"/><path d="M7 5V29M3 29h9" fill="none" stroke="#1d242d" stroke-width="3" stroke-linecap="round"/></svg></td>
@@ -239,7 +243,7 @@
       <li>An <strong>Occupy</strong> raid puts the occupier's marker on one city of the target on Mars. One marker per city.</li>
       <li>1 M€ production moves from the owner to the occupier. The raid is only possible if the owner's M€ production can still drop by 1.</li>
       <li>The owner <strong>keeps the tile</strong>: its points, and its value for milestones and awards stay with them.</li>
-      <li>At the end of the game the occupier scores <strong>1 VP</strong> for each city they hold.</li>
+      <li>At the end of the game the occupier scores <strong>2 VP</strong> for each city they hold.</li>
       <li>If the city tile leaves the board, so does the marker. No production changes.</li>
     </ul>
   </div>
@@ -253,14 +257,15 @@
   <li>Pay for the <strong>Liberate</strong> standard project (12 M€), or</li>
   <li>raid the occupier with <strong>Liberate</strong> (margin 1). Use the Defense rules of section 4. The extra 1 applies if the city touches another tile of the occupier.</li>
 </ul>
-<p>Either way the marker is removed. You gain 1 M€ production, and the occupier loses 1 if they can. A Liberate raid ignores the once-per-generation limit, gives no Hostility and no temporary defense.</p>
+<p>Either way the marker is removed. You gain 1 M€ production, and the occupier loses 1 if they can. A Liberate raid ignores the once-per-generation limit and gives no Hostility.</p>
 
 <h3>Blockaded colonies</h3>
 <div class="pair">
   <div>
     <ul>
       <li>A <strong>Blockade</strong> raid targets one colony tile that is active, holds a colony of the target, has had no trade fleet on it this generation, and is not already blockaded against that target. Titania can't be blockaded, because its colonies cost their owners M€.</li>
-      <li>Until the end of the generation, the colony bonuses that would go to the target on that tile go to you instead. If the target has several colonies there, all of their bonuses come to you.</li>
+      <li>If the raid succeeds, you get the tile's trade income at the current position of the track. You also get the target's colony bonus, once for each colony they have there. Then the track marker drops to the number of colonies on the tile, as after a trade.</li>
+      <li>Until the end of the <strong>next</strong> generation, whenever the target would get colony bonuses from that tile, you get them instead. The target may still trade there and keeps the trade income.</li>
       <li>The marker on the tile shows who blockades whom: the bar is the attacker, the ring the target.</li>
     </ul>
   </div>
@@ -270,30 +275,36 @@
   </figure>
 </div>
 
+<p class="note"><strong>A blockade is not a trade.</strong> You need no trade fleet, and none is placed on the tile. Everyone can still trade there in this generation. Other players with colonies there get no bonus, and effects that depend on trading don't apply.</p>
+
 <h2>7. New cards and corporations</h2>
-<p>All cards of the expansion are explained on the cards themselves. These four need a closer look:</p>
+<p>All cards of the expansion are explained on the cards themselves. These six need a closer look:</p>
 <div class="pair cards">
   <figure>
-    <img src="card-neutrality-pact-en.png" width="248" height="308" alt="The card Neutrality Pact: your Defense counts double, you may not raid, 2 VP.">
+    <img src="card-neutrality-pact-en.png" width="248" height="308" alt="The card Neutrality Pact: your Defense counts double, you may not raid, 1 VP.">
   </figure>
   <figure>
-    <img src="card-privateer-fleet-en.png" width="248" height="308" alt="The card Privateer Fleet: gain 1 trade fleet; when you trade you may blockade an opponent on that tile and gain 1 Hostility.">
+    <img src="card-privateer-fleet-en.png" width="248" height="308" alt="The card Privateer Fleet: gain 1 trade fleet; when you trade you may blockade an opponent there until the end of the next generation and gain 1 Hostility.">
   </figure>
 </div>
 <dl>
-  <dt>Neutrality Pact (10 M€, 2 VP)</dt>
+  <dt>Neutrality Pact (10 M€, 1 VP)</dt>
   <dd>Your Defense <em>track</em> counts double. Temporary defense, floaters, troops and the adjacency bonus do not. You may not raid at all: that includes raid cards, liberation raids and Privateer Fleet's blockade. The Liberate project and Liberation Front still work.</dd>
   <dt>Drone Carrier (15 M€, needs Venus 8%)</dt>
   <dd>Each floater on it gives you +1 Defense. Action: add 1 floater, or remove 2 floaters for +2 Attack on your next raid. That bonus is used up by your next raid, whether it succeeds or not.</dd>
   <dt>Spy Satellite (13 M€)</dt>
-  <dd>Action: use a blue card action of an opponent, as if it were yours. You pay its costs and get its effects. The opponent can still use it themselves, and they gain 2 M€. Corporations, CEOs and cards that hold resources can't be used this way. Espionage raids work the same way.</dd>
+  <dd>Action: look at the top card of the deck, then buy it for 3 M€ or discard it. Your Espionage raids have +2 Attack.</dd>
   <dt>Privateer Fleet (16 M€, needs Colonies)</dt>
-  <dd>You get 1 more trade fleet. When you trade, you may blockade one opponent on that tile without a raid, before the colony bonuses are given. You gain 1 Hostility. It is not a raid, so the once-per-generation limit doesn't apply.</dd>
+  <dd>You get 1 more trade fleet. When you trade, you may blockade one opponent on that tile without a raid. You get their colony bonuses there from this trade until the end of the next generation, but no extra trade income. You gain 1 Hostility, unless it is retaliation. It is not a raid: the once-per-generation limit doesn't apply, and the opponent can still be raided.</dd>
+  <dt>Blockade Runner (12 M€, needs Colonies)</dt>
+  <dd>You get 1 more trade fleet. All blockades against you end at once, and opponents can't blockade you any more, not even with Privateer Fleet.</dd>
+  <dt>Counterintelligence (7 M€, 1 VP)</dt>
+  <dd>Opponents can't choose you for Espionage, so your hand is safe from raids.</dd>
 </dl>
 <h3>Corporations</h3>
 <div class="corps">
   <div class="corp"><img src="corp-logo-valkyrie-security.svg" alt="Logo of Valkyrie Security"><p><strong>Valkyrie Security</strong> (42 M€): start with 2 troops and 1 troop production. Your raids have +1 Attack. You must still commit at least 1 troop to a plain raid.</p></div>
-  <div class="corp"><img src="corp-logo-bastion-holdings.svg" alt="Logo of Bastion Holdings"><p><strong>Bastion Holdings</strong> (45 M€): start with Defense 3 and 1 steel production. When a raid against you fails, gain 3 M€.</p></div>
+  <div class="corp"><img src="corp-logo-bastion-holdings.svg" alt="Logo of Bastion Holdings"><p><strong>Bastion Holdings</strong> (45 M€): start with Defense 3 and 1 steel production. After each raid against you, successful or not, gain 3 M€. That raid can't steal them.</p></div>
   <div class="corp"><img src="corp-logo-corsair-logistics.svg" alt="Logo of Corsair Logistics"><p><strong>Corsair Logistics</strong> (40 M€, needs Colonies): start with 1 extra trade fleet. Your first blockade each generation gives no Hostility.</p></div>
 </div>
 
@@ -308,18 +319,22 @@
 </div>
 <div class="score">
   <img src="warlord.png" alt="Warlord award icon">
-  <p><strong>Warlord</strong> (award): the most troops in stock plus Defense track.</p>
+  <p><strong>Warlord</strong> (award): the highest troop production plus Defense track. Troops in stock don't count.</p>
 </div>
-<p>Fortress and Warlord are only in play if they are drawn at random or chosen by hand when the game is created. The fixed sets of the maps don't include them.</p>
+<p>Fortress and Warlord are always in play, in addition to the usual milestones and awards. The only exception: if you pick the milestones and awards by hand when you create the game, only your choice counts.</p>
 <h3>Scoring at the end of the game</h3>
 <ul>
-  <li><strong>−1 VP</strong> for each Hostility.</li>
-  <li><strong>+1 VP</strong> for each city you occupy.</li>
-  <li>VP printed on cards, as usual: for example Orbital Defense Grid (1 VP) and Neutrality Pact (2 VP).</li>
+  <li><strong>−1 VP</strong> for every 2 Hostility, rounded in your favor: 0 or 1 costs nothing, 2 or 3 cost 1 VP, 4 or 5 cost 2 VP.</li>
+  <li><strong>+2 VP</strong> for each city you occupy.</li>
+  <li>VP printed on cards, as usual: for example Orbital Defense Grid, Neutrality Pact and Counterintelligence (1 VP each).</li>
 </ul>
 
 <h2>9. Questions and answers</h2>
 <dl>
+  <dt>When is an attack worth it?</dt>
+  <dd>Compare your troops with the loot. Against Defense 0, Plunder costs you just 1 troop and brings up to 7 M€. Each point of Defense costs you 1 more troop. Look at the target's troops too, because they may stop you. Your first Hostility costs nothing, but a second one costs 1 VP.</dd>
+  <dt>Can I hit back without a penalty?</dt>
+  <dd>Yes, as long as your target has more Hostility than you. Then your successful raid is retaliation and gives no Hostility. You still lose the troops you commit.</dd>
   <dt>What happens on a tie?</dt>
   <dd>The defender wins. Your Attack must be higher than their Defense by at least the margin of the raid, and every margin is at least 1.</dd>
   <dt>How often can I be raided?</dt>
@@ -327,11 +342,11 @@
   <dt>Is there a limit on how often I may raid?</dt>
   <dd>No. Each raid is one action, and you may raid several different opponents in a generation if you can afford it.</dd>
   <dt>Do I lose troops if my raid fails?</dt>
-  <dd>Yes. Committed troops are always lost, on both sides.</dd>
+  <dd>Yes. The troops you commit are always lost.</dd>
   <dt>Do my existing protection cards work?</dt>
   <dd>Yes. Cards that protect you from other players, such as Protected Habitats, Pets, Lunar Security Stations, Private Security and Botanical Experience, work against raids too. Whatever is protected is simply not offered as a target.</dd>
   <dt>What can't be stolen or changed by a raid?</dt>
-  <dd>TR, oceans, greeneries and global parameters never change. Troops, Defense and Hostility can't be stolen. Sabotage can't reduce M€ production. Plunder takes only the five listed resources. Seize moves only animals, microbes and floaters. Espionage takes a random card from the hand, never from the table.</dd>
+  <dd>TR, oceans, greeneries and global parameters never change. Troops, Defense and Hostility can't be stolen. Sabotage can't reduce M€ production. Plunder takes only the five listed resources. Seize moves only animals, microbes and floaters. Espionage takes a card from the hand, never from the table.</dd>
   <dt>Why is a raid I expected not offered?</dt>
   <dd>A raid is only offered if its effect could do something and you could win it with the troops you have, before the defender responds.</dd>
   <dt>Can I raid in a solo game?</dt>

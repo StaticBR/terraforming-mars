@@ -55,6 +55,7 @@
     padding: 8px 12px;
     background: var(--note);
     border-left: 4px solid #e0a82e;
+    break-inside: avoid;
   }
   figure {
     margin: 0.9em 0;
@@ -73,7 +74,8 @@
   .pair > figure { flex: 1 1 280px; min-width: 0; }
   .cards figure { flex: 0 1 248px; }
   .cards img { background: none; border: none; }
-  table { width: 100%; border-collapse: collapse; margin: 0.6em 0; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0.6em 0; }
+  tr { break-inside: avoid; }
   th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { background: var(--soft); font-size: 0.9rem; }
   th.icon, td.icon { width: 44px; }
@@ -89,7 +91,7 @@
   .score { display: flex; gap: 10px; align-items: center; margin: 0.5em 0; break-inside: avoid; }
   .score img { width: 52px; height: 52px; flex: none; object-fit: contain; }
   .score p { margin: 0; }
-  dt { font-weight: 700; margin-top: 0.7em; }
+  dt { font-weight: 700; margin-top: 0.7em; break-after: avoid; }
   dd { margin: 0.1em 0 0 0; }
   footer { margin-top: 2em; color: var(--muted); font-size: 0.85rem; }
 
@@ -98,7 +100,6 @@
     header { flex-wrap: wrap; }
     h1 { font-size: 1.6rem; }
     th, td { padding: 5px 4px; }
-    table { table-layout: fixed; }
     th, td { hyphens: auto; overflow-wrap: break-word; font-size: 0.9rem; }
     th { font-size: 0.72rem; }
     th.icon, td.icon { width: 36px; }
@@ -145,8 +146,8 @@
 <ul>
   <li><img class="ic" src="troop.svg" alt="Symbol für Truppen"> <strong>Truppen</strong> sind ein Vorrat, den du bei Überfällen einsetzt. Du beginnst ohne Truppen. Sie sind keine Ressource: Bereits bekannte Karten, die Ressourcen geben, nehmen, kopieren oder zählen, betreffen sie nicht.</li>
   <li><img class="ic" src="troop.svg" alt="Symbol für Truppen"> <strong>Truppenproduktion</strong> wird in jeder Produktionsphase zu deinen Truppen addiert. Sie kann nicht unter 0 sinken.</li>
-  <li><img class="ic" src="defense.svg" alt="Symbol für Verteidigung"> <strong>Verteidigung</strong> ist eine Leiste von 0 bis 10. Sie ist dauerhaft und wird nie ausgegeben. Alles über 10 geht verloren. Manche Karten geben <em>temporäre Verteidigung</em>, die bis zum Ende der Generation gilt.</li>
-  <li><img class="ic" src="hostility.svg" alt="Symbol für Feindseligkeit"> <strong>Feindseligkeit</strong> bekommst du für Überfälle. Jeder Punkt zählt am Spielende <strong>−1 SP</strong> und wird nie entfernt.</li>
+  <li><img class="ic" src="defense.svg" alt="Symbol für Verteidigung"> <strong>Verteidigung</strong> ist eine Leiste von 0 bis 10. Sie ist dauerhaft und wird nie ausgegeben. Alles über 10 geht verloren. Die Karte Notmobilisierung gibt 3 <em>temporäre Verteidigung</em>, die bis zum Ende der Generation gilt.</li>
+  <li><img class="ic" src="hostility.svg" alt="Symbol für Feindseligkeit"> <strong>Feindseligkeit</strong> bekommst du für Überfälle. Sie wird nie entfernt. Am Spielende verlierst du <strong>1 SP je 2 Feindseligkeit</strong>. Eine ungerade kostet nichts.</li>
   <li><img class="ic" src="tag-military.svg" alt="Symbol für das Militärsymbol"> Das <strong>Militärsymbol</strong> ist neu. Stahl kann Karten mit Militärsymbol bezahlen. Karten mit Weltraum- und Militärsymbol kannst du mit Stahl und mit Titan bezahlen.</li>
 </ul>
 
@@ -155,7 +156,7 @@
   <thead><tr><th>Projekt</th><th>Kosten</th><th>Wirkung</th></tr></thead>
   <tbody>
     <tr><td><strong>Rekrutieren</strong></td><td class="nowrap">8 M€</td><td>Erhöhe deine Truppenproduktion um 1.</td></tr>
-    <tr><td><strong>Befestigen</strong></td><td class="nowrap">10 M€</td><td>Erhöhe deine Verteidigung um 1. Bei Verteidigung 10 nicht möglich.</td></tr>
+    <tr><td><strong>Befestigen</strong></td><td class="nowrap">8 M€</td><td>Erhöhe deine Verteidigung um 1. Bei Verteidigung 10 nicht möglich.</td></tr>
     <tr><td><strong>Befreien</strong></td><td class="nowrap">12 M€</td><td>Entferne eine gegnerische Marke von einer deiner besetzten Städte (siehe Abschnitt 6). Nur möglich, wenn du eine besetzte Stadt hast.</td></tr>
   </tbody>
 </table>
@@ -165,11 +166,13 @@
 <ol class="steps">
   <li><strong>Angriff.</strong> Dein Angriff ist die Zahl der eingesetzten Truppen plus Boni von Karten.</li>
   <li><strong>Verteidigung.</strong> Ihre Verteidigung ist die Verteidigungsleiste plus temporäre Verteidigung plus Boni von Karten. Beim Besetzen und Befreien kommt 1 hinzu, wenn die Stadt an ein anderes Plättchen des Verteidigers grenzt.</li>
-  <li><strong>Antwort.</strong> Jetzt darf der Verteidiger eigene Truppen einsetzen. Jede Truppe gibt 1 Verteidigung. Dieser Schritt entfällt, wenn der Verteidiger keine Truppen hat oder der Überfall ohnehin scheitert.</li>
+  <li><strong>Antwort.</strong> Jetzt darf der Verteidiger den Überfall abwehren. Dafür verliert er genau so viele eigene Truppen, wie nötig sind: Jede gibt 1 Verteidigung. Oder er lässt ihn geschehen. Dieser Schritt entfällt, wenn der Überfall ohnehin scheitert oder der Verteidiger nicht genug Truppen hat, um ihn abzuwehren.</li>
   <li><strong>Ergebnis.</strong> Der Überfall gelingt, wenn dein Angriff die Verteidigung mindestens um die <em>Differenz</em> seiner Art übertrifft. Jede Differenz beträgt mindestens 1, also <strong>gewinnt der Verteidiger bei Gleichstand</strong>. Ein gescheiterter Überfall hat gar keine Wirkung.</li>
-  <li><strong>Verluste.</strong> Alle eingesetzten Truppen gehen verloren, auf beiden Seiten, egal ob der Überfall gelingt oder nicht.</li>
-  <li><strong>Danach.</strong> Nach einem <em>gelungenen</em> Überfall erhält der Angreifer 1 Feindseligkeit. Das Ziel bekommt bis zum Ende der Generation 2 temporäre Verteidigung und kann in dieser Generation nicht erneut erfolgreich überfallen werden.</li>
+  <li><strong>Verluste.</strong> Deine eingesetzten Truppen gehen immer verloren, egal ob der Überfall gelingt oder nicht. Der Verteidiger verliert nur dann Truppen, wenn er den Überfall abwehrt.</li>
+  <li><strong>Danach.</strong> Nach einem <em>gelungenen</em> Überfall erhältst du 1 Feindseligkeit, und das Ziel kann in dieser Generation nicht erneut überfallen werden.</li>
 </ol>
+
+<p class="note"><strong>Vergeltung:</strong> Hat das Ziel mehr Feindseligkeit als du, wenn dein Überfall gelingt, erhältst du keine Feindseligkeit.</p>
 
 <h3>Beispiel</h3>
 <p>Ada hat 5 Truppen. Ben hat Verteidigung 2 und 3 Truppen. Ada will Ben plündern, die Differenz dafür beträgt 1.</p>
@@ -178,14 +181,15 @@
     <figcaption>1. Ada wählt „Plündern: Ben (Verteidigung 2)“.</figcaption>
   </figure>
   <figure>
-    <img src="raid-commit-de.png" width="900" height="170" alt="Ada wird gefragt, wie viele Truppen sie gegen Ben einsetzt. Das Zahlenfeld zeigt 3, die kleinstmögliche Zahl.">
-    <figcaption>2. Sie braucht Angriff 3 (Verteidigung 2 plus Differenz 1) und setzt 3 Truppen ein. Die Eingabe beginnt bei dieser Zahl.</figcaption>
+    <img src="raid-commit-de.png" width="900" height="170" alt="Ada wird gefragt, wie viele Truppen sie gegen Ben einsetzt, der Verteidigung 2 und 3 Truppen hat. Das Zahlenfeld zeigt 4.">
+    <figcaption>2. Sie braucht mindestens 3 Truppen (Verteidigung 2 plus Differenz 1). Sie setzt 4 ein, damit der Überfall schwerer abzuwehren ist.</figcaption>
   </figure>
 <figure>
-  <img src="raid-defend-de.png" width="1000" height="170" alt="Ben wird informiert, dass Ada ihn mit Plündern überfällt, Angriff 3 gegen Verteidigung 2, und dass 1 Truppe den Überfall stoppen würde. Das Zahlenfeld zeigt 0.">
-  <figcaption>3. Ben sieht den Überfall und darf antworten. Eine Truppe von ihm würde seine Verteidigung auf 3 erhöhen. Er setzt 1 ein.</figcaption>
+  <img src="raid-defend-de.png" width="1000" height="289" alt="Ben wird informiert, dass Ada ihn mit Plündern überfällt, Angriff 4 gegen Verteidigung 2. Er kann „Überfall abwehren (2 Truppen)“ oder „Geschehen lassen“ wählen.">
+  <figcaption>3. Ben kann 2 Truppen verlieren und so seine Verteidigung auf 4 erhöhen, oder den Überfall geschehen lassen. Er wehrt ihn ab.</figcaption>
 </figure>
-<p><strong>Ergebnis:</strong> Angriff 3 gegen Verteidigung 3 ist Gleichstand, und bei Gleichstand gewinnt der Verteidiger. Der Überfall scheitert, Ada stiehlt nichts. Beide verlieren die eingesetzten Truppen: Ada 3, Ben 1. Ada erhält keine Feindseligkeit, und Ben bekommt keine temporäre Verteidigung. Ben hat 1 Truppe ausgegeben, um seine Beute zu retten. Hätte er nichts eingesetzt, wären 5 M€ weg gewesen.</p>
+<p><strong>Ergebnis:</strong> Angriff 4 gegen Verteidigung 4 ist Gleichstand, also scheitert der Überfall und Ada stiehlt nichts. Ada verliert 4 Truppen, Ben verliert 2. Ada erhält keine Feindseligkeit.</p>
+<p>Hätte Ben den Überfall geschehen lassen, hätte er seine Truppen behalten und 7 M€ oder eine andere Beute nach Adas Wahl verloren. Ada hätte 1 Feindseligkeit erhalten, und niemand hätte Ben in dieser Generation noch einmal überfallen können.</p>
 
 <h2>5. Arten von Überfällen</h2>
 <p>Die Differenz gibt an, um wie viel dein Angriff ihre Verteidigung übertreffen muss.</p>
@@ -195,32 +199,32 @@
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Symbol für Plündern"><circle cx="16" cy="16" r="13" fill="#f2c14e" stroke="#1d242d" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#b9851a" stroke-width="1.5"/><path d="M12.500 21V11l3.500 5 3.500-5v10" fill="none" stroke="#1d242d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></td>
       <td><strong>Plündern</strong></td><td class="margin">1</td>
-      <td>Stiehl eines davon: 5 M€, 3 Stahl, 2 Titan, 3 Pflanzen oder 4 Wärme (oder so viel davon, wie sie haben).</td>
+      <td>Stiehl eines davon: 7 M€, 3 Stahl, 2 Titan, 3 Pflanzen oder 6 Wärme (oder so viel davon, wie sie haben).</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Symbol für Beschlagnahmen"><rect x="2" y="9" width="10" height="14" rx="2" fill="#dfe4ea" stroke="#1d242d" stroke-width="2.5"/><rect x="20" y="9" width="10" height="14" rx="2" fill="#9fb157" stroke="#1d242d" stroke-width="2.5"/><path d="M13.500 16h5M16.500 12.500 19.500 16l-3 3.500" fill="none" stroke="#1d242d" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
-      <td><strong>Beschlagnahmen</strong></td><td class="margin">1</td>
-      <td>Verschiebe bis zu 2 Tiere, Mikroben oder Schweber von einer ihrer Karten auf eine passende Karte von dir.</td>
+      <td><strong>Beschlag&shy;nahmen</strong></td><td class="margin">1</td>
+      <td>Verschiebe 1 Tier oder bis zu 2 Mikroben oder 2 Schweber von einer ihrer Karten auf eine passende Karte von dir.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Symbol für Produktion sabotieren"><rect x="3" y="4" width="26" height="9" rx="2" fill="#c98f5a" stroke="#1d242d" stroke-width="2.500"/><path d="M16 15v11M10.500 21 16 27l5.500-6" fill="none" stroke="#a8401f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
       <td><strong>Produktion sabotieren</strong></td><td class="margin">2</td>
-      <td>Sie verlieren 1 Produktion einer Sorte, aber nicht M€.</td>
+      <td>Sie verlieren 1 Produktion einer Sorte, aber nicht M€. Du erhältst 2 dieser Ressource aus dem Vorrat.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Symbol für Spionage"><path d="M2 16C7 8 25 8 30 16 25 24 7 24 2 16z" fill="#fff" stroke="#1d242d" stroke-width="2.500" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="#3b4655" stroke="#1d242d" stroke-width="2"/><circle cx="17.500" cy="14.500" r="1.500" fill="#fff"/></svg></td>
       <td><strong>Spionage</strong></td><td class="margin">2</td>
-      <td>Nutze eine Aktion einer ihrer blauen Karten, oder nimm 1 zufällige Karte aus ihrer Hand.</td>
+      <td>Sieh dir 2 zufällige Karten aus ihrer Hand an. Behalte 1 kostenlos und gib die andere zurück. Haben sie nur 1 Karte, nimm diese.</td>
     </tr>
     <tr>
       <td class="icon"><img src="blockade-outline.svg" alt="Symbol für Blockade"></td>
       <td><strong>Blockade</strong></td><td class="margin">2</td>
-      <td>Nur mit Kolonien. Erhalte bis zum Ende der Generation ihre Kolonieboni von einem Kolonieplättchen.</td>
+      <td>Nur mit Kolonien. Erhalte sofort den Handelsertrag eines Kolonie&shy;plättchens und ihre Kolonieboni dort. Bis zum Ende der nächsten Generation erhältst du weiterhin ihre Kolonieboni (siehe Abschnitt 6).</td>
     </tr>
     <tr>
       <td class="icon"><img src="occupation-outline.svg" alt="Symbol für Besetzen"></td>
       <td><strong>Besetzen</strong></td><td class="margin">3</td>
-      <td>Setze deine Marke auf eine ihrer Städte auf dem Mars. 1 M€-Produktion geht von ihnen auf dich über.</td>
+      <td>Setze deine Marke auf eine ihrer Städte auf dem Mars. 1 M€-Produktion geht von ihnen auf dich über. Hältst du die Stadt am Spielende noch, bringt sie dir 2 SP.</td>
     </tr>
     <tr>
       <td class="icon"><svg viewBox="0 0 32 32" role="img" aria-label="Symbol für Befreien"><path d="M7 5c4.500-2.500 8.500 2.500 13.500 0 3.500-1.500 7-1 9.500.500-1.500 4-1.500 8.500 0 12.500-2.500-1.500-6-2-9.500-.500-5 2.500-9-2.500-13.500 0z" fill="#fff" stroke="#1d242d" stroke-width="2.500" stroke-linejoin="round"/><path d="M7 5V29M3 29h9" fill="none" stroke="#1d242d" stroke-width="3" stroke-linecap="round"/></svg></td>
@@ -239,7 +243,7 @@
       <li>Ein Überfall mit <strong>Besetzen</strong> setzt die Marke des Besetzers auf eine Stadt des Ziels auf dem Mars. Pro Stadt gibt es höchstens eine Marke.</li>
       <li>1 M€-Produktion geht vom Besitzer auf den Besetzer über. Der Überfall ist nur möglich, wenn die M€-Produktion des Besitzers noch um 1 sinken kann.</li>
       <li>Der Besitzer <strong>behält das Plättchen</strong>: Seine Punkte und sein Wert für Meilensteine und Auszeichnungen bleiben bei ihm.</li>
-      <li>Am Spielende erhält der Besetzer <strong>1 SP</strong> für jede Stadt, die er hält.</li>
+      <li>Am Spielende erhält der Besetzer <strong>2 SP</strong> für jede Stadt, die er hält.</li>
       <li>Verlässt das Stadtplättchen das Spielbrett, verschwindet auch die Marke. Die Produktion ändert sich dabei nicht.</li>
     </ul>
   </div>
@@ -253,14 +257,15 @@
   <li>Bezahle das Standardprojekt <strong>Befreien</strong> (12 M€), oder</li>
   <li>überfalle den Besetzer mit <strong>Befreien</strong> (Differenz 1). Es gelten die Verteidigungsregeln aus Abschnitt 4. Die zusätzliche 1 gilt, wenn die Stadt an ein anderes Plättchen des Besetzers grenzt.</li>
 </ul>
-<p>In beiden Fällen wird die Marke entfernt. Du erhältst 1 M€-Produktion, und der Besetzer verliert 1, wenn er kann. Ein Überfall mit Befreien ignoriert die Grenze von einem Überfall pro Generation und gibt weder Feindseligkeit noch temporäre Verteidigung.</p>
+<p>In beiden Fällen wird die Marke entfernt. Du erhältst 1 M€-Produktion, und der Besetzer verliert 1, wenn er kann. Ein Überfall mit Befreien ignoriert die Grenze von einem Überfall pro Generation und gibt keine Feindseligkeit.</p>
 
 <h3>Blockierte Kolonien</h3>
 <div class="pair">
   <div>
     <ul>
       <li>Ein Überfall mit <strong>Blockade</strong> zielt auf ein Kolonieplättchen, das aktiv ist, eine Kolonie des Ziels enthält, in dieser Generation noch keine Handelsflotte hatte und noch nicht gegen dieses Ziel blockiert ist. Titania kann nicht blockiert werden, weil Kolonien dort ihre Besitzer M€ kosten.</li>
-      <li>Bis zum Ende der Generation gehen die Kolonieboni, die das Ziel auf diesem Plättchen erhalten würde, stattdessen an dich. Hat das Ziel dort mehrere Kolonien, bekommst du alle ihre Boni.</li>
+      <li>Gelingt der Überfall, erhältst du den Handelsertrag des Plättchens an der aktuellen Position der Leiste. Außerdem erhältst du den Koloniebonus des Ziels, einmal für jede seiner Kolonien dort. Danach sinkt der Leistenmarker wie nach einem Handel auf die Zahl der Kolonien auf dem Plättchen.</li>
+      <li>Würde das Ziel bis zum Ende der <strong>nächsten</strong> Generation auf diesem Plättchen Kolonieboni erhalten, bekommst du sie stattdessen. Das Ziel darf dort weiterhin handeln und behält den Handelsertrag.</li>
       <li>Die Marke auf dem Plättchen zeigt, wer wen blockiert: Der Balken ist der Angreifer, der Ring das Ziel.</li>
     </ul>
   </div>
@@ -270,30 +275,36 @@
   </figure>
 </div>
 
+<p class="note"><strong>Eine Blockade ist kein Handel.</strong> Du brauchst keine Handelsflotte, und es wird keine auf das Plättchen gesetzt. Alle können dort in dieser Generation weiterhin handeln. Andere Spieler mit Kolonien dort erhalten keinen Bonus, und Effekte, die vom Handeln abhängen, gelten nicht.</p>
+
 <h2>7. Neue Karten und Konzerne</h2>
-<p>Alle Karten der Erweiterung sind auf den Karten selbst erklärt. Diese vier brauchen einen genaueren Blick:</p>
+<p>Alle Karten der Erweiterung sind auf den Karten selbst erklärt. Diese sechs brauchen einen genaueren Blick:</p>
 <div class="pair cards">
   <figure>
-    <img src="card-neutrality-pact-de.png" width="248" height="308" alt="Die Karte Neutralitätspakt: Deine Verteidigung zählt doppelt, du darfst keine Überfälle durchführen, 2 SP.">
+    <img src="card-neutrality-pact-de.png" width="248" height="308" alt="Die Karte Neutralitätspakt: Deine Verteidigung zählt doppelt, du darfst keine Überfälle durchführen, 1 SP.">
   </figure>
   <figure>
-    <img src="card-privateer-fleet-de.png" width="248" height="308" alt="Die Karte Kaperflotte: Erhalte 1 Handelsflotte; wenn du handelst, darfst du einen Gegner auf diesem Plättchen blockieren und erhältst 1 Feindseligkeit.">
+    <img src="card-privateer-fleet-de.png" width="248" height="308" alt="Die Karte Kaperflotte: Erhalte 1 Handelsflotte; wenn du handelst, darfst du dort einen Gegner bis zum Ende der nächsten Generation blockieren und erhältst 1 Feindseligkeit.">
   </figure>
 </div>
 <dl>
-  <dt>Neutralitätspakt (10 M€, 2 SP)</dt>
+  <dt>Neutralitätspakt (10 M€, 1 SP)</dt>
   <dd>Deine Verteidigungs<em>leiste</em> zählt doppelt. Temporäre Verteidigung, Schweber, Truppen und der Nachbarschaftsbonus zählen nicht doppelt. Du darfst gar keine Überfälle durchführen: Das gilt für Überfallkarten, für Überfälle zum Befreien und für die Blockade der Kaperflotte. Das Standardprojekt Befreien und die Befreiungsfront funktionieren weiterhin.</dd>
   <dt>Drohnenträger (15 M€, benötigt 8% Venus)</dt>
   <dd>Jeder Schweber auf der Karte gibt dir +1 Verteidigung. Aktion: Füge 1 Schweber hinzu, oder entferne 2 Schweber für +2 Angriff bei deinem nächsten Überfall. Dieser Bonus wird bei deinem nächsten Überfall verbraucht, egal ob er gelingt oder nicht.</dd>
   <dt>Spionagesatellit (13 M€)</dt>
-  <dd>Aktion: Nutze die Aktion einer blauen Karte eines Gegners, als wäre es deine. Du bezahlst ihre Kosten und erhältst ihre Wirkung. Der Gegner kann sie weiterhin selbst nutzen und erhält 2 M€. Konzerne, Vorstandskarten und Karten, die Ressourcen sammeln, kannst du so nicht nutzen. Überfälle mit Spionage funktionieren genauso.</dd>
+  <dd>Aktion: Sieh dir die oberste Karte des Stapels an. Kaufe sie dann für 3 M€ oder wirf sie ab. Deine Überfälle mit Spionage haben +2 Angriff.</dd>
   <dt>Kaperflotte (16 M€, benötigt Kolonien)</dt>
-  <dd>Du erhältst 1 weitere Handelsflotte. Wenn du handelst, darfst du einen Gegner auf diesem Plättchen ohne Überfall blockieren, bevor die Kolonieboni vergeben werden. Du erhältst 1 Feindseligkeit. Das ist kein Überfall, die Grenze von einem Überfall pro Generation gilt also nicht.</dd>
+  <dd>Du erhältst 1 weitere Handelsflotte. Wenn du handelst, darfst du einen Gegner auf diesem Plättchen ohne Überfall blockieren. Du erhältst seine Kolonieboni dort ab diesem Handel bis zum Ende der nächsten Generation, aber keinen zusätzlichen Handelsertrag. Du erhältst 1 Feindseligkeit, außer es ist Vergeltung. Das ist kein Überfall: Die Grenze von einem Überfall pro Generation gilt nicht, und der Gegner kann trotzdem noch überfallen werden.</dd>
+  <dt>Blockadebrecher (12 M€, benötigt Kolonien)</dt>
+  <dd>Du erhältst 1 weitere Handelsflotte. Alle Blockaden gegen dich enden sofort, und Gegner können dich nicht mehr blockieren, auch nicht mit der Kaperflotte.</dd>
+  <dt>Spionageabwehr (7 M€, 1 SP)</dt>
+  <dd>Gegner können dich nicht für Spionage wählen. Deine Handkarten sind also vor Überfällen sicher.</dd>
 </dl>
 <h3>Konzerne</h3>
 <div class="corps">
   <div class="corp"><img src="corp-logo-valkyrie-security.svg" alt="Logo von Valkyrie Security"><p><strong>Valkyrie Security</strong> (42 M€): Du beginnst mit 2 Truppen und 1 Truppenproduktion. Deine Überfälle haben +1 Angriff. Bei einem normalen Überfall musst du trotzdem mindestens 1 Truppe einsetzen.</p></div>
-  <div class="corp"><img src="corp-logo-bastion-holdings.svg" alt="Logo von Bastion Holdings"><p><strong>Bastion Holdings</strong> (45 M€): Du beginnst mit Verteidigung 3 und 1 Stahlproduktion. Wenn ein Überfall auf dich scheitert, erhältst du 3 M€.</p></div>
+  <div class="corp"><img src="corp-logo-bastion-holdings.svg" alt="Logo von Bastion Holdings"><p><strong>Bastion Holdings</strong> (45 M€): Du beginnst mit Verteidigung 3 und 1 Stahlproduktion. Nach jedem Überfall auf dich, ob gelungen oder nicht, erhältst du 3 M€. Derselbe Überfall kann sie nicht stehlen.</p></div>
   <div class="corp"><img src="corp-logo-corsair-logistics.svg" alt="Logo von Corsair Logistics"><p><strong>Corsair Logistics</strong> (40 M€, benötigt Kolonien): Du beginnst mit 1 zusätzlichen Handelsflotte. Deine erste Blockade jeder Generation gibt keine Feindseligkeit.</p></div>
 </div>
 
@@ -308,18 +319,22 @@
 </div>
 <div class="score">
   <img src="warlord.png" alt="Symbol der Auszeichnung Kriegsherr">
-  <p><strong>Kriegsherr</strong> (Auszeichnung): die meisten Truppen im Vorrat plus Verteidigungsleiste.</p>
+  <p><strong>Kriegsherr</strong> (Auszeichnung): die höchste Truppenproduktion plus Verteidigungsleiste. Truppen im Vorrat zählen nicht.</p>
 </div>
-<p>Festung und Kriegsherr sind nur dabei, wenn sie beim Erstellen des Spiels zufällig gezogen oder von Hand gewählt werden. Die festen Sets der Karten enthalten sie nicht.</p>
+<p>Festung und Kriegsherr sind immer dabei, zusätzlich zu den üblichen Meilensteinen und Auszeichnungen. Einzige Ausnahme: Wählt ihr die Meilensteine und Auszeichnungen beim Erstellen des Spiels von Hand, gilt nur eure Auswahl.</p>
 <h3>Wertung am Spielende</h3>
 <ul>
-  <li><strong>−1 SP</strong> für jede Feindseligkeit.</li>
-  <li><strong>+1 SP</strong> für jede Stadt, die du besetzt hältst.</li>
-  <li>Auf Karten aufgedruckte SP wie üblich: zum Beispiel Orbitales Verteidigungsgitter (1 SP) und Neutralitätspakt (2 SP).</li>
+  <li><strong>−1 SP</strong> je 2 Feindseligkeit, zu deinen Gunsten gerundet: 0 oder 1 kostet nichts, 2 oder 3 kosten 1 SP, 4 oder 5 kosten 2 SP.</li>
+  <li><strong>+2 SP</strong> für jede Stadt, die du besetzt hältst.</li>
+  <li>Auf Karten aufgedruckte SP wie üblich: zum Beispiel Orbitales Verteidigungsgitter, Neutralitätspakt und Spionageabwehr (je 1 SP).</li>
 </ul>
 
 <h2>9. Fragen und Antworten</h2>
 <dl>
+  <dt>Wann lohnt sich ein Angriff?</dt>
+  <dd>Vergleiche deine Truppen mit der Beute. Gegen Verteidigung 0 kostet dich Plündern nur 1 Truppe und bringt bis zu 7 M€. Jeder Punkt Verteidigung kostet dich 1 Truppe mehr. Achte auch auf die Truppen des Ziels, denn es kann den Überfall vielleicht abwehren. Deine erste Feindseligkeit kostet nichts, eine zweite aber 1 SP.</dd>
+  <dt>Kann ich ohne Strafe zurückschlagen?</dt>
+  <dd>Ja, solange dein Ziel mehr Feindseligkeit hat als du. Dann ist dein gelungener Überfall Vergeltung und gibt keine Feindseligkeit. Deine eingesetzten Truppen verlierst du trotzdem.</dd>
   <dt>Was passiert bei Gleichstand?</dt>
   <dd>Der Verteidiger gewinnt. Dein Angriff muss die Verteidigung mindestens um die Differenz des Überfalls übertreffen, und jede Differenz beträgt mindestens 1.</dd>
   <dt>Wie oft kann ich überfallen werden?</dt>
@@ -327,11 +342,11 @@
   <dt>Gibt es eine Grenze, wie oft ich überfallen darf?</dt>
   <dd>Nein. Jeder Überfall ist eine Aktion, und du darfst in einer Generation mehrere verschiedene Gegner überfallen, wenn du es dir leisten kannst.</dd>
   <dt>Verliere ich Truppen, wenn mein Überfall scheitert?</dt>
-  <dd>Ja. Eingesetzte Truppen gehen immer verloren, auf beiden Seiten.</dd>
+  <dd>Ja. Die Truppen, die du einsetzt, gehen immer verloren.</dd>
   <dt>Wirken meine Schutzkarten auch gegen Überfälle?</dt>
   <dd>Ja. Karten, die dich vor anderen Spielern schützen, etwa Geschützte Habitate, Haustiere, Mond-Sicherheitsstationen, Privater Sicherheitsdienst und Botanische Expertise, wirken auch gegen Überfälle. Was geschützt ist, steht bei Überfällen gar nicht erst zur Wahl.</dd>
   <dt>Was kann ein Überfall nicht stehlen oder ändern?</dt>
-  <dd>Terraformwertung, Ozeane, Grünflächen und globale Parameter ändern sich nie. Truppen, Verteidigung und Feindseligkeit können nicht gestohlen werden. Sabotage kann die M€-Produktion nicht senken. Plündern nimmt nur die fünf genannten Rohstoffe. Beschlagnahmen verschiebt nur Tiere, Mikroben und Schweber. Spionage nimmt eine zufällige Karte aus der Hand, nie vom Tisch.</dd>
+  <dd>Terraformwertung, Ozeane, Grünflächen und globale Parameter ändern sich nie. Truppen, Verteidigung und Feindseligkeit können nicht gestohlen werden. Sabotage kann die M€-Produktion nicht senken. Plündern nimmt nur die fünf genannten Rohstoffe. Beschlagnahmen verschiebt nur Tiere, Mikroben und Schweber. Spionage nimmt eine Karte aus der Hand, nie vom Tisch.</dd>
   <dt>Warum wird ein erwarteter Überfall nicht angeboten?</dt>
   <dd>Ein Überfall wird nur angeboten, wenn seine Wirkung etwas bewirken könnte und du ihn mit deinen Truppen gewinnen könntest, bevor der Verteidiger antwortet.</dd>
   <dt>Kann ich im Solospiel überfallen?</dt>
