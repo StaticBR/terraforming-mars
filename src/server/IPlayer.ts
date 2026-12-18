@@ -27,6 +27,7 @@ import {Color} from '../common/Color';
 import {OrOptions} from './inputs/OrOptions';
 import {Stock} from './player/Stock';
 import {UnderworldPlayerData} from '../common/underworld/UnderworldPlayerData';
+import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {DeltaProjectPlayerModel} from '../common/models/DeltaProjectPlayerModel';
 import {AlliedParty} from '../common/turmoil/Types';
 import {IParty} from './turmoil/parties/IParty';
@@ -191,6 +192,7 @@ export interface IPlayer {
   totalDelegatesPlaced: number;
 
   underworldData: UnderworldPlayerData;
+  conflictData: ConflictPlayerData;
   deltaProjectData?: DeltaProjectPlayerModel;
   readonly alliedParty?: AlliedParty;
 

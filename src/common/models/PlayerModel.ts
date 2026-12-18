@@ -11,6 +11,7 @@ import {PartyName} from '../turmoil/PartyName';
 import {Agenda} from '../turmoil/Types';
 import {Tag} from '../cards/Tag';
 import {UnderworldPlayerData} from '../underworld/UnderworldPlayerData';
+import {ConflictPlayerData} from '../conflict/ConflictPlayerData';
 import {GlobalParameter} from '../GlobalParameter';
 import {DeltaProjectPlayerModel} from './DeltaProjectPlayerModel';
 
@@ -45,6 +46,7 @@ export type PublicPlayerModel = {
   citiesCount: number;
   coloniesCount: number;
   color: Color;
+  conflictData: ConflictPlayerData;
   deltaProject?: DeltaProjectPlayerModel;
   /** The Discord id of the user holding this seat, when it is claimed. Not sent to spectators. */
   discordId?: string;
