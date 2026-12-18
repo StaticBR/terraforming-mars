@@ -1,7 +1,8 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
-import {MAX_DEFENSE} from '@/common/conflict/constants';
+import {HOSTILITY_VP, MAX_DEFENSE} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
+import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
 
 type Track = 'troops' | 'troopProduction' | 'defense' | 'temporaryDefense' | 'hostility';
 
@@ -80,6 +81,14 @@ export class ConflictExpansion {
     if (options?.log === true && delta !== 0) {
       const messages = LOG_MESSAGES[track];
       player.game.log(delta > 0 ? messages.gained : messages.lost, (b) => b.player(player).number(Math.abs(delta)));
+    }
+  }
+
+  /** Adds the victory points lost to Hostility, if the player has any. */
+  public static calculateVictoryPoints(player: IPlayer, builder: VictoryPointsBreakdownBuilder): void {
+    const hostility = player.conflictData.hostility;
+    if (hostility > 0) {
+      builder.setVictoryPoints('victoryPoints', hostility * HOSTILITY_VP, 'Hostility');
     }
   }
 
