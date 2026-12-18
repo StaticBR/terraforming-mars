@@ -20,5 +20,9 @@
   "Hostility": "Feindseligkeit",
   "Hostility (-1 VP each)": "Feindseligkeit (je -1 SP)",
   "Already raided this generation": "In dieser Generation bereits überfallen",
-  "Attack bonus on the next raid": "Angriffsbonus beim nächsten Überfall"
+  "Attack bonus on the next raid": "Angriffsbonus beim nächsten Überfall",
+  "Recruit:SP": "Rekrutieren",
+  "Fortify:SP": "Befestigen",
+  "Spend 8 M€ to increase your troop production 1 step.": "Bezahle 8 M€, um deine Truppenproduktion um 1 zu erhöhen.",
+  "Spend 10 M€ to increase your Defense 1 step.": "Bezahle 10 M€, um deine Verteidigung um 1 zu erhöhen."
 }
