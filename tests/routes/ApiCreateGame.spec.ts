@@ -36,6 +36,7 @@ function newGameConfigForTest(): NewGameConfig {
       starwars: false,
       underworld: false,
       deltaProject: false,
+      conflict: false,
       extras: false,
     },
     boards: [BoardName.THARSIS],

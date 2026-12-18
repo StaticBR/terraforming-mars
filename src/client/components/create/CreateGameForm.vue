@@ -175,6 +175,12 @@
                 <span v-i18n>Delta Project</span>&nbsp;<span title="Alpha — work in progress">(&#945;)</span><span></span>&nbsp;<a :href="wikiUrls.deltaProject" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
               </label>
 
+              <input type="checkbox" name="conflict" id="conflict-checkbox" v-model="expansions.conflict">
+              <label for="conflict-checkbox" class="expansion-button">
+                <div class="create-game-expansion-icon expansion-icon-conflict"></div>
+                <span v-i18n>Red Planet Conflict</span>&nbsp;<span :title="$t('Alpha — work in progress')">(&#945;)</span><span></span>&nbsp;<a :href="wikiUrls.conflict" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+              </label>
+
               <input type="checkbox" name="extras" id="extras-checkbox" v-model="expansions.extras">
               <label for="extras-checkbox" class="expansion-button">
                 <div class="create-game-expansion-icon expansion-icon-extras"></div>

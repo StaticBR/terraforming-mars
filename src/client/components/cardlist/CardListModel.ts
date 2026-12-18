@@ -40,6 +40,7 @@ const MODULE_ABBREVIATIONS = {
   starwars: 'w',
   underworld: 'u',
   deltaProject: 'd',
+  conflict: 'R',
   extras: 'x',
 } satisfies Record<GameModule, string>;
 
@@ -101,6 +102,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
       starwars: true,
       underworld: true,
       deltaProject: true,
+      conflict: true,
       extras: true,
     },
     types: {

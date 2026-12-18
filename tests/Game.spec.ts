@@ -968,6 +968,14 @@ describe('Game', () => {
     expect(deserialized.pathfindersData).is.undefined;
   });
 
+  it('deserializing a Red Planet Conflict game', () => {
+    const [game] = testGame(2, {expansions: {conflict: true}, skipInitialCardSelection: false});
+    expect(game.phase).eq(Phase.RESEARCH);
+    const deserialized = Game.deserialize(game.serialize());
+    expect(deserialized.gameOptions.expansions.conflict).is.true;
+    expect(deserialized.phase).eq(Phase.RESEARCH);
+  });
+
   it('deserializing a game replaces invalid escape velocity options with defaults', () => {
     const player = TestPlayer.BLUE.newPlayer();
     const game = Game.newInstance('gameid', [player], player.id, 'spectatorid', {

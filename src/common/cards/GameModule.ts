@@ -14,6 +14,7 @@ export const EXPANSIONS = [
   'starwars',
   'underworld',
   'deltaProject',
+  'conflict',
   'extras',
 ] as const;
 
@@ -43,6 +44,7 @@ export const MODULE_NAMES = {
   starwars: 'Star Wars',
   underworld: 'Underworld',
   deltaProject: 'Delta Project',
+  conflict: 'Red Planet Conflict',
   extras: 'Extras',
 } as const satisfies Record<GameModule, string>;
 
@@ -62,5 +64,6 @@ export const DEFAULT_EXPANSIONS = {
   starwars: false,
   underworld: false,
   deltaProject: false,
+  conflict: false,
   extras: false,
 } as const satisfies Expansions;

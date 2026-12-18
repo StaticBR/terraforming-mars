@@ -67,6 +67,7 @@ describe('ApiGame', () => {
             'ceo': false,
             'colonies': false,
             'community': false,
+            'conflict': false,
             'corpera': true,
             'deltaProject': false,
             'extras': false,

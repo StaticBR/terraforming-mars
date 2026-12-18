@@ -17,6 +17,7 @@ import {PRELUDE2_CARD_MANIFEST} from './prelude2/Prelude2CardManifest';
 import {STAR_WARS_CARD_MANIFEST} from './starwars/StarwarsCardManifest';
 import {UNDERWORLD_CARD_MANIFEST} from './underworld/UnderworldCardManifest';
 import {DELTA_PROJECT_CARD_MANIFEST} from './delta/DeltaProjectCardManifest';
+import {CONFLICT_CARD_MANIFEST} from '@/server/cards/conflict/ConflictCardManifest';
 import {EXTRAS_CARD_MANIFEST} from '@/server/cards/extras/ExtrasCardManifest';
 
 export const ALL_MODULE_MANIFESTS: Array<ModuleManifest> = [
@@ -36,5 +37,6 @@ export const ALL_MODULE_MANIFESTS: Array<ModuleManifest> = [
   STAR_WARS_CARD_MANIFEST,
   UNDERWORLD_CARD_MANIFEST,
   DELTA_PROJECT_CARD_MANIFEST,
+  CONFLICT_CARD_MANIFEST,
   EXTRAS_CARD_MANIFEST,
 ];
