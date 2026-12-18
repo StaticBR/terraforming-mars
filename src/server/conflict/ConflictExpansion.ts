@@ -5,6 +5,7 @@ import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {Resource} from '@/common/Resource';
 import {Space} from '../boards/Space';
 import {IPlayer} from '../IPlayer';
+import {IColony} from '../colonies/IColony';
 import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
 
 type Track = 'troops' | 'troopProduction' | 'defense' | 'temporaryDefense' | 'hostility';
@@ -104,6 +105,17 @@ export class ConflictExpansion {
       occupier.production.add(Resource.MEGACREDITS, -1, {log: true});
     }
     owner.production.add(Resource.MEGACREDITS, 1, {log: true});
+  }
+
+  /**
+   * Redirects the colony bonuses of `target` on `colony` to `attacker` until the end of the generation.
+   *
+   * Counts as one more blockade by `attacker` this generation.
+   */
+  public static blockade(attacker: IPlayer, target: IPlayer, colony: IColony): void {
+    colony.blockades.push({attacker: attacker.id, target: target.id});
+    attacker.conflictData.blockades++;
+    attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
   }
 
   /** Adds the victory points from occupied cities and the points lost to Hostility. */
