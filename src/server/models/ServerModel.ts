@@ -453,6 +453,9 @@ export class Server {
       if (space.coOwner !== undefined) {
         model.coOwner = space.coOwner.color;
       }
+      if (space.occupier !== undefined) {
+        model.occupier = space.occupier.color;
+      }
 
       return model;
     });

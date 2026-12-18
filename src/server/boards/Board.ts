@@ -355,6 +355,9 @@ export abstract class Board {
         if (space.coOwner !== undefined) {
           serialized.coOwner = space.coOwner.id;
         }
+        if (space.occupier !== undefined) {
+          serialized.occupier = space.occupier.id;
+        }
         if (space.volcanic) {
           serialized.volcanic = true;
         }
@@ -374,6 +377,7 @@ export abstract class Board {
     const player = this.findPlayer(players, serialized.player);
     const excavator = this.findPlayer(players, serialized.excavator);
     const coOwner = this.findPlayer(players, serialized.coOwner);
+    const occupier = this.findPlayer(players, serialized.occupier);
     const space: Space = {
       id: serialized.id,
       spaceType: serialized.spaceType,
@@ -408,6 +412,9 @@ export abstract class Board {
     }
     if (coOwner !== undefined) {
       space.coOwner = coOwner;
+    }
+    if (occupier !== undefined) {
+      space.occupier = occupier;
     }
     if (serialized.volcanic !== undefined) {
       space.volcanic = serialized.volcanic;

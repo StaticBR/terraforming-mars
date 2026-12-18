@@ -40,6 +40,9 @@ export type Space = {
   /** Optional underworld player who excavated at this space. */
   excavator?: IPlayer;
 
+  /** The player whose Red Planet Conflict occupation marker sits on this city. The owner keeps the tile. */
+  occupier?: IPlayer;
+
   /** This tile's co-owner. Used for The Moon's Hostile Takeover card. */
   coOwner?: IPlayer;
 }

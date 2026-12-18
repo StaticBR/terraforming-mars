@@ -22,6 +22,7 @@ export type SpaceModel = {
   cathedral?: true; // Absent or true
   nomads?: true; // Absent or true
   coOwner?: Color;
+  occupier?: Color;
 
   undergroundResource?: UndergroundResourceToken;
   excavator?: Color;

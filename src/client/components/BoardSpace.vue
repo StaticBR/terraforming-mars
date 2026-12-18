@@ -24,6 +24,7 @@
       </template>
       <BoardSpaceCube v-if="space.cube !== undefined" :cube="space.cube" />
       <UndergroundToken v-if="claimedToken !== undefined" :token="claimedToken" location="board" />
+      <div v-if="space.occupier !== undefined" class="occupation-marker" :class="'occupation-marker--' + space.occupier" data-test="occupier"></div>
       <div v-if="space.excavator !== undefined" class="underground-excavator" :class="'underground-excavator--' + space.excavator"></div>
       <div v-if="space.spaceType === SpaceType.DEFLECTION_ZONE" class="board-space-type-deflection-zone"></div>
     </template>

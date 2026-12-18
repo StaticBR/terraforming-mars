@@ -1629,6 +1629,7 @@ export class Game implements IGame, Logger {
     const space = this.board.getSpaceOrThrow(spaceId);
     space.tile = undefined;
     space.player = undefined;
+    space.occupier = undefined;
   }
 
   /**

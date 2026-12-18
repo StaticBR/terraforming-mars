@@ -9,9 +9,10 @@ import {forceGenerationEnd, formatMessage} from '../TestingUtils';
 describe('ConflictExpansion', () => {
   let game: IGame;
   let player: TestPlayer;
+  let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player] = testGame(2, {expansions: {conflict: true}});
+    [game, player, player2] = testGame(2, {expansions: {conflict: true}});
   });
 
   for (const run of [
@@ -67,6 +68,27 @@ describe('ConflictExpansion', () => {
       expect(breakdown.negativeVP).eq(0);
     });
   }
+
+  it('scores 1 VP per occupied city for the occupier only', () => {
+    const space = game.board.getAvailableSpacesOnLand(player2)[0];
+    game.addCity(player2, space);
+    const cityVP = calculateVictoryPoints(player2).victoryPoints;
+    space.occupier = player;
+
+    expect(calculateVictoryPoints(player).victoryPoints).eq(1);
+    expect(calculateVictoryPoints(player2).victoryPoints).eq(cityVP);
+    expect(calculateVictoryPoints(player).detailsCards).deep.eq([{cardName: 'Occupied cities', victoryPoint: 1}]);
+  });
+
+  it('removing the tile removes the marker', () => {
+    const space = game.board.getAvailableSpacesOnLand(player)[0];
+    game.addCity(player, space);
+    space.occupier = player2;
+
+    game.removeTile(space.id);
+
+    expect(space.occupier).is.undefined;
+  });
 
   it('resets generational state at the end of the generation', () => {
     player.conflictData = {

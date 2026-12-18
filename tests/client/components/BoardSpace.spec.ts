@@ -3,6 +3,7 @@ import {globalConfig} from './getLocalVue';
 import {expect} from 'chai';
 import BoardSpace from '@/client/components/BoardSpace.vue';
 import {SpaceType} from '@/common/boards/SpaceType';
+import {TileType} from '@/common/TileType';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 
 describe('BoardSpace', () => {
@@ -54,5 +55,24 @@ describe('BoardSpace', () => {
 
     expect(wrapper.find('[data-test="cube"]').exists()).is.true;
     expect(wrapper.find('.board-space-bonuses').exists()).is.false;
+  });
+
+  it('renders the occupation marker in the occupier color', () => {
+    const wrapper = mount(BoardSpace, {
+      ...globalConfig,
+      props: {
+        space: {
+          id: '09',
+          bonus: [],
+          spaceType: SpaceType.LAND,
+          color: 'red',
+          tileType: TileType.CITY,
+          occupier: 'blue',
+        },
+        tileView: 'show',
+      },
+    });
+
+    expect(wrapper.find('[data-test="occupier"]').classes()).to.contain('occupation-marker--blue');
   });
 });
