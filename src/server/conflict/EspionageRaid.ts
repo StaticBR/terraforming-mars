@@ -1,9 +1,9 @@
 import {inplaceRemove} from '@/common/utils/utils';
-import {OrOptions} from '../inputs/OrOptions';
-import {SelectCard} from '../inputs/SelectCard';
-import {SelectOption} from '../inputs/SelectOption';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectCard} from '@/server/inputs/SelectCard';
+import {SelectOption} from '@/server/inputs/SelectOption';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {ForeignActions} from './ForeignActions';
 import {IRaidHandler} from './IRaidHandler';
 import {RaidRequest} from './Raid';
@@ -46,8 +46,21 @@ export class EspionageRaid implements IRaidHandler {
       .reduce();
   }
 
-  private getActionCards({attacker, target}: RaidRequest) {
-    return ForeignActions.getCards(attacker, target);
+  /** The actions the attacker could use once `source` is paid for and has left their hand. */
+  private getActionCards({attacker, target, source, unpaidCost = 0}: RaidRequest) {
+    const {cardsInHand, stock} = attacker;
+    const {megacredits, steel} = stock;
+    const missing = Math.max(unpaidCost - megacredits, 0);
+    attacker.cardsInHand = cardsInHand.filter((card) => card !== source);
+    stock.megacredits = Math.max(megacredits - unpaidCost, 0);
+    stock.steel = Math.max(steel - Math.ceil(missing / attacker.getSteelValue()), 0);
+    try {
+      return ForeignActions.getCards(attacker, target);
+    } finally {
+      attacker.cardsInHand = cardsInHand;
+      stock.megacredits = megacredits;
+      stock.steel = steel;
+    }
   }
 
   private canTakeCard({target}: RaidRequest): boolean {

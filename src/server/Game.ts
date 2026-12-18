@@ -424,7 +424,8 @@ export class Game implements IGame, Logger {
         gameOptions.initialDraftVariant ||
         gameOptions.preludeDraftVariant ||
         gameOptions.expansions.underworld ||
-        gameOptions.expansions.moon) {
+        gameOptions.expansions.moon ||
+        gameOptions.expansions.conflict) {
         player.dealtCorporationCards.push(...corporationDeck.drawN(game, gameOptions.startingCorporations));
         if (gameOptions.initialDraftVariant === false) {
           player.dealtProjectCards.push(...projectDeck.drawN(game, 10));

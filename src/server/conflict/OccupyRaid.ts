@@ -1,7 +1,7 @@
 import {Resource} from '@/common/Resource';
-import {SelectSpace} from '../inputs/SelectSpace';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {SelectSpace} from '@/server/inputs/SelectSpace';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {IRaidHandler, RaidPlaces} from './IRaidHandler';
 import {RaidRequest} from './Raid';
 

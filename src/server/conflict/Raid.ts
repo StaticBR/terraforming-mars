@@ -1,11 +1,11 @@
 import {RAID_MARGINS, RaidLoot} from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {sum} from '@/common/utils/utils';
-import {Board} from '../boards/Board';
-import {Space} from '../boards/Space';
-import {ICard} from '../cards/ICard';
-import {IColony} from '../colonies/IColony';
-import {IPlayer} from '../IPlayer';
+import {Board} from '@/server/boards/Board';
+import {Space} from '@/server/boards/Space';
+import {ICard} from '@/server/cards/ICard';
+import {IColony} from '@/server/colonies/IColony';
+import {IPlayer} from '@/server/IPlayer';
 
 /** A raid that `attacker` could make, before any troops are committed. */
 export type RaidRequest = {
@@ -18,12 +18,22 @@ export type RaidRequest = {
   colony?: IColony;
   /** The card that started this raid. */
   source?: ICard;
-  /** Attack for this raid only. Default is 0. */
+  /**
+   * Attack for this raid only.
+   *
+   * Default is 0.
+   */
   attackBonus?: number;
-  /** The fewest troops the attacker may commit. Default is 1. */
+  /**
+   * The fewest troops the attacker may commit.
+   *
+   * Default is 1.
+   */
   minTroops?: number;
   /** What a Plunder raid may steal, instead of the usual loot. */
   loot?: ReadonlyArray<RaidLoot>;
+  /** M€ the attacker still has to pay for `source` before the raid. */
+  unpaidCost?: number;
 }
 
 /** The strength and legality of raids. */

@@ -1,8 +1,8 @@
-import {SelectColony} from '../inputs/SelectColony';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
-import {IPlayer} from '../IPlayer';
-import {IColony} from '../colonies/IColony';
+import {SelectColony} from '@/server/inputs/SelectColony';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
+import {IPlayer} from '@/server/IPlayer';
+import {IColony} from '@/server/colonies/IColony';
 import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler, RaidPlaces} from './IRaidHandler';
 import {RaidRequest} from './Raid';

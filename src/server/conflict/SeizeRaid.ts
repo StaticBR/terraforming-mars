@@ -1,11 +1,11 @@
 import {CardResource} from '@/common/CardResource';
 import {SEIZE_LIMIT} from '@/common/conflict/constants';
-import {ICard} from '../cards/ICard';
-import {AddResourcesToCard} from '../deferredActions/AddResourcesToCard';
-import {RemoveResourcesFromCard} from '../deferredActions/RemoveResourcesFromCard';
-import {SelectCard} from '../inputs/SelectCard';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {ICard} from '@/server/cards/ICard';
+import {AddResourcesToCard} from '@/server/deferredActions/AddResourcesToCard';
+import {RemoveResourcesFromCard} from '@/server/deferredActions/RemoveResourcesFromCard';
+import {SelectCard} from '@/server/inputs/SelectCard';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {IRaidHandler} from './IRaidHandler';
 import {RaidRequest} from './Raid';
 

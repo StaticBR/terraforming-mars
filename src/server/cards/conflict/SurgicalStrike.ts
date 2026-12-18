@@ -1,5 +1,5 @@
 import {IProjectCard} from '@/server/cards/IProjectCard';
-import {IPlayer} from '@/server/IPlayer';
+import {CanAffordOptions, IPlayer} from '@/server/IPlayer';
 import {Tag} from '@/common/cards/Tag';
 import {Card} from '@/server/cards/Card';
 import {CardType} from '@/common/cards/CardType';
@@ -27,8 +27,8 @@ export class SurgicalStrike extends Card implements IProjectCard {
     });
   }
 
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    return RaidDeferred.getRaids(player, OPTIONS).length > 0;
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
+    return RaidDeferred.getRaids(player, {...OPTIONS, source: this, unpaidCost: canAffordOptions.cost}).length > 0;
   }
 
   public override bespokePlay(player: IPlayer) {

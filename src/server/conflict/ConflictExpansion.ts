@@ -1,15 +1,16 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP, RAID_HOSTILITY} from '@/common/conflict/constants';
-import {IGame} from '../IGame';
+import {IGame} from '@/server/IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
+import {ColonyBenefit} from '@/common/colonies/ColonyBenefit';
 import {CardName} from '@/common/cards/CardName';
 import {Resource} from '@/common/Resource';
 import {PlayerId} from '@/common/Types';
-import {Space} from '../boards/Space';
-import {SelectSpace} from '../inputs/SelectSpace';
-import {IPlayer} from '../IPlayer';
-import {IColony} from '../colonies/IColony';
-import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
+import {Space} from '@/server/boards/Space';
+import {SelectSpace} from '@/server/inputs/SelectSpace';
+import {IPlayer} from '@/server/IPlayer';
+import {IColony} from '@/server/colonies/IColony';
+import {VictoryPointsBreakdownBuilder} from '@/server/game/VictoryPointsBreakdownBuilder';
 
 type Track = 'troops' | 'troopProduction' | 'defense' | 'temporaryDefense' | 'hostility';
 
@@ -128,9 +129,14 @@ export class ConflictExpansion {
     owner.production.add(Resource.MEGACREDITS, 1, {log: true});
   }
 
-  /** True if `target` has a colony on `colony` and is not yet blockaded there. */
+  /**
+   * True if `target` has a colony on `colony` and is not yet blockaded there.
+   *
+   * Colonies that cost their owners something, like Titania, can't be blockaded.
+   */
   public static isBlockadeTarget(target: IPlayer, colony: IColony): boolean {
-    return colony.colonies.includes(target.id) &&
+    return colony.metadata.colony.type !== ColonyBenefit.LOSE_RESOURCES &&
+      colony.colonies.includes(target.id) &&
       colony.blockades.every((blockade) => blockade.target !== target.id);
   }
 

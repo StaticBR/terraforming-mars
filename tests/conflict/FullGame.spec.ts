@@ -11,12 +11,14 @@ import {CONFLICT_CARD_MANIFEST} from '@/server/cards/conflict/ConflictCardManife
 import {CardManifest} from '@/server/cards/ModuleManifest';
 import {newCard} from '@/server/createCard';
 import {Game} from '@/server/Game';
+import {DEFAULT_GAME_OPTIONS} from '@/server/game/GameOptions';
 import {IGame} from '@/server/IGame';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {SelectAmount} from '@/server/inputs/SelectAmount';
 import {IPlayer} from '@/server/IPlayer';
 import {InMemoryDatabase} from '../testing/InMemoryDatabase';
 import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
+import {TestPlayer} from '../TestPlayer';
 import {TestGameOptions, testGame} from '../TestGame';
 import {forceGenerationEnd, formatMessage} from '../TestingUtils';
 
@@ -254,5 +256,12 @@ describe('Red Planet Conflict full game', () => {
     }
     expect([...game.colonies, ...game.discardedColonies].map(toName)).does.not.include(ColonyName.DEIMOS_GARRISON);
     expect(game.tags).does.not.include('military');
+  });
+
+  it('deals corporations to beginners', () => {
+    const beginner = TestPlayer.BLUE.newPlayer({beginner: true});
+    Game.newInstance('gameid', [beginner], beginner.id, 'spectatorid', {expansions: {...DEFAULT_GAME_OPTIONS.expansions, corpera: true, conflict: true}});
+
+    expect(beginner.dealtCorporationCards).is.not.empty;
   });
 });
