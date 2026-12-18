@@ -1,5 +1,5 @@
-import {ColonyBenefit} from '../../common/colonies/ColonyBenefit';
-import {ColonyName} from '../../common/colonies/ColonyName';
+import {ColonyBenefit} from '@/common/colonies/ColonyBenefit';
+import {ColonyName} from '@/common/colonies/ColonyName';
 import {Colony} from './Colony';
 
 export class DeimosGarrison extends Colony {

@@ -1,6 +1,7 @@
 import {expect} from 'chai';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {cast} from '@/common/utils/utils';
+import {Titania} from '@/server/cards/community/Titania';
 import {IColony} from '@/server/colonies/IColony';
 import {RaidDeferred} from '@/server/conflict/RaidDeferred';
 import {IGame} from '@/server/IGame';
@@ -66,6 +67,14 @@ describe('BlockadeRaid', () => {
 
     luna.visitors = [];
     luna.blockades.push({attacker: player3.id, target: player2.id});
+    expect(selectRaid()).is.undefined;
+  });
+
+  it('excludes Titania, whose colony bonus is a fee', () => {
+    const titania = new Titania();
+    titania.addColony(player2);
+    game.colonies = [titania];
+
     expect(selectRaid()).is.undefined;
   });
 

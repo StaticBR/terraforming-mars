@@ -1,4 +1,4 @@
-import {PlayerInput} from '../PlayerInput';
+import {PlayerInput} from '@/server/PlayerInput';
 import {RaidRequest} from './Raid';
 
 /** The choice of where to raid, for raids against a city or colony. */

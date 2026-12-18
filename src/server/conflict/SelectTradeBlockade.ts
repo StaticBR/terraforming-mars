@@ -1,10 +1,10 @@
-import {IColony} from '../colonies/IColony';
-import {DeferredAction} from '../deferredActions/DeferredAction';
-import {OrOptions} from '../inputs/OrOptions';
-import {SelectOption} from '../inputs/SelectOption';
-import {IPlayer} from '../IPlayer';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {IColony} from '@/server/colonies/IColony';
+import {DeferredAction} from '@/server/deferredActions/DeferredAction';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectOption} from '@/server/inputs/SelectOption';
+import {IPlayer} from '@/server/IPlayer';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {ConflictExpansion} from './ConflictExpansion';
 import {Raid} from './Raid';
 

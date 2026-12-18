@@ -1,13 +1,13 @@
 import {RAID_HOSTILITY, RAID_MARGINS, RAIDED_TEMPORARY_DEFENSE} from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
-import {DeferredAction} from '../deferredActions/DeferredAction';
-import {Priority} from '../deferredActions/Priority';
-import {OrOptions} from '../inputs/OrOptions';
-import {SelectAmount} from '../inputs/SelectAmount';
-import {SelectOption} from '../inputs/SelectOption';
-import {IPlayer} from '../IPlayer';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {DeferredAction} from '@/server/deferredActions/DeferredAction';
+import {Priority} from '@/server/deferredActions/Priority';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectAmount} from '@/server/inputs/SelectAmount';
+import {SelectOption} from '@/server/inputs/SelectOption';
+import {IPlayer} from '@/server/IPlayer';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler} from './IRaidHandler';
 import {BlockadeRaid} from './BlockadeRaid';
@@ -29,8 +29,12 @@ const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHan
   ['liberate', new LiberateRaid()],
 ]);
 
-type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops' | 'loot'> & {
-  /** The types of raid to offer. Default is all of them. */
+type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops' | 'loot' | 'unpaidCost'> & {
+  /**
+   * The types of raid to offer.
+   *
+   * Default is all of them.
+   */
   types?: ReadonlyArray<RaidType>;
 };
 

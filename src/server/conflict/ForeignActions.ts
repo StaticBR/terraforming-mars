@@ -1,7 +1,7 @@
 import {CardName} from '@/common/cards/CardName';
 import {CardType} from '@/common/cards/CardType';
-import {IActionCard, ICard, isIActionCard, isIHasCheckLoops} from '../cards/ICard';
-import {IPlayer} from '../IPlayer';
+import {IActionCard, ICard, isIActionCard, isIHasCheckLoops} from '@/server/cards/ICard';
+import {IPlayer} from '@/server/IPlayer';
 
 const EXCLUDED_TYPES: ReadonlySet<CardType> = new Set([CardType.CORPORATION, CardType.CEO]);
 

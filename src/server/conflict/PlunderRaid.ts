@@ -1,9 +1,9 @@
 import {PLUNDER_LOOT} from '@/common/conflict/constants';
-import {StealResources} from '../deferredActions/StealResources';
-import {OrOptions} from '../inputs/OrOptions';
-import {SelectOption} from '../inputs/SelectOption';
-import {message} from '../logs/MessageBuilder';
-import {PlayerInput} from '../PlayerInput';
+import {StealResources} from '@/server/deferredActions/StealResources';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectOption} from '@/server/inputs/SelectOption';
+import {message} from '@/server/logs/MessageBuilder';
+import {PlayerInput} from '@/server/PlayerInput';
 import {IRaidHandler} from './IRaidHandler';
 import {RaidRequest} from './Raid';
 

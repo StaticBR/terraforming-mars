@@ -1,7 +1,11 @@
 import {Resource} from '@/common/Resource';
 import {RaidType} from './RaidType';
 
-/** The top of the Defense track. Gains above it are lost. */
+/**
+ * The top of the Defense track.
+ *
+ * Gains above it are lost.
+ */
 export const MAX_DEFENSE = 10;
 
 /** Victory points for each Hostility marker at game end. */
@@ -30,7 +34,11 @@ export const RAIDED_TEMPORARY_DEFENSE = 2;
 /** Up to `amount` of `resource`, which a Plunder raid may steal. */
 export type RaidLoot = {resource: Resource, amount: number};
 
-/** What Plunder may steal. The attacker takes one of these. */
+/**
+ * What Plunder may steal.
+ *
+ * The attacker takes one of these.
+ */
 export const PLUNDER_LOOT: ReadonlyArray<RaidLoot> = [
   {resource: Resource.MEGACREDITS, amount: 5},
   {resource: Resource.STEEL, amount: 3},
