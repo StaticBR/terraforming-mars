@@ -18,7 +18,7 @@ export class SurgicalStrike extends Card implements IProjectCard {
       cost: 6,
 
       metadata: {
-        description: 'Raid an opponent with +3 Attack. You may commit no troops.',
+        description: 'Raid an opponent with +3 Attack. You don\'t need to commit troops.',
         cardNumber: 'RPC07',
         renderData: CardRenderer.builder((b) => {
           b.raid().text('+3 attack');

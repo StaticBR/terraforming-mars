@@ -19,7 +19,7 @@ export class CommandeerShipment extends Card implements IProjectCard {
       cost: 5,
 
       metadata: {
-        description: 'Plunder an opponent with +1 Attack, stealing up to 4 titanium instead of the usual loot. You may commit no troops.',
+        description: 'Plunder an opponent with +1 Attack, stealing up to 4 titanium instead of the usual loot. You don\'t need to commit troops.',
         cardNumber: 'RPC08',
         renderData: CardRenderer.builder((b) => {
           b.raid().text('+1 attack').br;
