@@ -1091,6 +1091,7 @@ export enum CardName {
   SURGICAL_STRIKE = 'Surgical Strike',
   COMMANDEER_SHIPMENT = 'Commandeer Shipment',
   LIBERATION_FRONT = 'Liberation Front',
+  SPY_SATELLITE = 'Spy Satellite',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',
