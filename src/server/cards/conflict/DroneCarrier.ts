@@ -4,6 +4,7 @@ import {Card} from '@/server/cards/Card';
 import {CardType} from '@/common/cards/CardType';
 import {CardName} from '@/common/cards/CardName';
 import {CardResource} from '@/common/CardResource';
+import {Size} from '@/common/cards/render/Size';
 import {CardRenderer} from '@/server/cards/render/CardRenderer';
 import {IActionCard} from '@/server/cards/ICard';
 import {IPlayer} from '@/server/IPlayer';
@@ -28,10 +29,10 @@ export class DroneCarrier extends Card implements IProjectCard, IActionCard {
             eb.resource(CardResource.FLOATER).startEffect.defense(1);
           }).br;
           b.action('Add 1 floater here, or remove 2 floaters here for +2 Attack on your next raid.', (ab) => {
-            ab.empty().startAction.resource(CardResource.FLOATER).or().minus().resource(CardResource.FLOATER, 2).text('+2 attack');
+            ab.empty().startAction.resource(CardResource.FLOATER).or().minus().resource(CardResource.FLOATER, 2).text('+2 attack', {size: Size.SMALL});
           });
         }),
-        description: 'Requires Venus 8%.',
+        description: {text: 'Requires Venus 8%.', align: 'right'},
       },
     });
   }
