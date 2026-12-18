@@ -133,15 +133,48 @@ describe('MilestoneAwardSelector', () => {
     expect(intersection(milestones, avoidedMilestones)).is.empty;
   });
 
-  it('Conflict milestones and awards are candidates only with the expansion', () => {
-    const options = {...DEFAULT_GAME_OPTIONS, randomMA: RandomMAOptionType.LIMITED};
-    const [without, withoutAwards] = getCandidates(options);
-    expect(without).does.not.include('Fortress');
-    expect(withoutAwards).does.not.include('Warlord');
+  it('Fortress and Warlord are never random candidates', () => {
+    const [milestones, awards] = getCandidates({
+      ...DEFAULT_GAME_OPTIONS,
+      randomMA: RandomMAOptionType.LIMITED,
+      expansions: {...DEFAULT_GAME_OPTIONS.expansions, conflict: true},
+    });
+    expect(milestones).does.not.include('Fortress');
+    expect(awards).does.not.include('Warlord');
+  });
 
-    const [milestones, awards] = getCandidates({...options, expansions: {...options.expansions, conflict: true}});
-    expect(milestones).includes('Fortress');
-    expect(awards).includes('Warlord');
+  for (const run of [
+    {randomMA: RandomMAOptionType.NONE, boardName: BoardName.THARSIS},
+    {randomMA: RandomMAOptionType.NONE, boardName: BoardName.HELLAS, venus: true},
+    {randomMA: RandomMAOptionType.NONE, boardName: BoardName.AMAZONIS_PLANITIA_FAN},
+    {randomMA: RandomMAOptionType.NONE, boardName: BoardName.HOLLANDIA},
+    {randomMA: RandomMAOptionType.LIMITED, boardName: BoardName.THARSIS},
+    {randomMA: RandomMAOptionType.UNLIMITED, boardName: BoardName.THARSIS, venus: true},
+    {randomMA: RandomMAOptionType.LIMITED, boardName: BoardName.THARSIS, modularMA: true},
+  ] as const) {
+    it('Conflict adds Fortress and Warlord exactly once ' + JSON.stringify(run), () => {
+      const options = {...run, expansions: {...DEFAULT_GAME_OPTIONS.expansions, venus: 'venus' in run}};
+      for (let idx = 0; idx < 50; idx++) {
+        const without = choose(options);
+        const mas = choose({...options, expansions: {...options.expansions, conflict: true}});
+
+        expect(mas.milestones.filter((name) => name === 'Fortress')).has.length(1);
+        expect(mas.awards.filter((name) => name === 'Warlord')).has.length(1);
+        expect(mas.milestones).has.length(without.milestones.length + 1);
+        expect(mas.awards).has.length(without.awards.length + 1);
+      }
+    });
+  }
+
+  it('Conflict leaves hand-picked milestones and awards as chosen', () => {
+    const customMA = {milestones: ['Terraformer', 'Mayor', 'Gardener'], awards: ['Landlord', 'Banker', 'Scientist']} as const;
+    const mas = choose({
+      randomMA: RandomMAOptionType.MANUAL,
+      customMA,
+      expansions: {...DEFAULT_GAME_OPTIONS.expansions, conflict: true},
+    });
+    expect(mas.milestones).deep.eq(customMA.milestones);
+    expect(mas.awards).deep.eq(customMA.awards);
   });
 
   it('nova maps with no randomness render correctly', () => {

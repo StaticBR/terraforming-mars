@@ -12,17 +12,17 @@ describe('Warlord', () => {
     [/* game */, player] = testGame(2, {expansions: {conflict: true}});
   });
 
-  it('Adds troops and Defense track', () => {
+  it('Adds troop production and Defense track', () => {
     expect(award.getScore(player)).eq(0);
 
-    player.conflictData.troops = 3;
+    player.conflictData.troopProduction = 3;
     expect(award.getScore(player)).eq(3);
 
     player.conflictData.defense = 4;
     expect(award.getScore(player)).eq(7);
 
     player.conflictData.temporaryDefense = 2;
-    player.conflictData.troopProduction = 5;
+    player.conflictData.troops = 5;
     expect(award.getScore(player)).eq(7);
   });
 });

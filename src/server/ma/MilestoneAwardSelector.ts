@@ -54,7 +54,21 @@ const UNLIMITED_SYNERGY: Constraints = {
   highThreshold: 100,
 };
 
+/**
+ * Draws the milestones and awards for a game.
+ *
+ * With the Red Planet Conflict expansion, Fortress and Warlord are always added to what is drawn, except for hand-picked sets.
+ */
 export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilestonesAndAwards {
+  const drawn = drawMilestonesAndAwards(gameOptions);
+  if (gameOptions.expansions.conflict && gameOptions.randomMA !== RandomMAOptionType.MANUAL) {
+    drawn.milestones.push(...milestoneManifest.expansions['conflict']);
+    drawn.awards.push(...awardManifest.expansions['conflict']);
+  }
+  return drawn;
+}
+
+function drawMilestonesAndAwards(gameOptions: GameOptions): DrawnMilestonesAndAwards {
   let drawnMilestonesAndAwards: DrawnMilestonesAndAwards = {
     milestones: [],
     awards: [],
@@ -168,6 +182,11 @@ export const BOARDS_WITHOUT_VOLCANIC_SPACES: ReadonlyArray<BoardName> = [
  */
 export function getCandidates(gameOptions: GameOptions): [Array<MilestoneName>, Array<AwardName>] {
   function include<T extends string>(name: T, manifest: MAManifest<T, unknown>): boolean {
+    // Always in play with the expansion, so never drawn.
+    if ((manifest.expansions['conflict'] as ReadonlyArray<string>).includes(name)) {
+      return false;
+    }
+
     // Never include deprecated MAs in random candidates.  They generally have "more official" versions that will be
     // considered for inclusion.
     if (manifest.all[name].deprecated) {
