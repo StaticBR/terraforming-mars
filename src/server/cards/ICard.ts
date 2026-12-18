@@ -87,6 +87,8 @@ export interface ICard {
   getRaidDefenseBonus?(player: IPlayer): number;
   /** False if this card forbids its owner, `player`, to raid. */
   canRaid?(player: IPlayer): boolean;
+  /** Called after a raid on `player`, the owner of this card, fails. `attacker` made the raid. */
+  onRaidDefended?(player: IPlayer, attacker: IPlayer): void;
   /** Called when cards are played. Corps have a different callback */
   onCardPlayed?(player: IPlayer, card: ICard): PlayerInput | undefined | void;
   onCardPlayedByAnyPlayer?(thisCardOwner: IPlayer, card: ICard, activePlayer: IPlayer): PlayerInput | undefined | void;

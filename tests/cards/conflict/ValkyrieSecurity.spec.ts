@@ -19,9 +19,9 @@ describe('ValkyrieSecurity', () => {
   });
 
   it('adds 1 Attack to raids', () => {
-    const [/* game */, player] = testGame(2, {expansions: {conflict: true}});
+    testGame(2, {expansions: {conflict: true}});
 
-    expect(new ValkyrieSecurity().getRaidAttackBonus(player)).eq(1);
+    expect(new ValkyrieSecurity().getRaidAttackBonus()).eq(1);
   });
 
   it('1 troop beats Defense 1', () => {
