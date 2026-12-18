@@ -1,97 +1,51 @@
 import {expect} from 'chai';
 import {cast} from '@/common/utils/utils';
 import {SpySatellite} from '@/server/cards/conflict/SpySatellite';
-import {SpaceMirrors} from '@/server/cards/base/SpaceMirrors';
+import {Raid} from '@/server/conflict/Raid';
+import {IGame} from '@/server/IGame';
 import {SelectCard} from '@/server/inputs/SelectCard';
-import {ForeignActions} from '@/server/conflict/ForeignActions';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
-import {fakeCard, runAllActions} from '../../TestingUtils';
+import {churn, runAllActions} from '../../TestingUtils';
 
 describe('SpySatellite', () => {
   let card: SpySatellite;
+  let game: IGame;
   let player: TestPlayer;
   let player2: TestPlayer;
-  let player3: TestPlayer;
 
   beforeEach(() => {
-    [/* game */, player, player2, player3] = testGame(3, {expansions: {conflict: true}});
+    [game, player, player2] = testGame(2, {expansions: {conflict: true}});
     card = new SpySatellite();
     player.playedCards.push(card);
-    player.megaCredits = 10;
   });
 
-  it('Cannot act without opponent actions', () => {
-    player.playedCards.push(new SpaceMirrors());
-
-    expect(card.canAct(player)).is.false;
-  });
-
-  it('Uses an action of an opponent, who gains 2 M€', () => {
-    const mirrors = new SpaceMirrors();
-    player2.playedCards.push(mirrors);
-    player.megaCredits = 10;
-    player.production.override({energy: 0});
-    player2.megaCredits = 0;
-
-    expect(card.canAct(player)).is.true;
-    const selectCard = cast(card.action(player), SelectCard);
-    expect(selectCard.cards).deep.eq([mirrors]);
-    selectCard.cb([mirrors]);
-    runAllActions(player.game);
-
-    expect(player.megaCredits).eq(3);
-    expect(player.production.energy).eq(1);
-    expect(player2.megaCredits).eq(2);
-    expect(player2.actionsThisGeneration.has(mirrors.name)).is.false;
-  });
-
-  it('Opponents can still use the action themselves', () => {
-    const mirrors = new SpaceMirrors();
-    player2.playedCards.push(mirrors);
-    player.megaCredits = 10;
-    player2.megaCredits = 10;
-
-    cast(card.action(player), SelectCard).cb([mirrors]);
-    runAllActions(player.game);
-
-    expect(mirrors.canAct(player2)).is.true;
-  });
-
-  it('Also works on opponents that were raided', () => {
-    player3.playedCards.push(new SpaceMirrors());
-    player3.conflictData.raided = true;
-
-    expect(card.canAct(player)).is.true;
-  });
-
-  it('Offers the actions of all opponents', () => {
-    const mirrors = new SpaceMirrors();
-    const mirrors3 = new SpaceMirrors();
-    player2.playedCards.push(mirrors);
-    player3.playedCards.push(mirrors3);
-
-    const selectCard = cast(card.action(player), SelectCard);
-
-    expect(selectCard.cards).deep.eq([mirrors, mirrors3]);
-    expect(selectCard.config.showOwner).is.true;
-  });
-
-  it('Cannot be used through another Spy Satellite', () => {
-    player2.playedCards.push(new SpySatellite());
-
-    expect(ForeignActions.getCards(player, player2)).is.empty;
-    expect(card.canAct(player)).is.false;
-  });
-
-  it('Does not recurse through a card that replays actions', () => {
-    const replayer = Object.assign(fakeCard(), {
-      canAct: (p: TestPlayer) => card.getCheckLoops() < 2 && card.canAct(p),
-      action: () => undefined,
+  for (const run of [
+    {type: 'espionage', expected: 2},
+    {type: 'plunder', expected: 0},
+  ] as const) {
+    it('Attack bonus ' + JSON.stringify(run), () => {
+      expect(Raid.getAttackBonus({attacker: player, target: player2, type: run.type})).eq(run.expected);
     });
-    player2.playedCards.push(replayer);
+  }
 
-    expect(card.canAct(player)).is.false;
-    expect(card.getCheckLoops()).eq(0);
-  });
+  for (const run of [
+    {megacredits: 3, buy: true, expected: {megacredits: 0, hand: 1, discarded: 0}},
+    {megacredits: 3, buy: false, expected: {megacredits: 3, hand: 0, discarded: 1}},
+    {megacredits: 2, buy: false, expected: {megacredits: 2, hand: 0, discarded: 1}},
+  ] as const) {
+    it('Action ' + JSON.stringify(run), () => {
+      player.megaCredits = run.megacredits;
+
+      expect(card.canAct(player)).is.true;
+      const selectCard = cast(churn(card.action(player), player), SelectCard);
+      expect(selectCard.config.max).eq(run.megacredits >= 3 ? 1 : 0);
+      selectCard.cb(run.buy ? [selectCard.cards[0]] : []);
+      runAllActions(game);
+
+      expect(player.megaCredits).eq(run.expected.megacredits);
+      expect(player.cardsInHand).has.length(run.expected.hand);
+      expect(game.projectDeck.discardPile).has.length(run.expected.discarded);
+    });
+  }
 });

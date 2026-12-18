@@ -34,6 +34,6 @@ export class CommandeerShipment extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    return RaidDeferred.selectRaid(player, {...OPTIONS, source: this});
+    return RaidDeferred.selectRaid(player, OPTIONS);
   }
 }

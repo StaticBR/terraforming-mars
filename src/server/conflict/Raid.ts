@@ -3,7 +3,6 @@ import {RaidType} from '@/common/conflict/RaidType';
 import {sum} from '@/common/utils/utils';
 import {Board} from '@/server/boards/Board';
 import {Space} from '@/server/boards/Space';
-import {ICard} from '@/server/cards/ICard';
 import {IColony} from '@/server/colonies/IColony';
 import {IPlayer} from '@/server/IPlayer';
 
@@ -16,8 +15,6 @@ export type RaidRequest = {
   space?: Space;
   /** The colony tile to blockade. */
   colony?: IColony;
-  /** The card that started this raid. */
-  source?: ICard;
   /**
    * Attack for this raid only.
    *
@@ -32,8 +29,6 @@ export type RaidRequest = {
   minTroops?: number;
   /** What a Plunder raid may steal, instead of the usual loot. */
   loot?: ReadonlyArray<RaidLoot>;
-  /** M€ the attacker still has to pay for `source` before the raid. */
-  unpaidCost?: number;
 }
 
 /** The strength and legality of raids. */
@@ -45,7 +40,7 @@ export class Raid {
     const attacker = request.attacker;
     return (request.attackBonus ?? 0) +
       attacker.conflictData.nextRaidAttack +
-      sum(attacker.tableau.asArray().map((card) => card.getRaidAttackBonus?.(attacker) ?? 0));
+      sum(attacker.tableau.asArray().map((card) => card.getRaidAttackBonus?.(attacker, request.type) ?? 0));
   }
 
   /**

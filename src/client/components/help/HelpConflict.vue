@@ -52,7 +52,7 @@
         <tr>
           <td v-i18n>Espionage</td>
           <td>{{ margin('espionage') }}</td>
-          <td v-i18n>Use one blue card action of theirs, or take 1 random card from their hand.</td>
+          <td v-i18n="[ESPIONAGE_CARDS]">Look at ${0} random cards from their hand, keep 1 and return the other. If they have only 1 card, take it.</td>
         </tr>
         <tr>
           <td v-i18n>Blockade</td>
@@ -106,6 +106,7 @@
 
 <script setup lang="ts">
 import {
+  ESPIONAGE_CARDS,
   HOSTILITY_PER_VP,
   MAX_DEFENSE,
   OCCUPIED_CITY_VP,

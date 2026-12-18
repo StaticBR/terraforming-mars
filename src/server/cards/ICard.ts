@@ -23,6 +23,7 @@ import {Resource} from '../../common/Resource';
 import {Units} from '../../common/Units';
 import {SerializedCard} from '../SerializedCard';
 import {UndergroundResourceToken} from '../../common/underworld/UndergroundResourceToken';
+import {RaidType} from '@/common/conflict/RaidType';
 import {isObject} from '@/common/utils/utils';
 
 /*
@@ -81,8 +82,8 @@ export interface ICard {
   getVictoryPoints(player: IPlayer, context?: GetVictoryPointsContext): number;
   /** Returns any dynamic influence value */
   getInfluenceBonus?: (player: IPlayer) => number;
-  /** The Attack this card adds to every raid by its owner, `player`. */
-  getRaidAttackBonus?(player: IPlayer): number;
+  /** The Attack this card adds to raids of type `type` by its owner, `player`. */
+  getRaidAttackBonus?(player: IPlayer, type: RaidType): number;
   /** The Defense this card adds when its owner, `player`, is raided. */
   getRaidDefenseBonus?(player: IPlayer): number;
   /** False if this card forbids its owner, `player`, to raid. */

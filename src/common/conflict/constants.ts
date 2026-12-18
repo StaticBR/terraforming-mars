@@ -67,3 +67,9 @@ export const DRONE_CARRIER_FLOATER_COST = 2;
 
 /** Attack Drone Carrier adds to the next raid. */
 export const DRONE_CARRIER_ATTACK = 2;
+
+/** Cards an Espionage raid looks at. The attacker takes one of them. */
+export const ESPIONAGE_CARDS = 2;
+
+/** Attack Spy Satellite adds to Espionage raids. */
+export const SPY_SATELLITE_ATTACK = 2;
