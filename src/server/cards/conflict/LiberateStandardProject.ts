@@ -3,7 +3,6 @@ import {IPlayer} from '@/server/IPlayer';
 import {CardRenderer} from '@/server/cards/render/CardRenderer';
 import {StandardProjectCard} from '@/server/cards/StandardProjectCard';
 import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
-import {SelectSpace} from '@/server/inputs/SelectSpace';
 
 export class LiberateStandardProject extends StandardProjectCard {
   constructor() {
@@ -21,23 +20,11 @@ export class LiberateStandardProject extends StandardProjectCard {
     });
   }
 
-  private getOccupiedCities(player: IPlayer) {
-    return player.game.board.getCitiesOnMars(player).filter((space) => space.occupier !== undefined);
-  }
-
   protected override bespokeCanAct(player: IPlayer): boolean {
-    return this.getOccupiedCities(player).length > 0;
+    return ConflictExpansion.getOccupiedCities(player).length > 0;
   }
 
   actionEssence(player: IPlayer): void {
-    const cities = this.getOccupiedCities(player);
-    if (cities.length === 1) {
-      ConflictExpansion.liberate(cities[0]);
-      return;
-    }
-    player.defer(new SelectSpace('Select occupied city to liberate', cities).andThen((space) => {
-      ConflictExpansion.liberate(space);
-      return undefined;
-    }));
+    ConflictExpansion.selectCityToLiberate(player);
   }
 }

@@ -4,6 +4,7 @@ import {IGame} from '../IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {Resource} from '@/common/Resource';
 import {Space} from '../boards/Space';
+import {SelectSpace} from '../inputs/SelectSpace';
 import {IPlayer} from '../IPlayer';
 import {IColony} from '../colonies/IColony';
 import {VictoryPointsBreakdownBuilder} from '../game/VictoryPointsBreakdownBuilder';
@@ -86,6 +87,24 @@ export class ConflictExpansion {
       const messages = LOG_MESSAGES[track];
       player.game.log(delta > 0 ? messages.gained : messages.lost, (b) => b.player(player).number(Math.abs(delta)));
     }
+  }
+
+  /** The cities of `player` on Mars that another player occupies. */
+  public static getOccupiedCities(player: IPlayer): ReadonlyArray<Space> {
+    return player.game.board.getCitiesOnMars(player).filter((space) => space.occupier !== undefined);
+  }
+
+  /** Liberates one of the occupied cities of `player`, who chooses if there are several. */
+  public static selectCityToLiberate(player: IPlayer): void {
+    const cities = this.getOccupiedCities(player);
+    if (cities.length === 1) {
+      this.liberate(cities[0]);
+      return;
+    }
+    player.defer(new SelectSpace('Select occupied city to liberate', cities).andThen((space) => {
+      this.liberate(space);
+      return undefined;
+    }));
   }
 
   /**
