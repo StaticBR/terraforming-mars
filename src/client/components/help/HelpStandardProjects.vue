@@ -56,6 +56,8 @@ export default defineComponent({
       CardName.MOON_ROAD_STANDARD_PROJECT_VARIANT_2,
       CardName.EXCAVATE_STANDARD_PROJECT,
       CardName.COLLUSION_STANDARD_PROJECT,
+      CardName.RECRUIT_STANDARD_PROJECT,
+      CardName.FORTIFY_STANDARD_PROJECT,
     ],
   },
 });

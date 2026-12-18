@@ -1072,6 +1072,10 @@ export enum CardName {
   EXCAVATE_STANDARD_PROJECT = 'Excavate:SP',
   COLLUSION_STANDARD_PROJECT = 'Collusion:SP',
 
+  // Red Planet Conflict Standard Projects
+  RECRUIT_STANDARD_PROJECT = 'Recruit:SP',
+  FORTIFY_STANDARD_PROJECT = 'Fortify:SP',
+
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',
   HACKERS_UNDERWORLD = 'Hackers:u',
