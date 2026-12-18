@@ -1,3 +1,4 @@
+import {CardResource} from '@/common/CardResource';
 import {Resource} from '@/common/Resource';
 import {RaidType} from './RaidType';
 
@@ -37,18 +38,29 @@ export type RaidLoot = {resource: Resource, amount: number};
  * The attacker takes one of these.
  */
 export const PLUNDER_LOOT: ReadonlyArray<RaidLoot> = [
-  {resource: Resource.MEGACREDITS, amount: 5},
+  {resource: Resource.MEGACREDITS, amount: 7},
   {resource: Resource.STEEL, amount: 3},
   {resource: Resource.TITANIUM, amount: 2},
   {resource: Resource.PLANTS, amount: 3},
-  {resource: Resource.HEAT, amount: 4},
+  {resource: Resource.HEAT, amount: 6},
 ];
 
 /** What Commandeer Shipment steals instead of the usual Plunder loot. */
 export const COMMANDEER_LOOT: ReadonlyArray<RaidLoot> = [{resource: Resource.TITANIUM, amount: 4}];
 
-/** The most resources a Seize raid moves. */
-export const SEIZE_LIMIT = 2;
+/**
+ * The resources a Seize raid may move, with the most it moves of each.
+ *
+ * The attacker takes one type.
+ */
+export const SEIZE_LIMITS: ReadonlyMap<CardResource, number> = new Map([
+  [CardResource.ANIMAL, 1],
+  [CardResource.MICROBE, 2],
+  [CardResource.FLOATER, 2],
+]);
+
+/** Resources the attacker gains from the supply when a Sabotage raid succeeds. */
+export const SABOTAGE_GAIN = 2;
 
 /** Floaters Drone Carrier removes to give Attack on the next raid. */
 export const DRONE_CARRIER_FLOATER_COST = 2;

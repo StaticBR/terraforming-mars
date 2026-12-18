@@ -127,7 +127,7 @@ describe('Red Planet Conflict full game', () => {
     startRaid(getAttacker(), getTarget(), 'Plunder');
     commit(getAttacker(), 2);
     choose(getTarget(), 'Let it happen');
-    expect(getTarget().megaCredits).eq(megacredits - 5);
+    expect(getTarget().megaCredits).eq(megacredits - 7);
     expect(getAttacker().conflictData).deep.include({troops: 0, hostility: 1});
     getAttacker().conflictData.troops = 20;
     getTarget().conflictData.troops = 0;

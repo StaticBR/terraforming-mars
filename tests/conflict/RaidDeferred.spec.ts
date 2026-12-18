@@ -95,11 +95,11 @@ describe('RaidDeferred', () => {
 
     const loot = cast(player.popWaitingFor(), OrOptions);
     expect(loot.options.map((option) => formatMessage(option.title))).deep.eq([
-      'Steal 5 megacredits from red',
+      'Steal 7 megacredits from red',
       'Steal 3 steel from red',
       'Steal 2 titanium from red',
       'Steal 3 plants from red',
-      'Steal 4 heat from red',
+      'Steal 6 heat from red',
     ]);
     loot.options[2].cb();
     runAllActions(game);

@@ -45,8 +45,8 @@ describe('SabotageRaid', () => {
 
     const select = cast(raid.applyEffect(request()), OrOptions);
     expect(select.options.map((option) => formatMessage(option.title))).deep.eq([
-      'Reduce steel production of red',
-      'Reduce heat production of red',
+      'Reduce steel production of red, gain 2 steel',
+      'Reduce heat production of red, gain 2 heat',
     ]);
   });
 
@@ -60,6 +60,15 @@ describe('SabotageRaid', () => {
     expect(player2.production.heat).eq(1);
     expect(player2.production.steel).eq(1);
     expect(player.production.heat).eq(0);
+  });
+
+  it('gives the attacker the resource although the target has none', () => {
+    player2.production.add(Resource.HEAT, 1);
+
+    raid.applyEffect(request());
+
+    expect(player2.stock.heat).eq(0);
+    expect(player.stock.heat).eq(2);
   });
 
   it('reduces a single option without asking', () => {

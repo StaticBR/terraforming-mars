@@ -47,6 +47,28 @@ describe('SeizeRaid', () => {
     expect(tardigrades.resourceCount).eq(2);
   });
 
+  it('moves one animal', () => {
+    const birds = addCard(player, CardName.BIRDS);
+    const fish = addCard(player2, CardName.FISH, 2);
+
+    raid.applyEffect(request());
+    runAllActions(game);
+
+    expect(fish.resourceCount).eq(1);
+    expect(birds.resourceCount).eq(1);
+  });
+
+  it('moves two floaters', () => {
+    const dirigibles = addCard(player, CardName.DIRIGIBLES);
+    const floatingHabs = addCard(player2, CardName.FLOATING_HABS, 3);
+
+    raid.applyEffect(request());
+    runAllActions(game);
+
+    expect(floatingHabs.resourceCount).eq(1);
+    expect(dirigibles.resourceCount).eq(2);
+  });
+
   it('moves only what is available', () => {
     const tardigrades = addCard(player, CardName.TARDIGRADES);
     const ants = addCard(player2, CardName.ANTS, 1);
@@ -69,8 +91,8 @@ describe('SeizeRaid', () => {
     select.cb([fish]);
     runAllActions(game);
 
-    expect(fish.resourceCount).eq(0);
-    expect(birds.resourceCount).eq(2);
+    expect(fish.resourceCount).eq(1);
+    expect(birds.resourceCount).eq(1);
   });
 
   it('asks where to put the resources', () => {

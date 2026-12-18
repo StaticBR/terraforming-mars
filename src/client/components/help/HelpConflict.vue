@@ -42,12 +42,12 @@
         <tr>
           <td v-i18n>Seize</td>
           <td>{{ margin('seize') }}</td>
-          <td v-i18n="[SEIZE_LIMIT]">Move up to ${0} animals, microbes or floaters from one of their cards to a matching card of yours.</td>
+          <td v-i18n="[...SEIZE_LIMITS.values()]">Move ${0} animal, or up to ${1} microbes or ${2} floaters, from one of their cards to a matching card of yours.</td>
         </tr>
         <tr>
           <td v-i18n>Sabotage production</td>
           <td>{{ margin('sabotage') }}</td>
-          <td v-i18n>They lose 1 production of one type, not M€.</td>
+          <td v-i18n="[SABOTAGE_GAIN]">They lose 1 production of one type, not M€. You gain ${0} of that resource.</td>
         </tr>
         <tr>
           <td v-i18n>Espionage</td>
@@ -113,7 +113,8 @@ import {
   RAID_HOSTILITY,
   RAID_MARGINS,
   RaidLoot,
-  SEIZE_LIMIT,
+  SABOTAGE_GAIN,
+  SEIZE_LIMITS,
 } from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {renderIcons} from '@/client/markdown/markdown';
