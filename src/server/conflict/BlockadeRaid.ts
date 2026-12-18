@@ -28,9 +28,8 @@ export class BlockadeRaid implements IRaidHandler {
   /** True if `colony` is active, holds a colony of `target`, has no trade fleet and is not yet blockaded against `target`. */
   public static canBlockade(colony: IColony, target: IPlayer): boolean {
     return colony.isActive &&
-      colony.colonies.includes(target.id) &&
       colony.visitors.length === 0 &&
-      colony.blockades.every((blockade) => blockade.target !== target.id);
+      ConflictExpansion.isBlockadeTarget(target, colony);
   }
 
   public canAffect(_request: RaidRequest): boolean {

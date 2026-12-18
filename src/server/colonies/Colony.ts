@@ -31,6 +31,7 @@ import {TileType} from '../../../src/common/TileType';
 import {ErodeSpacesDeferred} from '../underworld/ErodeSpacesDeferred';
 import {CardName} from '../../common/cards/CardName';
 import {GlobalParameter} from '@/common/GlobalParameter';
+import {SelectTradeBlockade} from '@/server/conflict/SelectTradeBlockade';
 
 export abstract class Colony implements IColony {
   // Players can't build colonies on Miranda until someone has played an Animal card.
@@ -158,7 +159,14 @@ export abstract class Colony implements IColony {
 
     // !== false because default is true.
     if (options.giveColonyBonuses !== false) {
-      player.game.defer(new GiveColonyBonus(player, this, options.selfishTrade));
+      const giveColonyBonus = new GiveColonyBonus(player, this, options.selfishTrade);
+      if (options.selfishTrade !== true && player.tableau.has(CardName.PRIVATEER_FLEET)) {
+        // The blockade must be in place before the bonuses are given.
+        player.game.defer(new SelectTradeBlockade(player, this))
+          .andThen(() => player.game.defer(giveColonyBonus));
+      } else {
+        player.game.defer(giveColonyBonus);
+      }
     }
 
     // !== false because default is true.
