@@ -134,24 +134,21 @@ export class RemoveResourcesFromCard extends DeferredAction<Response> {
         }
       } else {
         if (source !== 'self') {
-          const hasProtetedHabitats = p.tableau.has(CardName.PROTECTED_HABITATS);
-          for (const card of p.getCardsWithResources(resourceType)) {
-            if (card.resourceCount < min) {
-              continue;
-            }
-            if (card.protectedResources === true) {
-              continue;
-            }
-            if (hasProtetedHabitats) {
-              if (card.resourceType === CardResource.ANIMAL || card.resourceType === CardResource.MICROBE) {
-                continue;
-              }
-            }
-            resourceCards.push(card);
-          }
+          resourceCards.push(...RemoveResourcesFromCard.getOpponentTargetCards(p, resourceType, min));
         }
       }
     }
     return resourceCards;
+  }
+
+  /** The cards of `owner` that another player may remove `resourceType` from. */
+  public static getOpponentTargetCards(owner: IPlayer, resourceType: CardResource | undefined, min: number = 1): Array<ICard> {
+    const hasProtectedHabitats = owner.tableau.has(CardName.PROTECTED_HABITATS);
+    return owner.getCardsWithResources(resourceType).filter((card) => {
+      if (card.resourceCount < min || card.protectedResources === true) {
+        return false;
+      }
+      return !(hasProtectedHabitats && (card.resourceType === CardResource.ANIMAL || card.resourceType === CardResource.MICROBE));
+    });
   }
 }
