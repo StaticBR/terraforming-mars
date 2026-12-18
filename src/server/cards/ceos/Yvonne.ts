@@ -4,6 +4,7 @@ import {PlayerInput} from '../../PlayerInput';
 import {CardRenderer} from '../render/CardRenderer';
 import {CeoCard} from './CeoCard';
 import {Size} from '../../../common/cards/render/Size';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 
 export class Yvonne extends CeoCard {
   constructor() {
@@ -31,8 +32,8 @@ export class Yvonne extends CeoCard {
     this.isDisabled = true;
     player.game.colonies.forEach((colony) => {
       colony.colonies.filter((owner) => owner === player.id).forEach((owner) => {
-        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(owner)));
-        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(owner)));
+        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(ConflictExpansion.getColonyBonusRecipient(colony, owner))));
+        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(ConflictExpansion.getColonyBonusRecipient(colony, owner))));
       });
     });
     return undefined;

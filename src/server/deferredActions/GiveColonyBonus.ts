@@ -4,6 +4,7 @@ import {IColony} from '../colonies/IColony';
 import {DeferredAction} from './DeferredAction';
 import {Priority} from './Priority';
 import {MultiSet} from 'mnemonist';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 
 export class GiveColonyBonus extends DeferredAction {
   private waitingFor = new MultiSet<PlayerId>();
@@ -26,7 +27,7 @@ export class GiveColonyBonus extends DeferredAction {
     for (const playerId of this.colony.colonies) {
       if (!this.selfish) {
         // Normal behavior; colony owners get their bonuses, unless blockaded.
-        const recipient = this.colony.blockades.find((blockade) => blockade.target === playerId)?.attacker ?? playerId;
+        const recipient = ConflictExpansion.getColonyBonusRecipient(this.colony, playerId);
         this.waitingFor.add(recipient);
         this.playersWithBonuses.add(recipient);
       } else {
