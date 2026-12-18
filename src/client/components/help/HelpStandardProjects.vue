@@ -58,6 +58,7 @@ export default defineComponent({
       CardName.COLLUSION_STANDARD_PROJECT,
       CardName.RECRUIT_STANDARD_PROJECT,
       CardName.FORTIFY_STANDARD_PROJECT,
+      CardName.LIBERATE_STANDARD_PROJECT,
     ],
   },
 });

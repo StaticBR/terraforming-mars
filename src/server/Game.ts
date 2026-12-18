@@ -1694,6 +1694,7 @@ export class Game implements IGame, Logger {
           return gameOptions.expansions.underworld === true && gameOptions.expansions.turmoil === true;
         case CardName.RECRUIT_STANDARD_PROJECT:
         case CardName.FORTIFY_STANDARD_PROJECT:
+        case CardName.LIBERATE_STANDARD_PROJECT:
           return gameOptions.expansions.conflict === true;
         default:
           return true;

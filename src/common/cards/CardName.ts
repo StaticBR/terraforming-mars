@@ -1075,6 +1075,7 @@ export enum CardName {
   // Red Planet Conflict Standard Projects
   RECRUIT_STANDARD_PROJECT = 'Recruit:SP',
   FORTIFY_STANDARD_PROJECT = 'Fortify:SP',
+  LIBERATE_STANDARD_PROJECT = 'Liberate:SP',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',
