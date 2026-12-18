@@ -49,6 +49,18 @@ describe('CorsairLogistics', () => {
     expect(player.conflictData.hostility).eq(1);
   });
 
+  it('a blockade that was free as retaliation uses up the free blockade', () => {
+    const {player, player2, luna, pluto} = setup();
+    player2.conflictData.hostility = 2;
+
+    ConflictExpansion.blockade(player, player2, luna);
+    expect(player.conflictData.hostility).eq(0);
+
+    player2.conflictData.hostility = 0;
+    ConflictExpansion.blockade(player, player2, pluto);
+    expect(player.conflictData.hostility).eq(1);
+  });
+
   it('counts a Privateer Fleet blockade and a raid blockade together', () => {
     const {game, player, player2, luna, pluto} = setup();
     ConflictExpansion.blockade(player, player2, luna);

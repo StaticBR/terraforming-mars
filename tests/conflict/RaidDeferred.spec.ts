@@ -60,6 +60,23 @@ describe('RaidDeferred', () => {
     expect(RaidDeferred.getRaids(player, {types: ['seize']})).is.empty;
   });
 
+  for (const run of [
+    {target: 2, expected: 1},
+    {target: 1, expected: 2},
+    {target: 0, expected: 2},
+  ] as const) {
+    it('retaliation ' + JSON.stringify(run), () => {
+      player.conflictData.hostility = 1;
+      player2.conflictData.hostility = run.target;
+      player2.steel = 1;
+
+      startRaid().cb(1);
+      runAllActions(game);
+
+      expect(player.conflictData.hostility).eq(run.expected);
+    });
+  }
+
   it('success', () => {
     player2.stock.override({megacredits: 10, steel: 10, titanium: 10, plants: 10, energy: 10, heat: 10});
     player2.conflictData.defense = 1;

@@ -1,5 +1,5 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
-import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP, RAID_HOSTILITY} from '@/common/conflict/constants';
+import {HOSTILITY_PER_VP, MAX_DEFENSE, OCCUPIED_CITY_VP, RAID_HOSTILITY} from '@/common/conflict/constants';
 import {IGame} from '@/server/IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {ColonyBenefit} from '@/common/colonies/ColonyBenefit';
@@ -80,6 +80,19 @@ export class ConflictExpansion {
     this.adjust(player, 'hostility', amount, options);
   }
 
+  /**
+   * Adds the Hostility `attacker` gets for a successful attack on `target`.
+   *
+   * It is skipped, and logged, as retaliation if `target` has more Hostility than `attacker`.
+   */
+  public static addAggressionHostility(attacker: IPlayer, target: IPlayer): void {
+    if (target.conflictData.hostility > attacker.conflictData.hostility) {
+      attacker.game.log('${0} retaliates against ${1} and gains no Hostility', (b) => b.player(attacker).player(target));
+      return;
+    }
+    this.addHostility(attacker, RAID_HOSTILITY, {log: true});
+  }
+
   private static adjust(player: IPlayer, track: Track, amount: number, options?: Options, max: number = Infinity): void {
     const data = player.conflictData;
     const previous = data[track];
@@ -157,7 +170,7 @@ export class ConflictExpansion {
     attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
     const free = attacker.tableau.has(CardName.CORSAIR_LOGISTICS) && attacker.conflictData.blockades === 1;
     if (!free) {
-      this.addHostility(attacker, RAID_HOSTILITY, {log: true});
+      this.addAggressionHostility(attacker, target);
     }
   }
 
@@ -167,9 +180,9 @@ export class ConflictExpansion {
     if (occupied > 0) {
       builder.setVictoryPoints('victoryPoints', occupied * OCCUPIED_CITY_VP, 'Occupied cities');
     }
-    const hostility = player.conflictData.hostility;
-    if (hostility > 0) {
-      builder.setVictoryPoints('victoryPoints', hostility * HOSTILITY_VP, 'Hostility', undefined, /* bribable= */ false);
+    const hostilityLoss = Math.floor(player.conflictData.hostility / HOSTILITY_PER_VP);
+    if (hostilityLoss > 0) {
+      builder.setVictoryPoints('victoryPoints', -hostilityLoss, 'Hostility', undefined, /* bribable= */ false);
     }
   }
 

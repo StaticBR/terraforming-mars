@@ -8,11 +8,11 @@ import {RaidType} from './RaidType';
  */
 export const MAX_DEFENSE = 10;
 
-/** Victory points for each Hostility marker at game end. */
-export const HOSTILITY_VP = -1;
+/** Hostility that costs 1 victory point at game end. An odd one over costs nothing. */
+export const HOSTILITY_PER_VP = 2;
 
 /** Victory points the occupier scores for each occupied city at game end. */
-export const OCCUPIED_CITY_VP = 1;
+export const OCCUPIED_CITY_VP = 2;
 
 /** How far Attack must exceed Defense for each type of raid to succeed. */
 export const RAID_MARGINS: Readonly<Record<RaidType, number>> = {

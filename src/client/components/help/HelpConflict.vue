@@ -82,7 +82,8 @@
 
     <h3 v-i18n>Hostility</h3>
     <ul>
-      <li v-i18n="[HOSTILITY_VP]">Each Hostility is worth ${0} VP at the end of the game.</li>
+      <li v-i18n="[HOSTILITY_PER_VP]">Every ${0} Hostility cost 1 VP at the end of the game. An odd one costs nothing.</li>
+      <li v-i18n>Retaliation: the attacker gains no Hostility if the target has more Hostility than they do.</li>
       <li v-i18n>Hostility is never removed.</li>
     </ul>
 
@@ -106,7 +107,7 @@
 
 <script setup lang="ts">
 import {
-  HOSTILITY_VP,
+  HOSTILITY_PER_VP,
   MAX_DEFENSE,
   OCCUPIED_CITY_VP,
   PLUNDER_LOOT,

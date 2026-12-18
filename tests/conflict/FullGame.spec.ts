@@ -186,7 +186,7 @@ describe('Red Planet Conflict full game', () => {
     reload();
     expect(game.board.getSpaceOrThrow(city).occupier).eq(getAttacker());
     expect(getAttacker().production.megacredits).eq(1);
-    expect(getAttacker().getVictoryPoints().victoryPoints).eq(1 - getAttacker().conflictData.hostility);
+    expect(getAttacker().getVictoryPoints().victoryPoints).eq(2 - Math.floor(getAttacker().conflictData.hostility / 2));
     finishGeneration();
     passUntil(getTarget());
     choose(getTarget(), 'Standard projects', {type: 'projectCard', card: CardName.LIBERATE_STANDARD_PROJECT, payment: Payment.of({megacredits: 12})});

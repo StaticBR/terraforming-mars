@@ -17,7 +17,7 @@
     </div>
     <div class="resource-item resource-item--hostility">
       <div class="resource-item-stock">
-        <span class="resource-icon resource-icon--hostility tooltip tooltip-bottom" :data-tooltip="$t('Hostility (-1 VP each)')"></span>
+        <span class="resource-icon resource-icon--hostility tooltip tooltip-bottom" :data-tooltip="$t('Hostility (-1 VP per 2)')"></span>
         <div class="resource-item-stock-count" data-test="hostility">{{ data.hostility }}</div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import {RAID_HOSTILITY, RAID_MARGINS, RAIDED_TEMPORARY_DEFENSE} from '@/common/conflict/constants';
+import {RAID_MARGINS, RAIDED_TEMPORARY_DEFENSE} from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {DeferredAction} from '@/server/deferredActions/DeferredAction';
 import {Priority} from '@/server/deferredActions/Priority';
@@ -170,7 +170,7 @@ export class RaidDeferred extends DeferredAction {
     if (this.handler.skipsRaidConsequences !== true) {
       // `ConflictExpansion.blockade` gives the Hostility for blockades.
       if (type !== 'blockade') {
-        ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
+        ConflictExpansion.addAggressionHostility(attacker, target);
       }
       target.conflictData.raided = true;
       ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});

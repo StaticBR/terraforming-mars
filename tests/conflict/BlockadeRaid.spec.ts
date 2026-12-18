@@ -57,6 +57,25 @@ describe('BlockadeRaid', () => {
     expect(player2.stock.megacredits).eq(0);
   });
 
+  for (const run of [
+    {target: 2, expected: 1},
+    {target: 1, expected: 2},
+    {target: 0, expected: 2},
+  ] as const) {
+    it('retaliation ' + JSON.stringify(run), () => {
+      player.conflictData.hostility = 1;
+      player2.conflictData.hostility = run.target;
+
+      selectRaid()?.options[0].cb();
+      runAllActions(game);
+      const selectAmount = cast(cast(player.popWaitingFor(), SelectColony).cb(luna), SelectAmount);
+      selectAmount.cb(2);
+      runAllActions(game);
+
+      expect(player.conflictData.hostility).eq(run.expected);
+    });
+  }
+
   it('excludes tiles with a trade fleet, inactive tiles and tiles already blockaded', () => {
     pluto.addColony(player2);
     expect(selectRaid()?.options).has.length(1);

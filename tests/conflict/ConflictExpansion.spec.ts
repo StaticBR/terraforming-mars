@@ -55,7 +55,10 @@ describe('ConflictExpansion', () => {
   });
 
   for (const run of [
-    {hostility: 3, expected: {victoryPoints: -3, rows: 1}},
+    {hostility: 4, expected: {victoryPoints: -2, rows: 1}},
+    {hostility: 3, expected: {victoryPoints: -1, rows: 1}},
+    {hostility: 2, expected: {victoryPoints: -1, rows: 1}},
+    {hostility: 1, expected: {victoryPoints: 0, rows: 0}},
     {hostility: 0, expected: {victoryPoints: 0, rows: 0}},
   ] as const) {
     it('scores Hostility ' + JSON.stringify(run), () => {
@@ -69,16 +72,31 @@ describe('ConflictExpansion', () => {
     });
   }
 
-  it('scores 1 VP per occupied city for the occupier only', () => {
+  it('scores 2 VP per occupied city for the occupier only', () => {
     const space = game.board.getAvailableSpacesOnLand(player2)[0];
     game.addCity(player2, space);
     const cityVP = calculateVictoryPoints(player2).victoryPoints;
     space.occupier = player;
 
-    expect(calculateVictoryPoints(player).victoryPoints).eq(1);
+    expect(calculateVictoryPoints(player).victoryPoints).eq(2);
     expect(calculateVictoryPoints(player2).victoryPoints).eq(cityVP);
-    expect(calculateVictoryPoints(player).detailsCards).deep.eq([{cardName: 'Occupied cities', victoryPoint: 1}]);
+    expect(calculateVictoryPoints(player).detailsCards).deep.eq([{cardName: 'Occupied cities', victoryPoint: 2}]);
   });
+
+  for (const run of [
+    {attacker: 1, target: 2, expected: 1},
+    {attacker: 1, target: 1, expected: 2},
+    {attacker: 2, target: 1, expected: 3},
+  ] as const) {
+    it('addAggressionHostility ' + JSON.stringify(run), () => {
+      player.conflictData.hostility = run.attacker;
+      player2.conflictData.hostility = run.target;
+
+      ConflictExpansion.addAggressionHostility(player, player2);
+
+      expect(player.conflictData.hostility).eq(run.expected);
+    });
+  }
 
   it('removing the tile removes the marker', () => {
     const space = game.board.getAvailableSpacesOnLand(player)[0];
