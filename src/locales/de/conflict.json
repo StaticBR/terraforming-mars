@@ -27,6 +27,8 @@
   "Spend 10 M€ to increase your Defense 1 step.": "Bezahle 10 M€, um deine Verteidigung um 1 zu erhöhen.",
   "Raid": "Überfall",
   "Plunder": "Plündern",
+  "Seize": "Beschlagnahmen",
+  "Select card to seize from ${0}": "Wähle eine Karte von ${0} zum Beschlagnahmen",
   "Raid an opponent": "Einen Gegner überfallen",
   "${0}: ${1} (Defense ${2})": "${0}: ${1} (Verteidigung ${2})",
   "${0}: Commit troops against ${1} (Defense ${2}, ${1} has ${3} troops)": "${0}: Truppen gegen ${1} einsetzen (Verteidigung ${2}, ${1} hat ${3} Truppen)",

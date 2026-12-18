@@ -12,9 +12,11 @@ import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler} from './IRaidHandler';
 import {PlunderRaid} from './PlunderRaid';
 import {Raid, RaidRequest} from './Raid';
+import {SeizeRaid} from './SeizeRaid';
 
-const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map([
+const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHandler>([
   ['plunder', new PlunderRaid()],
+  ['seize', new SeizeRaid()],
 ]);
 
 type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {

@@ -32,3 +32,6 @@ export const PLUNDER_LOOT: ReadonlyArray<{resource: Resource, amount: number}> =
   {resource: Resource.PLANTS, amount: 3},
   {resource: Resource.HEAT, amount: 4},
 ];
+
+/** The most resources a Seize raid moves. */
+export const SEIZE_LIMIT = 2;
