@@ -10,6 +10,7 @@ import {message} from '../logs/MessageBuilder';
 import {PlayerInput} from '../PlayerInput';
 import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler} from './IRaidHandler';
+import {OccupyRaid} from './OccupyRaid';
 import {PlunderRaid} from './PlunderRaid';
 import {SabotageRaid} from './SabotageRaid';
 import {Raid, RaidRequest} from './Raid';
@@ -19,6 +20,7 @@ const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHan
   ['plunder', new PlunderRaid()],
   ['seize', new SeizeRaid()],
   ['sabotage', new SabotageRaid()],
+  ['occupy', new OccupyRaid()],
 ]);
 
 type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {
@@ -30,7 +32,7 @@ type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {
 export class RaidDeferred extends DeferredAction {
   private readonly handler: IRaidHandler;
 
-  constructor(private readonly request: RaidRequest) {
+  constructor(private request: RaidRequest) {
     super(request.attacker, Priority.ATTACK_OPPONENT);
     const handler = HANDLERS.get(request.type);
     if (handler === undefined) {
@@ -39,7 +41,11 @@ export class RaidDeferred extends DeferredAction {
     this.handler = handler;
   }
 
-  /** The raids `attacker` could win that would do something to their target. */
+  /**
+   * The raids `attacker` could win that would do something to their target.
+   *
+   * A raid that needs a place is returned once per target, without the place.
+   */
   public static getRaids(attacker: IPlayer, options: RaidOptions = {}): ReadonlyArray<RaidRequest> {
     const {types, ...rest} = options;
     const raids: Array<RaidRequest> = [];
@@ -49,7 +55,7 @@ export class RaidDeferred extends DeferredAction {
       }
       for (const target of Raid.getLegalTargets({attacker, type, ...rest})) {
         const request = {attacker, target, type, ...rest};
-        if (handler.canAffect(request)) {
+        if (handler.canAffect(request) && this.getWinnableRaids(handler, request).length > 0) {
           raids.push(request);
         }
       }
@@ -57,12 +63,19 @@ export class RaidDeferred extends DeferredAction {
     return raids;
   }
 
+  /** Returns `request` for each place where the attacker could win, or just `request` if it needs no place. */
+  private static getWinnableRaids(handler: IRaidHandler, request: RaidRequest): ReadonlyArray<RaidRequest> {
+    const raids = handler.places?.getRaids(request) ?? [request];
+    return raids.filter((raid) => Raid.isLegal(raid));
+  }
+
   /** The choice between the raids in `getRaids`, or `undefined` if there are none. */
   public static selectRaid(attacker: IPlayer, options?: RaidOptions): OrOptions | undefined {
     const raids = this.getRaids(attacker, options).map((request) => {
       const raid = new RaidDeferred(request);
+      const defense = Math.min(...this.getWinnableRaids(raid.handler, request).map(({target, space}) => Raid.getDefense(target, space)));
       const title = message('${0}: ${1} (Defense ${2})', (b) =>
-        b.string(raid.handler.label).player(request.target).number(Raid.getDefense(request.target, request.space)));
+        b.string(raid.handler.label).player(request.target).number(defense));
       return new SelectOption(title, 'Raid').andThen(() => {
         attacker.game.defer(raid);
         return undefined;
@@ -75,6 +88,18 @@ export class RaidDeferred extends DeferredAction {
   }
 
   public execute(): PlayerInput {
+    const places = this.handler.places;
+    if (places === undefined) {
+      return this.commitTroops();
+    }
+    const raids = RaidDeferred.getWinnableRaids(this.handler, this.request);
+    return places.select(this.request, raids, (raid) => {
+      this.request = raid;
+      return this.commitTroops();
+    });
+  }
+
+  private commitTroops(): PlayerInput {
     const {attacker, target, space} = this.request;
     const title = message('${0}: Commit troops against ${1} (Defense ${2}, ${1} has ${3} troops)', (b) =>
       b.string(this.handler.label).player(target).number(Raid.getDefense(target, space)).number(target.conflictData.troops));
