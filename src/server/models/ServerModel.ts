@@ -28,6 +28,7 @@ import {cardsToModel, coloniesToModel} from './ModelUtils';
 import {toName} from '../../common/utils/utils';
 import {MAX_AWARDS, MAX_MILESTONES} from '../../common/constants';
 import {escapeVelocityPenalty} from '../game/calculateVictoryPoints';
+import {Raid} from '@/server/conflict/Raid';
 import {providerId} from '@/server/server/auth/AuthUser';
 
 /* Who a player model is for: the player themselves, another player in the game, or a spectator. */
@@ -246,6 +247,7 @@ export class Server {
       coloniesCount: player.getColoniesCount(),
       color: player.color,
       conflictData: player.conflictData,
+      raidDefense: Raid.getDefense(player),
       discordId: viewer === 'spectator' || player.user === undefined ? undefined : providerId(player.user, 'discord'),
       energy: player.energy,
       energyProduction: player.production.energy,

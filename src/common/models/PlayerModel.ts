@@ -47,6 +47,8 @@ export type PublicPlayerModel = {
   coloniesCount: number;
   color: Color;
   conflictData: ConflictPlayerData;
+  /** The Defense against a raid before troops are committed, with card bonuses. */
+  raidDefense: number;
   deltaProject?: DeltaProjectPlayerModel;
   /** The Discord id of the user holding this seat, when it is claimed. Not sent to spectators. */
   discordId?: string;

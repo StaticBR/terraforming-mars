@@ -44,3 +44,9 @@ export const COMMANDEER_LOOT: ReadonlyArray<RaidLoot> = [{resource: Resource.TIT
 
 /** The most resources a Seize raid moves. */
 export const SEIZE_LIMIT = 2;
+
+/** Floaters Drone Carrier removes to give Attack on the next raid. */
+export const DRONE_CARRIER_FLOATER_COST = 2;
+
+/** Attack Drone Carrier adds to the next raid. */
+export const DRONE_CARRIER_ATTACK = 2;

@@ -93,5 +93,12 @@
   "Spy Satellite": "Spionagesatellit",
   "Use an opponent's blue card action. That opponent gains 2 M€.": "Nutze die Aktion einer blauen Karte eines Gegners. Dieser Gegner erhält 2 M€.",
   "Select action of an opponent to use": "Wähle die Aktion eines Gegners zum Nutzen",
-  "opponent": "Gegner"
+  "opponent": "Gegner",
+  "Drone Carrier": "Drohnenträger",
+  "Each floater here gives +1 Defense.": "Jeder Schweber auf dieser Karte gibt +1 Verteidigung.",
+  "Add 1 floater here, or remove 2 floaters here for +2 Attack on your next raid.": "Füge dieser Karte 1 Schweber hinzu, oder entferne 2 Schweber von dieser Karte für +2 Angriff bei deinem nächsten Überfall.",
+  "Requires Venus 8%.": "Benötigt 8% Venus.",
+  "Remove 2 floaters here for +2 Attack on your next raid": "Entferne 2 Schweber von dieser Karte für +2 Angriff bei deinem nächsten Überfall",
+  "+2 attack": "+2 Angriff",
+  "Defense (+ temporary defense) = total Defense with card bonuses": "Verteidigung (+ temporäre Verteidigung) = gesamte Verteidigung mit Kartenboni"
 }
