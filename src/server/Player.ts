@@ -68,8 +68,10 @@ import {generateRandomId} from './utils/server-ids';
 import {PreludesExpansion} from './preludes/PreludesExpansion';
 import {ChooseCards} from './deferredActions/ChooseCards';
 import {UnderworldPlayerData} from '../common/underworld/UnderworldPlayerData';
+import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {DeltaProjectPlayerModel} from '../common/models/DeltaProjectPlayerModel';
 import {UnderworldExpansion} from './underworld/UnderworldExpansion';
+import {ConflictExpansion} from './conflict/ConflictExpansion';
 import {Counter} from './behavior/Counter';
 import {TRSource} from '../common/cards/TRSource';
 import {IParty} from './turmoil/parties/IParty';
@@ -170,6 +172,7 @@ export class Player implements IPlayer {
   public preservationProgram = false;
   public trThisGeneration = 0;
   public underworldData: UnderworldPlayerData = UnderworldExpansion.initializePlayer();
+  public conflictData: ConflictPlayerData = ConflictExpansion.initializePlayer();
   public deltaProjectData?: DeltaProjectPlayerModel;
   public standardProjectsThisGeneration: Set<CardName> = new Set();
   public temporaryGlobalParameterRequirementBonus = 0;
@@ -1888,6 +1891,7 @@ export class Player implements IPlayer {
       victoryPointsByGeneration: this.victoryPointsByGeneration,
       totalDelegatesPlaced: this.totalDelegatesPlaced,
       underworldData: this.underworldData,
+      conflictData: this.conflictData,
       alliedParty: this._alliedParty,
       draftHand: this.draftHand.map(toName),
       autoPass: this.autopass,
@@ -1981,6 +1985,7 @@ export class Player implements IPlayer {
       player.timer.enable();
     }
     player.underworldData = d.underworldData;
+    player.conflictData = d.conflictData ?? ConflictExpansion.initializePlayer();
 
     if (d.alliedParty !== undefined) {
       player._alliedParty = d.alliedParty;

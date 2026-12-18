@@ -245,6 +245,7 @@ export class Server {
       citiesCount: game.board.getCities(player).length,
       coloniesCount: player.getColoniesCount(),
       color: player.color,
+      conflictData: player.conflictData,
       discordId: viewer === 'spectator' || player.user === undefined ? undefined : providerId(player.user, 'discord'),
       energy: player.energy,
       energyProduction: player.production.energy,

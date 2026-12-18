@@ -39,6 +39,7 @@ import {EnergyTapping} from '../src/server/cards/base/EnergyTapping';
 import {cast} from '@/common/utils/utils';
 import {Timer} from '../src/common/Timer';
 import {FakeClock} from './common/FakeClock';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 
 function playerWithRunningTimer(): [Player, FakeClock] {
@@ -343,6 +344,32 @@ describe('Player', () => {
 
     expect(newPlayer.color).eq('purple');
     expect(newPlayer.colonies.usedTradeFleets).eq(100);
+  });
+
+  it('conflictData survives serialization', () => {
+    const player = new Player('blue', 'blue', false, 0, 'p-blue');
+    const conflictData = {
+      troops: 1,
+      troopProduction: 2,
+      defense: 3,
+      temporaryDefense: 4,
+      hostility: 5,
+      raided: true,
+      nextRaidAttack: 6,
+      blockades: 7,
+    };
+    player.conflictData = {...conflictData};
+
+    const json = JSON.parse(JSON.stringify(player.serialize()));
+
+    expect(Player.deserialize(json).conflictData).deep.eq(conflictData);
+  });
+
+  it('loads a save without conflictData', () => {
+    const json = new Player('blue', 'blue', false, 0, 'p-blue').serialize();
+    delete json.conflictData;
+
+    expect(Player.deserialize(json).conflictData).deep.eq(ConflictExpansion.initializePlayer());
   });
 
   it('pulls self replicating robots target cards', () => {

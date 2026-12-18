@@ -6,6 +6,7 @@ import {SerializedTimer} from '../common/SerializedTimer';
 import {AlliedParty} from '../common/turmoil/Types';
 import {GlobalParameter} from '../common/GlobalParameter';
 import {UnderworldPlayerData} from '../common/underworld/UnderworldPlayerData';
+import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {DeltaProjectPlayerModel} from '../common/models/DeltaProjectPlayerModel';
 
 interface DeprecatedFields {
@@ -30,6 +31,7 @@ export interface SerializedPlayer extends DeprecatedFields{
   colonyTradeOffset: number;
   colonyVictoryPoints: number;
   color: Color;
+  conflictData?: ConflictPlayerData;
   dealtCorporationCards: Array<CardName>;
   dealtCeoCards: Array<CardName>;
   dealtPreludeCards: Array<CardName>;
