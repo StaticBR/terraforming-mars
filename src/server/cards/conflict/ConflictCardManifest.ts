@@ -20,6 +20,7 @@ import {SpySatellite} from '@/server/cards/conflict/SpySatellite';
 import {DroneCarrier} from '@/server/cards/conflict/DroneCarrier';
 import {PrivateerFleet} from '@/server/cards/conflict/PrivateerFleet';
 import {NeutralityPact} from '@/server/cards/conflict/NeutralityPact';
+import {ValkyrieSecurity} from '@/server/cards/conflict/ValkyrieSecurity';
 
 export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
   module: 'conflict',
@@ -27,6 +28,9 @@ export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
     [CardName.RECRUIT_STANDARD_PROJECT]: {Factory: RecruitStandardProject},
     [CardName.FORTIFY_STANDARD_PROJECT]: {Factory: FortifyStandardProject},
     [CardName.LIBERATE_STANDARD_PROJECT]: {Factory: LiberateStandardProject},
+  },
+  corporationCards: {
+    [CardName.VALKYRIE_SECURITY]: {Factory: ValkyrieSecurity},
   },
   projectCards: {
     [CardName.MILITIA_RECRUITMENT]: {Factory: MilitiaRecruitment},

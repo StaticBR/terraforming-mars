@@ -269,6 +269,12 @@
           <div class="utopia-corp-name-2">INVEST</div>
         </div>
       </template>
+      <template v-else-if="title === CardName.VALKYRIE_SECURITY">
+        <div class="card-valkyrie-security-logo" style="font-size:12px;">
+          <span style="color:white;background:#7a1f1f;padding:0 4px;">VALKYRIE</span>
+          <span style="color:#7a1f1f;background:white;padding:0 4px;">SECURITY</span>
+        </div>
+      </template>
       <template v-else-if="title === CardName.VALLEY_TRUST">
         <div class="card-valley-trust-logo">
           <div
@@ -400,6 +406,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.UNITED_NATIONS_MARS_INITIATIVE]: 'bespoke',
   [CardName.UNITED_NATIONS_MISSION_ONE]: 'bespoke',
   [CardName.UTOPIA_INVEST]: 'bespoke',
+  [CardName.VALKYRIE_SECURITY]: 'bespoke',
   [CardName.VALLEY_TRUST]: 'bespoke',
   [CardName.VIRON]: 'css',
   [CardName.VITOR]: 'bespoke',
