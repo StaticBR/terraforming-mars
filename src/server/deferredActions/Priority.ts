@@ -57,4 +57,6 @@ export enum Priority {
   DISCARD_CARDS,
   ROBOTIC_WORKFORCE,
   BACK_OF_THE_LINE,
+  /** Triggers on a finished Red Planet Conflict raid. Must come last, after everything the raid's effect queues. */
+  AFTER_RAID,
 }

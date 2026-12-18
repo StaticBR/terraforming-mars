@@ -28,9 +28,6 @@ export const RAID_MARGINS: Readonly<Record<RaidType, number>> = {
 /** Hostility the attacker gains from a successful raid, or from a blockade without one. */
 export const RAID_HOSTILITY = 1;
 
-/** Temporary defense the target gains from a successful raid. */
-export const RAIDED_TEMPORARY_DEFENSE = 2;
-
 /** Up to `amount` of `resource`, which a Plunder raid may steal. */
 export type RaidLoot = {resource: Resource, amount: number};
 

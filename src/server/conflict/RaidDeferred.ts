@@ -1,4 +1,4 @@
-import {RAID_MARGINS, RAIDED_TEMPORARY_DEFENSE} from '@/common/conflict/constants';
+import {RAID_MARGINS} from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {DeferredAction} from '@/server/deferredActions/DeferredAction';
 import {Priority} from '@/server/deferredActions/Priority';
@@ -125,21 +125,25 @@ export class RaidDeferred extends DeferredAction {
     const attack = troops + Raid.getAttackBonus(this.request);
     const defense = Raid.getDefense(target, space);
 
-    const margin = RAID_MARGINS[type];
-    const defenderTroops = target.conflictData.troops;
-    if (attack - defense < margin || defenderTroops === 0) {
+    const troopsToStop = attack - defense - RAID_MARGINS[type] + 1;
+    if (troopsToStop <= 0 || target.conflictData.troops < troopsToStop) {
       this.conclude(troops, attack, defense);
       return;
     }
-    const stopping = attack - margin + 1 - defense;
-    const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3}). Troops needed to stop it: ${4}', (b) =>
-      b.player(attacker).string(this.handler.label).number(attack).number(defense).number(stopping));
+    const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3})', (b) =>
+      b.player(attacker).string(this.handler.label).number(attack).number(defense));
     target.defer(() => {
-      return new SelectAmount(title, 'Commit troops', 0, defenderTroops).andThen((committed) => {
-        ConflictExpansion.addTroops(target, -committed, {log: true});
-        this.conclude(troops, attack, defense + committed);
-        return undefined;
-      });
+      return new OrOptions(
+        new SelectOption(message('Stop the raid (${0} troops)', (b) => b.number(troopsToStop)), 'Stop the raid').andThen(() => {
+          ConflictExpansion.addTroops(target, -troopsToStop, {log: true});
+          this.conclude(troops, attack, defense + troopsToStop);
+          return undefined;
+        }),
+        new SelectOption('Let it happen', 'Let it happen').andThen(() => {
+          this.conclude(troops, attack, defense);
+          return undefined;
+        }),
+      ).setTitle(title);
     }, Priority.MAYBE_BLOCK_ATTACK);
   }
 
@@ -149,6 +153,12 @@ export class RaidDeferred extends DeferredAction {
     attacker.conflictData.nextRaidAttack = 0;
     attacker.game.log('${0} raided ${1} (${2}): Attack ${3}, Defense ${4}', (b) =>
       b.player(attacker).player(target).string(this.handler.label).number(attack).number(defense));
+    target.defer(() => {
+      for (const card of target.tableau.asArray()) {
+        card.onRaided?.(target, attacker);
+      }
+      return undefined;
+    }, Priority.AFTER_RAID);
 
     if (attack - defense < RAID_MARGINS[type]) {
       this.fail();
@@ -173,7 +183,6 @@ export class RaidDeferred extends DeferredAction {
         ConflictExpansion.addAggressionHostility(attacker, target);
       }
       target.conflictData.raided = true;
-      ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});
     }
     attacker.defer(() => this.handler.applyEffect(this.request));
   }
@@ -181,8 +190,5 @@ export class RaidDeferred extends DeferredAction {
   private fail(): void {
     const {attacker, target} = this.request;
     attacker.game.log('The raid by ${0} on ${1} failed', (b) => b.player(attacker).player(target));
-    for (const card of target.tableau.asArray()) {
-      card.onRaidDefended?.(target, attacker);
-    }
   }
 }

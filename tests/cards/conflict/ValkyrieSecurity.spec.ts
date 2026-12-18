@@ -37,6 +37,6 @@ describe('ValkyrieSecurity', () => {
     runAllActions(game);
 
     expect(player.conflictData).deep.include({troops: 1, hostility: 1});
-    expect(player2.conflictData).deep.include({raided: true, temporaryDefense: 2});
+    expect(player2.conflictData).deep.include({raided: true, temporaryDefense: 0});
   });
 });

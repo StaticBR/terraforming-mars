@@ -25,7 +25,7 @@ export class BastionHoldings extends CorporationCard implements ICorporationCard
           b.br.br;
           b.production((pb) => pb.steel(1)).nbsp.defense(3).nbsp.megacredits(45);
           b.corpBox('effect', (ce) => {
-            ce.effect('When a raid against you fails, gain 3 M€.', (eb) => {
+            ce.effect('After each raid against you, successful or not, gain 3 M€.', (eb) => {
               eb.raid().startEffect.megacredits(3);
             });
           });
@@ -34,7 +34,7 @@ export class BastionHoldings extends CorporationCard implements ICorporationCard
     });
   }
 
-  public onRaidDefended(player: IPlayer): void {
+  public onRaided(player: IPlayer): void {
     player.stock.add(Resource.MEGACREDITS, 3, {log: true});
   }
 }

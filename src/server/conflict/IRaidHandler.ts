@@ -22,7 +22,7 @@ export interface IRaidHandler {
   /**
    * True if a successful raid of this type only applies its effect.
    *
-   * It then neither gives Hostility, nor marks the target as raided, nor gives it temporary Defense.
+   * It then neither gives Hostility nor marks the target as raided.
    */
   readonly skipsRaidConsequences?: boolean;
 

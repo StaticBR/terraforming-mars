@@ -49,7 +49,7 @@ export class Raid {
   }
 
   /**
-   * The Defense of `player` before committing troops.
+   * The Defense of `player` before they respond to a raid.
    *
    * Supply `city` only when the raid is to occupy or liberate it.
    */
@@ -61,7 +61,7 @@ export class Raid {
       sum(player.tableau.asArray().map((card) => card.getRaidDefenseBonus?.(player) ?? 0));
   }
 
-  /** The fewest troops the attacker must commit to succeed if the target commits none. */
+  /** The fewest troops the attacker must commit to succeed if the target doesn't stop the raid. */
   public static getTroopsNeeded(request: RaidRequest): number {
     const needed = RAID_MARGINS[request.type] + this.getDefense(request.target, request.space) - this.getAttackBonus(request);
     return Math.max(needed, request.minTroops ?? 1);

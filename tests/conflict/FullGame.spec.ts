@@ -115,18 +115,18 @@ describe('Red Planet Conflict full game', () => {
 
     // Plunder. The game restarts while the defender decides, which returns it to the attacker's turn.
     passUntil(getAttacker());
-    getTarget().conflictData.troops = 1;
+    getTarget().conflictData.troops = 3;
     game.save();
     startRaid(getAttacker(), getTarget(), 'Plunder');
     commit(getAttacker(), 2);
-    cast(getTarget().getWaitingFor(), SelectAmount);
+    cast(getTarget().getWaitingFor(), OrOptions);
     reload();
     expect(getAttacker().conflictData).deep.include({troops: 2, hostility: 0});
-    expect(getTarget().conflictData).deep.include({troops: 1, raided: false});
+    expect(getTarget().conflictData).deep.include({troops: 3, raided: false});
     const megacredits = getTarget().megaCredits;
     startRaid(getAttacker(), getTarget(), 'Plunder');
     commit(getAttacker(), 2);
-    commit(getTarget(), 0);
+    choose(getTarget(), 'Let it happen');
     expect(getTarget().megaCredits).eq(megacredits - 5);
     expect(getAttacker().conflictData).deep.include({troops: 0, hostility: 1});
     getAttacker().conflictData.troops = 20;
@@ -204,7 +204,7 @@ describe('Red Planet Conflict full game', () => {
     startRaid(getTarget(), getAttacker(), 'Liberate');
     getTarget().process({type: 'space', spaceId: city});
     commit(getTarget(), 5);
-    commit(getAttacker(), 0);
+    choose(getAttacker(), 'Let it happen');
     expect(game.board.getSpaceOrThrow(city).occupier).is.undefined;
     expect(getTarget().conflictData.hostility).eq(0);
     expect(getAttacker().production.megacredits).eq(0);

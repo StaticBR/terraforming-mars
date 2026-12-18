@@ -5,13 +5,15 @@ import {cast} from '@/common/utils/utils';
 import {Game} from '@/server/Game';
 import {IGame} from '@/server/IGame';
 import {RaidDeferred} from '@/server/conflict/RaidDeferred';
+import {Priority} from '@/server/deferredActions/Priority';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {SelectAmount} from '@/server/inputs/SelectAmount';
+import {SelectCard} from '@/server/inputs/SelectCard';
 import {SelectOption} from '@/server/inputs/SelectOption';
 import {newCard} from '@/server/createCard';
 import {TestPlayer} from '../TestPlayer';
 import {testGame} from '../TestGame';
-import {formatMessage, runAllActions} from '../TestingUtils';
+import {fakeCard, formatMessage, runAllActions} from '../TestingUtils';
 
 describe('RaidDeferred', () => {
   let game: IGame;
@@ -89,7 +91,7 @@ describe('RaidDeferred', () => {
     runAllActions(game);
 
     expect(player.conflictData).deep.include({troops: 3, hostility: 1, nextRaidAttack: 0});
-    expect(player2.conflictData).deep.include({raided: true, defense: 1, temporaryDefense: 2});
+    expect(player2.conflictData).deep.include({raided: true, defense: 1, temporaryDefense: 0});
 
     const loot = cast(player.popWaitingFor(), OrOptions);
     expect(loot.options.map((option) => formatMessage(option.title))).deep.eq([
@@ -178,6 +180,37 @@ describe('RaidDeferred', () => {
     });
   }
 
+  it('runs `onRaided` after everything the effect queues', () => {
+    const events: Array<string> = [];
+    const [ants, tardigrades] = [newCard(CardName.ANTS), newCard(CardName.TARDIGRADES)];
+    ants.resourceCount = 2;
+    tardigrades.resourceCount = 2;
+    player2.playedCards.push(fakeCard({onRaided: () => events.push('onRaided')}), ants);
+    player.playedCards.push(tardigrades, newCard(CardName.EXTREMOPHILES));
+    player2.playedCards.push(Object.assign(newCard(CardName.NITRITE_REDUCING_BACTERIA), {resourceCount: 2}));
+
+    startRaid().cb(1);
+    runAllActions(game);
+    cast(player.popWaitingFor(), SelectCard).cb([ants]);
+    for (const priority of [Priority.BACK_OF_THE_LINE, Priority.DEFAULT]) {
+      player.defer(() => {
+        events.push('first ' + Priority[priority]);
+        player2.defer(() => {
+          events.push('second ' + Priority[priority]);
+          return undefined;
+        }, Priority.BACK_OF_THE_LINE);
+        return undefined;
+      }, priority);
+    }
+    runAllActions(game);
+    cast(player.popWaitingFor(), SelectCard).cb([tardigrades]);
+    expect(events).does.not.include('onRaided');
+    runAllActions(game);
+
+    expect(tardigrades.resourceCount).eq(4);
+    expect(events).deep.eq(['first DEFAULT', 'first BACK_OF_THE_LINE', 'second DEFAULT', 'second BACK_OF_THE_LINE', 'onRaided']);
+  });
+
   describe('defender response', () => {
     beforeEach(() => {
       player2.steel = 3;
@@ -187,22 +220,19 @@ describe('RaidDeferred', () => {
     function defenderPrompt(troops: number) {
       startRaid().cb(troops);
       runAllActions(game);
-      return cast(player2.popWaitingFor(), SelectAmount);
+      return cast(player2.popWaitingFor(), OrOptions);
     }
 
     for (const run of [
-      {committed: 2, expected: {steel: 0, hostility: 0, raided: false, defenderTroops: 1}},
-      {committed: 1, expected: {steel: 3, hostility: 1, raided: true, defenderTroops: 2}},
-      {committed: 0, expected: {steel: 3, hostility: 1, raided: true, defenderTroops: 3}},
+      {option: 0, expected: {steel: 0, hostility: 0, raided: false, defenderTroops: 1}},
+      {option: 1, expected: {steel: 3, hostility: 1, raided: true, defenderTroops: 3}},
     ] as const) {
-      it('commit ' + JSON.stringify(run), () => {
+      it('choose ' + JSON.stringify(run), () => {
         const prompt = defenderPrompt(2);
-        expect(prompt.min).eq(0);
-        expect(prompt.max).eq(3);
-        expect(formatMessage(prompt.title)).contains('Troops needed to stop it: 2');
-        prompt.cb(run.committed);
+        expect(formatMessage(prompt.title)).eq('blue raids you: Plunder (Attack 2, Defense 0)');
+        expect(prompt.options.map((option) => formatMessage(option.title))).deep.eq(['Stop the raid (2 troops)', 'Let it happen']);
+        prompt.options[run.option].cb();
         runAllActions(game);
-        player.popWaitingFor();
 
         expect(player.conflictData.troops).eq(3);
         expect({
@@ -214,12 +244,38 @@ describe('RaidDeferred', () => {
       });
     }
 
+    it('subtracts the margin from the troops needed', () => {
+      player2.production.override({steel: 1});
+      const selectRaid = cast(RaidDeferred.selectRaid(player, {types: ['sabotage']}), OrOptions);
+      selectRaid.options[0].cb();
+      runAllActions(game);
+      cast(player.popWaitingFor(), SelectAmount).cb(4);
+      runAllActions(game);
+
+      const prompt = cast(player2.popWaitingFor(), OrOptions);
+      expect(formatMessage(prompt.options[0].title)).eq('Stop the raid (3 troops)');
+      prompt.options[0].cb();
+      runAllActions(game);
+
+      expect(player2.conflictData.troops).eq(0);
+      expect(player2.production.steel).eq(1);
+    });
+
+    it('leaves the Underworld block for afterwards', () => {
+      player2.underworldData.corruption = 1;
+
+      defenderPrompt(1).options[1].cb();
+      runAllActions(game);
+
+      expect(formatMessage(cast(player2.popWaitingFor(), OrOptions).title)).contains('Spend 1 corruption');
+    });
+
     it('logs the final attack and defense', () => {
-      defenderPrompt(2).cb(1);
+      defenderPrompt(2).options[0].cb();
       runAllActions(game);
 
       const entry = game.gameLog.map((log) => formatMessage(log)).find((text) => text.includes(' raided '));
-      expect(entry).contains('Attack 2, Defense 1');
+      expect(entry).contains('Attack 2, Defense 2');
     });
 
     it('is not asked when the raid already fails', () => {
@@ -230,9 +286,9 @@ describe('RaidDeferred', () => {
       expect(player2.popWaitingFor()).is.undefined;
     });
 
-    it('is not asked without troops', () => {
-      player2.conflictData.troops = 0;
-      startRaid().cb(1);
+    it('is not asked with too few troops', () => {
+      player2.conflictData.troops = 1;
+      startRaid().cb(2);
       runAllActions(game);
       expect(player2.popWaitingFor()).is.undefined;
       expect(player.conflictData.hostility).eq(1);
