@@ -499,29 +499,50 @@ input[type="radio"]:checked + .colonies::after {
   border: none;
 }
 
-// Red Planet Conflict: placeholder blockade markers on a colony tile.
+// Red Planet Conflict: blockade markers on a colony tile. The bar is the
+// blockader's color and the ring around it is the blockaded player's.
 .colony-blockades {
   display: flex;
   position: absolute;
-  margin: 16px 0 0 340px;
+  margin: 12px 0 0 330px;
   z-index: 3;
 }
 
 .blockade-marker {
-  width: 24px;
-  height: 24px;
-  margin-right: 6px;
-  border: 4px solid white;
-  box-shadow: 1px 1px 3px black;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  background: url(./assets/conflict/blockade-outline.svg) center / contain no-repeat;
+  filter: drop-shadow(1px 1px 2px black);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    background-color: var(--blockade-target-color);
+    mask: url(./assets/conflict/blockade-target.svg) center / contain no-repeat;
+    -webkit-mask: url(./assets/conflict/blockade-target.svg) center / contain no-repeat;
+  }
+
+  &::after {
+    background-color: var(--blockade-attacker-color);
+    mask: url(./assets/conflict/blockade-attacker.svg) center / contain no-repeat;
+    -webkit-mask: url(./assets/conflict/blockade-attacker.svg) center / contain no-repeat;
+  }
 }
 
 @blockade_colors: red, blue, black, yellow, green, purple, orange, pink, turquoise, clear;
 
 each(@blockade_colors, {
   .blockade-marker--@{value} {
-    background-color: ~"@{player_@{value}}";
+    --blockade-attacker-color: ~"@{player_@{value}}";
   }
   .blockade-marker-target--@{value} {
-    border-color: ~"@{player_@{value}}";
+    --blockade-target-color: ~"@{player_@{value}}";
   }
 });
