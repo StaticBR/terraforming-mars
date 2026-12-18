@@ -41,7 +41,7 @@
   "Select production to sabotage on ${0}": "Wähle, welche Produktion du bei ${0} sabotierst",
   "Reduce ${0} production of ${1}": "Verringere die ${0}-Produktion von ${1}",
   "Liberate": "Befreien",
-  "Select city of ${0} to liberate": "Wähle eine Stadt zum Befreien von ${0}",
+  "Select city to liberate from ${0}": "Wähle eine Stadt, die du von ${0} befreist",
   "Select occupied city to liberate": "Wähle eine besetzte Stadt zum Befreien",
   "${0} liberated their city at ${1} from ${2}": "${0} befreit die eigene Stadt auf ${1} von ${2}",
   "Occupy": "Besetzen",

@@ -1,6 +1,7 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
+import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {Resource} from '@/common/Resource';
 import {Space} from '../boards/Space';
 import {IPlayer} from '../IPlayer';
@@ -98,8 +99,9 @@ export class ConflictExpansion {
     }
     space.occupier = undefined;
     owner.game.log('${0} liberated their city at ${1} from ${2}', (b) => b.player(owner).space(space).player(occupier));
-    if (occupier.canHaveProductionReduced(Resource.MEGACREDITS, 1, owner)) {
-      occupier.production.add(Resource.MEGACREDITS, -1, {log: true, from: {player: owner}});
+    if (occupier.production.megacredits > PRODUCTION_MINIMUMS.megacredits) {
+      // Not an attack: the production goes back, so protections, insurance and lawsuits don't apply.
+      occupier.production.add(Resource.MEGACREDITS, -1, {log: true});
     }
     owner.production.add(Resource.MEGACREDITS, 1, {log: true});
   }

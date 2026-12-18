@@ -20,7 +20,7 @@ export class LiberateRaid implements IRaidHandler {
     },
     select: (request, raids, cb) => {
       const spaces = raids.flatMap((raid) => raid.space ?? []);
-      return new SelectSpace(message('Select city of ${0} to liberate', (b) => b.player(request.target)), spaces)
+      return new SelectSpace(message('Select city to liberate from ${0}', (b) => b.player(request.target)), spaces)
         .andThen((space) => cb({...request, space}));
     },
   };
