@@ -21,7 +21,7 @@ import {Tag} from '../../common/cards/Tag';
 import {SendDelegateToArea} from '../deferredActions/SendDelegateToArea';
 import {IGame} from '../IGame';
 import {SerializedColony} from '../SerializedColony';
-import {IColony, TradeOptions} from './IColony';
+import {Blockade, IColony, TradeOptions} from './IColony';
 import {ColonyMetadata, colonyMetadata, InputColonyMetadata} from '../../common/colonies/ColonyMetadata';
 import {ColonyName} from '../../common/colonies/ColonyName';
 import {sum} from '../../common/utils/utils';
@@ -39,6 +39,7 @@ export abstract class Colony implements IColony {
   public isActive: boolean = true;
   public visitors: Array<PlayerId> = [];
   public colonies: Array<PlayerId> = [];
+  public blockades: Array<Blockade> = [];
   public trackPosition: number = 1;
 
   public metadata: ColonyMetadata;
@@ -52,6 +53,7 @@ export abstract class Colony implements IColony {
   }
 
   public endGeneration(game: IGame): void {
+    this.blockades = [];
     if (this.isActive) {
       this.increaseTrack();
     }
@@ -419,6 +421,7 @@ export abstract class Colony implements IColony {
       isActive: this.isActive,
       trackPosition: this.trackPosition,
       visitors: this.visitors,
+      blockades: this.blockades,
     };
   }
 }

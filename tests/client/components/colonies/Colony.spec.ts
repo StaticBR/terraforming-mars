@@ -15,9 +15,27 @@ describe('Colony', () => {
           name: ColonyName.GANYMEDE,
           trackPosition: 1,
           visitors: [],
+          blockades: [],
         },
       },
     });
     expect(wrapper.exists()).to.be.true;
+  });
+
+  it('shows a marker for each blockade', () => {
+    const wrapper = shallowMount(Colony, {
+      ...globalConfig,
+      props: {
+        colony: {
+          colonies: ['blue'],
+          isActive: true,
+          name: ColonyName.GANYMEDE,
+          trackPosition: 1,
+          visitors: [],
+          blockades: [{attacker: 'red', target: 'blue'}],
+        },
+      },
+    });
+    expect(wrapper.findAll('[data-test="blockade"]')).has.length(1);
   });
 });

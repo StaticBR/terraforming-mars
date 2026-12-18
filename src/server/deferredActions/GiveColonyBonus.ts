@@ -25,9 +25,10 @@ export class GiveColonyBonus extends DeferredAction {
 
     for (const playerId of this.colony.colonies) {
       if (!this.selfish) {
-        // Normal behavior; colony owners get their bonuses.
-        this.waitingFor.add(playerId);
-        this.playersWithBonuses.add(playerId);
+        // Normal behavior; colony owners get their bonuses, unless blockaded.
+        const recipient = this.colony.blockades.find((blockade) => blockade.target === playerId)?.attacker ?? playerId;
+        this.waitingFor.add(recipient);
+        this.playersWithBonuses.add(recipient);
       } else {
         // Selfish behavior, `player` gets all the colony bonuses.
         this.waitingFor.add(this.player.id);
