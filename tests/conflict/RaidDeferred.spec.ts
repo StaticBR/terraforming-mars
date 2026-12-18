@@ -261,6 +261,10 @@ describe('RaidDeferred', () => {
       expect(player2.production.steel).eq(1);
     });
 
+    it('names a single troop in the singular', () => {
+      expect(defenderPrompt(1).options[0].title).eq('Stop the raid (1 troop)');
+    });
+
     it('leaves the Underworld block for afterwards', () => {
       player2.underworldData.corruption = 1;
 

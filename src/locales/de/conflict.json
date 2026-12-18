@@ -37,6 +37,7 @@
   "${0}: ${1} (Defense ${2})": "${0}: ${1} (Verteidigung ${2})",
   "${0}: Commit troops against ${1} (Defense ${2}, ${1} has ${3} troops)": "${0}: Truppen gegen ${1} einsetzen (Verteidigung ${2}, ${1} hat ${3} Truppen)",
   "${0} raids you: ${1} (Attack ${2}, Defense ${3})": "${0} überfällt dich: ${1} (Angriff ${2}, Verteidigung ${3})",
+  "Stop the raid (1 troop)": "Überfall abwehren (1 Truppe)",
   "Stop the raid (${0} troops)": "Überfall abwehren (${0} Truppen)",
   "Stop the raid": "Überfall abwehren",
   "Let it happen": "Geschehen lassen",

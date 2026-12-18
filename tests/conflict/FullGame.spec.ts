@@ -15,6 +15,7 @@ import {DEFAULT_GAME_OPTIONS} from '@/server/game/GameOptions';
 import {IGame} from '@/server/IGame';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {SelectAmount} from '@/server/inputs/SelectAmount';
+import {SelectCard} from '@/server/inputs/SelectCard';
 import {IPlayer} from '@/server/IPlayer';
 import {InMemoryDatabase} from '../testing/InMemoryDatabase';
 import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
@@ -154,16 +155,24 @@ describe('Red Planet Conflict full game', () => {
     startRaid(getAttacker(), getTarget(), 'Sabotage production');
     commit(getAttacker(), 2);
     expect(getTarget().production.steel).eq(0);
-    getTarget().cardsInHand = [game.projectDeck.drawOrThrow(game)];
-    const [stolen] = getTarget().cardsInHand;
+    getTarget().cardsInHand = game.projectDeck.drawN(game, 2);
+    const [kept, stolen] = getTarget().cardsInHand.map(toName);
     finishGeneration();
 
-    // Espionage.
+    // Espionage. The game restarts while the attacker looks at the cards, which returns it to the start of their turn.
     passUntil(getAttacker());
+    game.save();
     startRaid(getAttacker(), getTarget(), 'Espionage');
     commit(getAttacker(), 2);
-    expect(getTarget().cardsInHand).is.empty;
-    expect(getAttacker().cardsInHand).deep.eq([stolen]);
+    cast(getAttacker().getWaitingFor(), SelectCard);
+    reload();
+    expect(getTarget().cardsInHand.map(toName)).deep.eq([kept, stolen]);
+    expect(getTarget().conflictData.raided).is.false;
+    startRaid(getAttacker(), getTarget(), 'Espionage');
+    commit(getAttacker(), 2);
+    getAttacker().process({type: 'card', cards: [stolen]});
+    expect(getTarget().cardsInHand.map(toName)).deep.eq([kept]);
+    expect(getAttacker().cardsInHand.map(toName)).deep.eq([stolen]);
     const luna = game.colonies.find((colony) => colony.name === ColonyName.LUNA)!;
     luna.addColony(getTarget());
     finishGeneration();
@@ -211,6 +220,15 @@ describe('Red Planet Conflict full game', () => {
     expect(game.board.getSpaceOrThrow(city).occupier).is.undefined;
     expect(getTarget().conflictData.hostility).eq(0);
     expect(getAttacker().production.megacredits).eq(0);
+    finishGeneration();
+
+    // Retaliation.
+    passUntil(getTarget());
+    getAttacker().conflictData.troops = 0;
+    startRaid(getTarget(), getAttacker(), 'Plunder');
+    commit(getTarget(), 5);
+    expect(getAttacker().conflictData.raided).is.true;
+    expect(getTarget().conflictData.hostility).eq(0);
   });
 
   const combinations: ReadonlyArray<ReadonlyArray<Expansion>> = [

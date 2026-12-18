@@ -132,9 +132,10 @@ export class RaidDeferred extends DeferredAction {
     }
     const title = message('${0} raids you: ${1} (Attack ${2}, Defense ${3})', (b) =>
       b.player(attacker).string(this.handler.label).number(attack).number(defense));
+    const stopTitle = troopsToStop === 1 ? 'Stop the raid (1 troop)' : message('Stop the raid (${0} troops)', (b) => b.number(troopsToStop));
     target.defer(() => {
       return new OrOptions(
-        new SelectOption(message('Stop the raid (${0} troops)', (b) => b.number(troopsToStop)), 'Stop the raid').andThen(() => {
+        new SelectOption(stopTitle, 'Stop the raid').andThen(() => {
           ConflictExpansion.addTroops(target, -troopsToStop, {log: true});
           this.conclude(troops, attack, defense + troopsToStop);
           return undefined;
