@@ -57,7 +57,7 @@
         <tr>
           <td v-i18n>Blockade</td>
           <td>{{ margin('blockade') }}</td>
-          <td v-i18n>Colonies only. Gain the trade income of one colony tile and their colony bonuses there. Then its track marker drops as after a trade. You also receive their colony bonuses there until the end of the next generation.</td>
+          <td v-i18n>Colonies only. At once, and without a trade fleet, gain the trade income of one colony tile and their colony bonuses there. Its track marker then drops as after a trade. You keep receiving their colony bonuses there until the end of the next generation.</td>
         </tr>
         <tr>
           <td v-i18n>Occupy</td>
@@ -82,6 +82,7 @@
     <h3 v-i18n>Hostility</h3>
     <ul>
       <li v-i18n="[HOSTILITY_PER_VP]">Every ${0} Hostility cost 1 VP at the end of the game. An odd one costs nothing.</li>
+      <li v-i18n="[HOSTILITY_PER_VP + 1]">For example, ${0} Hostility cost 1 VP.</li>
       <li v-i18n>Retaliation: the attacker gains no Hostility if the target has more Hostility than they do.</li>
       <li v-i18n>Hostility is never removed.</li>
     </ul>
@@ -100,7 +101,7 @@
       <li v-i18n="[margin('liberate')]">Raid the occupier with Liberate. Its margin is ${0}.</li>
     </ul>
     <p v-i18n>Either way the marker is removed. You gain 1 M€ production, and the occupier loses 1 if they can.</p>
-    <p v-i18n>A Liberate raid works even if the occupier was raided this generation. It gives no Hostility and no temporary defense.</p>
+    <p v-i18n>A Liberate raid works even if the occupier was raided this generation. It gives no Hostility.</p>
   </div>
 </template>
 

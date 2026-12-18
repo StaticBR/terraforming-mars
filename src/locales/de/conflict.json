@@ -153,7 +153,7 @@
   "Move ${0} animal, or up to ${1} microbes or ${2} floaters, from one of their cards to a matching card of yours.": "Verschiebe ${0} Tier oder bis zu ${1} Mikroben oder ${2} Schweber von einer ihrer Karten auf eine passende Karte von dir.",
   "They lose 1 production of one type, not M€. You gain ${0} of that resource.": "Sie verlieren 1 Produktion einer Sorte, aber nicht M€. Du erhältst ${0} dieser Ressource.",
   "Look at ${0} random cards from their hand, keep 1 and return the other. If they have only 1 card, take it.": "Sieh dir ${0} zufällige Karten aus ihrer Hand an, behalte 1 und gib die andere zurück. Haben sie nur 1 Karte, nimm diese.",
-  "Colonies only. Gain the trade income of one colony tile and their colony bonuses there. Then its track marker drops as after a trade. You also receive their colony bonuses there until the end of the next generation.": "Nur mit Kolonien. Erhalte den Handelsertrag eines Kolonieplättchens und ihre Kolonieboni dort. Danach sinkt dessen Leistenmarker wie nach einem Handel. Außerdem erhältst du ihre Kolonieboni dort bis zum Ende der nächsten Generation.",
+  "Colonies only. At once, and without a trade fleet, gain the trade income of one colony tile and their colony bonuses there. Its track marker then drops as after a trade. You keep receiving their colony bonuses there until the end of the next generation.": "Nur mit Kolonien. Erhalte sofort und ohne Handelsflotte den Handelsertrag eines Kolonieplättchens und ihre Kolonieboni dort. Der Leistenmarker sinkt danach wie nach einem Handel. Bis zum Ende der nächsten Generation erhältst du dort weiterhin ihre Kolonieboni.",
   "Place your marker on one of their cities on Mars. 1 M€ production moves from them to you.": "Setze deine Marke auf eine ihrer Städte auf dem Mars. 1 M€-Produktion geht von ihnen auf dich über.",
   "Remove an occupier's marker from your own city.": "Entferne die Marke eines Besetzers von deiner eigenen Stadt.",
   "The margin is how far your Attack must exceed their Defense.": "Die Differenz gibt an, um wie viel dein Angriff ihre Verteidigung übertreffen muss.",
@@ -161,6 +161,7 @@
   "The attacker gains ${0} Hostility.": "Der Angreifer erhält ${0} Feindseligkeit.",
   "The target can't be raided again this generation.": "Das Ziel kann in dieser Generation nicht erneut überfallen werden.",
   "Every ${0} Hostility cost 1 VP at the end of the game. An odd one costs nothing.": "Je ${0} Feindseligkeit kosten am Spielende 1 SP. Eine ungerade kostet nichts.",
+  "For example, ${0} Hostility cost 1 VP.": "Zum Beispiel kosten ${0} Feindseligkeit 1 SP.",
   "Retaliation: the attacker gains no Hostility if the target has more Hostility than they do.": "Vergeltung: Der Angreifer erhält keine Feindseligkeit, wenn das Ziel mehr Feindseligkeit hat als er.",
   "Hostility is never removed.": "Feindseligkeit wird nie entfernt.",
   "${0} retaliates against ${1} and gains no Hostility": "${0} übt Vergeltung an ${1} und erhält keine Feindseligkeit",
@@ -172,5 +173,5 @@
   "Pay for the Liberate standard project.": "Bezahle das Standardprojekt Befreien.",
   "Raid the occupier with Liberate. Its margin is ${0}.": "Überfalle den Besetzer mit Befreien. Die Differenz beträgt ${0}.",
   "Either way the marker is removed. You gain 1 M€ production, and the occupier loses 1 if they can.": "In beiden Fällen wird die Marke entfernt. Du erhältst 1 M€-Produktion, und der Besetzer verliert 1, wenn er kann.",
-  "A Liberate raid works even if the occupier was raided this generation. It gives no Hostility and no temporary defense.": "Ein Überfall zum Befreien ist auch möglich, wenn der Besetzer in dieser Generation schon überfallen wurde. Er gibt keine Feindseligkeit und keine temporäre Verteidigung."
+  "A Liberate raid works even if the occupier was raided this generation. It gives no Hostility.": "Ein Überfall zum Befreien ist auch möglich, wenn der Besetzer in dieser Generation schon überfallen wurde. Er gibt keine Feindseligkeit."
 }
