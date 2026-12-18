@@ -21,6 +21,7 @@
         </div>
       </div>
       <PlayerResources :player="player" />
+      <PlayerConflict v-if="playerView.game.gameOptions.expansions.conflict" :player="player" />
       <div class="player-played-cards">
         <div class="player-played-cards-top">
           <div class="played-cards-elements">
@@ -49,6 +50,7 @@
 import {defineComponent} from 'vue';
 import {ViewModel, PublicPlayerModel} from '@/common/models/PlayerModel';
 import PlayerResources from '@/client/components/overview/PlayerResources.vue';
+import PlayerConflict from '@/client/components/conflict/PlayerConflict.vue';
 import PlayerTags from '@/client/components/overview/PlayerTags.vue';
 import PlayerAlliedParty from '@/client/components/overview/PlayerAlliedParty.vue';
 import PlayerStatus from '@/client/components/overview/PlayerStatus.vue';
@@ -98,6 +100,7 @@ export default defineComponent({
   components: {
     DiscordLogo,
     AppButton,
+    PlayerConflict,
     PlayerResources,
     PlayerTags,
     PlayerAlliedParty,

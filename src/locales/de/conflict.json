@@ -12,5 +12,12 @@
   "${0} gained ${1} temporary :r:defense:": "${0} erhielt ${1} temporäre :r:defense:",
   "${0} lost ${1} temporary :r:defense:": "${0} verlor ${1} temporäre :r:defense:",
   "${0} gained ${1}:r:hostility:": "${0} erhielt ${1}:r:hostility:",
-  "${0} lost ${1}:r:hostility:": "${0} verlor ${1}:r:hostility:"
+  "${0} lost ${1}:r:hostility:": "${0} verlor ${1}:r:hostility:",
+  "Troops": "Truppen",
+  "Troop production": "Truppenproduktion",
+  "Defense": "Verteidigung",
+  "Defense (+ temporary defense)": "Verteidigung (+ temporäre Verteidigung)",
+  "Hostility (-1 VP each)": "Feindseligkeit (je -1 SP)",
+  "Already raided this generation": "In dieser Generation bereits überfallen",
+  "Attack bonus on the next raid": "Angriffsbonus beim nächsten Überfall"
 }
