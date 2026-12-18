@@ -1,6 +1,7 @@
 
 import {ColonyName} from '../common/colonies/ColonyName';
 import {PlayerId} from '../common/Types';
+import {Blockade} from './colonies/IColony';
 
 export type SerializedColony = {
     name: ColonyName;
@@ -11,5 +12,7 @@ export type SerializedColony = {
     visitor?: PlayerId;
     // Optional only because older saves lack it.
     visitors?: Array<PlayerId>;
+    // Optional only because older saves lack it.
+    blockades?: Array<Blockade>;
 }
 

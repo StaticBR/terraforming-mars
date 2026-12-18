@@ -29,6 +29,8 @@ import {PartyName} from '../../src/common/turmoil/PartyName';
 import {L1TradeTerminal} from '../../src/server/cards/prelude2/L1TradeTerminal';
 import {Mercury} from '../../src/server/cards/community/Mercury';
 import {cast} from '@/common/utils/utils';
+import {AerialMappers} from '../../src/server/cards/venusNext/AerialMappers';
+import {Dirigibles} from '../../src/server/cards/venusNext/Dirigibles';
 
 function isBuildColonyStandardProjectAvailable(player: TestPlayer) {
   const options = player.getStandardProjectOption();
@@ -425,6 +427,97 @@ describe('Colony', () => {
     expect(callbackWasCalled).to.be.true;
   });
 
+  describe('blockades', () => {
+    it('redirects one colony bonus to the attacker', () => {
+      luna.addColony(player);
+      luna.addColony(player2);
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      player.stock.megacredits = 0;
+      player3.stock.megacredits = 0;
+      player2.stock.megacredits = 0;
+
+      luna.trade(player4);
+      runAllActions(game);
+
+      expect(player.stock.megacredits).eq(0);
+      expect(player2.stock.megacredits).eq(2);
+      expect(player3.stock.megacredits).eq(2);
+    });
+
+    it('redirects every colony of the target', () => {
+      luna.addColony(player);
+      luna.addColony(player);
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      player.stock.megacredits = 0;
+      player3.stock.megacredits = 0;
+
+      luna.trade(player4);
+      runAllActions(game);
+
+      expect(player.stock.megacredits).eq(0);
+      expect(player3.stock.megacredits).eq(4);
+    });
+
+    it('the attacker also collects for their own colony', () => {
+      luna.addColony(player);
+      luna.addColony(player3);
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      player.stock.megacredits = 0;
+      player3.stock.megacredits = 0;
+
+      luna.trade(player4);
+      runAllActions(game);
+
+      expect(player.stock.megacredits).eq(0);
+      expect(player3.stock.megacredits).eq(4);
+    });
+
+    it('does not affect selfish trades', () => {
+      luna.addColony(player);
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      player.stock.megacredits = 0;
+      player3.stock.megacredits = 0;
+      player4.stock.megacredits = 0;
+
+      luna.trade(player4, {selfishTrade: true, giveTradeIncome: false});
+      runAllActions(game);
+
+      expect(player3.stock.megacredits).eq(0);
+      expect(player4.stock.megacredits).eq(2);
+    });
+
+    it('asks the attacker when the bonus needs input', () => {
+      const titan = new Titan();
+      titan.colonies.push(player.id);
+      titan.blockades.push({attacker: player3.id, target: player.id});
+      const dirigibles = new Dirigibles();
+      const aerialMappers = new AerialMappers();
+      player3.playedCards.push(dirigibles, aerialMappers);
+
+      titan.trade(player2);
+      runAllActions(game);
+
+      expect(player.popWaitingFor()).is.undefined;
+      const selectCard = cast(player3.popWaitingFor(), SelectCard);
+      selectCard.cb([aerialMappers]);
+      expect(aerialMappers.resourceCount).eq(1);
+      expect(dirigibles.resourceCount).eq(0);
+    });
+
+    it('is cleared at the end of the generation', () => {
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      luna.endGeneration(game);
+      expect(luna.blockades).is.empty;
+    });
+
+    it('is cleared while a syndicate pirate raider is in effect', () => {
+      game.syndicatePirateRaider = player.id;
+      luna.blockades.push({attacker: player3.id, target: player.id});
+      luna.endGeneration(game);
+      expect(luna.blockades).is.empty;
+    });
+  });
+
   it('usesTradeFleet', () => {
     expect(player.colonies.usedTradeFleets).eq(0);
     luna.trade(player);
@@ -473,6 +566,7 @@ describe('Colony', () => {
     io.colonies = ['p1', 'p2', 'p3'];
     io.trackPosition = 3;
     io.visitors = ['p4'];
+    io.blockades = [{attacker: 'p4', target: 'p1'}];
 
     const pallas = new Pallas();
     pallas.isActive = true;
@@ -488,12 +582,14 @@ describe('Colony', () => {
     expect(colonies[0].colonies).deep.eq(['p1', 'p2', 'p3']);
     expect(colonies[0].trackPosition).eq(3);
     expect(colonies[0].visitors).deep.eq(['p4']);
+    expect(colonies[0].blockades).deep.eq([{attacker: 'p4', target: 'p1'}]);
 
     expect(colonies[1].name).eq(ColonyName.PALLAS);
     expect(colonies[1].isActive).is.true;
     expect(colonies[1].colonies).is.empty;
     expect(colonies[1].trackPosition).eq(1);
     expect(colonies[1].visitors).is.empty;
+    expect(colonies[1].blockades).is.empty;
 
     expect(colonies[2].name).eq(ColonyName.EUROPA);
     expect(colonies[2].isActive).is.false;
@@ -507,5 +603,6 @@ describe('Colony', () => {
     const colony = ColonyDeserializer.deserialize(json);
 
     expect(colony?.visitors).deep.eq(['p4']);
+    expect(colony?.blockades).is.empty;
   });
 });

@@ -14,6 +14,8 @@ export type TradeOptions = {
   selfishTrade?: boolean;
 };
 
+export type Blockade = {attacker: PlayerId, target: PlayerId};
+
 export interface IColony {
   readonly name: ColonyName;
   readonly metadata: ColonyMetadata;
@@ -27,6 +29,8 @@ export interface IColony {
    * Multiple visitors is a special case for Coordinated Raid.
    */
   visitors: Array<PlayerId>;
+  /** Blockades in effect until the end of the generation: `attacker` receives the colony bonuses `target` would get. */
+  blockades: Array<Blockade>;
 
   endGeneration(game: IGame): void;
   increaseTrack(steps?: number): void;

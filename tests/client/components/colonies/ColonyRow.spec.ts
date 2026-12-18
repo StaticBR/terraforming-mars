@@ -17,6 +17,7 @@ describe('ColonyRow', () => {
           name: ColonyName.GANYMEDE,
           trackPosition: 1,
           visitors: [],
+          blockades: [],
         },
       },
     });

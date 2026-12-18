@@ -533,6 +533,7 @@ export default defineComponent({
         name: colonyName,
         trackPosition: 3,
         visitors: [],
+        blockades: [],
       };
     },
     milestoneModel(name: MilestoneName): ClaimedMilestoneModel {

@@ -94,6 +94,10 @@ export function coloniesToModel(game: IGame, colonies: Array<IColony>, showTileO
       name: colony.name,
       trackPosition: colony.trackPosition,
       visitors: colony.visitors.map((visitor) => game.getPlayerById(visitor).color),
+      blockades: colony.blockades.map((blockade) => ({
+        attacker: game.getPlayerById(blockade.attacker).color,
+        target: game.getPlayerById(blockade.target).color,
+      })),
     }),
   );
 }
