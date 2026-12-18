@@ -1,4 +1,5 @@
 import {GameModule} from '@/common/cards/GameModule';
+import {getPreferences} from '@/client/utils/PreferencesManager';
 
 export const WIKI = 'https://github.com/terraforming-mars/terraforming-mars/wiki';
 
@@ -19,7 +20,9 @@ export const RULEBOOK_URLS: Record<GameModule, string> = {
   starwars: `${WIKI}/StarWars`,
   underworld: `${WIKI}/Underworld`,
   deltaProject: `${WIKI}/Delta-Project`,
-  conflict: `${WIKI}/Red-Planet-Conflict`,
+  get conflict() {
+    return `/assets/rulebooks/conflict/${getPreferences().lang === 'de' ? 'de' : 'en'}.html`;
+  },
   extras: `${WIKI}/Extras`,
 };
 

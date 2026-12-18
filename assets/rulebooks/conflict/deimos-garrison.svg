@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <filter id="rock" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="5" seed="7" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="5" lighting-color="#cfd2d6" result="l">
+        <feDistantLight azimuth="215" elevation="48"/>
+      </feDiffuseLighting>
+      <feComposite in="l" in2="SourceGraphic" operator="in" result="lit"/>
+      <feBlend in="lit" in2="SourceGraphic" mode="multiply"/>
+    </filter>
+    <radialGradient id="shade" cx="30%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#b9bcc0"/>
+      <stop offset=".55" stop-color="#7d8186"/>
+      <stop offset="1" stop-color="#2b2d31"/>
+    </radialGradient>
+    <radialGradient id="crater" cx="62%" cy="64%" r="60%">
+      <stop offset="0" stop-color="#3a3c40"/>
+      <stop offset=".75" stop-color="#55585d"/>
+      <stop offset="1" stop-color="#8d9094"/>
+    </radialGradient>
+    <radialGradient id="dome" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#e8f2f8"/>
+      <stop offset="1" stop-color="#6f8796"/>
+    </radialGradient>
+    <clipPath id="body">
+      <path id="moon" d="M58 120C50 82 95 40 148 34C205 28 262 52 272 108C282 160 262 226 214 256C170 282 100 270 68 232C48 208 62 150 58 120Z"/>
+    </clipPath>
+  </defs>
+  <path d="M58 120C50 82 95 40 148 34C205 28 262 52 272 108C282 160 262 226 214 256C170 282 100 270 68 232C48 208 62 150 58 120Z" fill="url(#shade)" filter="url(#rock)"/>
+  <g clip-path="url(#body)">
+    <g fill="url(#crater)" stroke="#9a9da1" stroke-width="2">
+      <ellipse cx="105" cy="92" rx="24" ry="20"/>
+      <ellipse cx="226" cy="118" rx="22" ry="19"/>
+      <ellipse cx="86" cy="196" rx="19" ry="16"/>
+      <ellipse cx="214" cy="222" rx="16" ry="13"/>
+      <ellipse cx="170" cy="70" rx="11" ry="9"/>
+      <ellipse cx="248" cy="170" rx="9" ry="8"/>
+    </g>
+    <g fill="#1f2124" opacity=".45">
+      <ellipse cx="111" cy="98" rx="15" ry="12"/>
+      <ellipse cx="232" cy="124" rx="13" ry="11"/>
+      <ellipse cx="91" cy="201" rx="11" ry="9"/>
+    </g>
+    <path d="M150 34C215 30 270 60 272 120C282 170 255 235 205 260C250 220 262 150 235 100C215 60 185 45 150 34Z" fill="#000" opacity=".35"/>
+  </g>
+  <g>
+    <ellipse cx="150" cy="190" rx="62" ry="22" fill="#2c2f33"/>
+    <ellipse cx="150" cy="186" rx="60" ry="20" fill="#5e6267" stroke="#a9adb2" stroke-width="1.5"/>
+    <ellipse cx="190" cy="196" rx="20" ry="7" fill="#3f4348" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M118 184v-18a22 22 0 0 1 44 0v18z" fill="#80878d" stroke="#2d3034" stroke-width="1.5"/>
+    <path d="M124 166a16 16 0 0 1 32 0z" fill="url(#dome)" opacity=".85"/>
+    <rect x="128" y="172" width="5" height="6" fill="#ffd166"/>
+    <rect x="138" y="172" width="5" height="6" fill="#ffd166"/>
+    <rect x="148" y="172" width="5" height="6" fill="#9a8d5a"/>
+    <path d="M100 188v-12a14 14 0 0 1 28 0v12z" fill="url(#dome)" stroke="#2d3034" stroke-width="1.5"/>
+    <rect x="165" y="170" width="30" height="16" rx="2" fill="#6d737a" stroke="#2d3034" stroke-width="1.5"/>
+    <rect x="170" y="175" width="5" height="5" fill="#ffd166"/>
+    <rect x="180" y="175" width="5" height="5" fill="#ffd166"/>
+    <rect x="186" y="164" width="5" height="6" fill="#4a4f55"/>
+    <rect x="145" y="125" width="3" height="40" fill="#c6cacd"/>
+    <path d="M139 133h15M141 143h11" stroke="#c6cacd" stroke-width="2"/>
+    <circle cx="146.500" cy="123" r="4" fill="#ff4d4d"/>
+    <circle cx="146.500" cy="123" r="8" fill="#ff4d4d" opacity=".25"/>
+    <rect x="75" y="178" width="14" height="8" rx="2" fill="#6d737a" stroke="#2d3034" stroke-width="1"/>
+    <rect x="78" y="180" width="3" height="3" fill="#ffd166"/>
+    <path d="M89 182h12M162 178h3" stroke="#3a3d41" stroke-width="3"/>
+  </g>
+</svg>

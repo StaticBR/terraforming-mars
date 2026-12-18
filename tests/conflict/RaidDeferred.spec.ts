@@ -182,7 +182,7 @@ describe('RaidDeferred', () => {
         const prompt = defenderPrompt(2);
         expect(prompt.min).eq(0);
         expect(prompt.max).eq(3);
-        expect(formatMessage(prompt.title)).contains('2 troops would stop it');
+        expect(formatMessage(prompt.title)).contains('Troops needed to stop it: 2');
         prompt.cb(run.committed);
         runAllActions(game);
         player.popWaitingFor();
