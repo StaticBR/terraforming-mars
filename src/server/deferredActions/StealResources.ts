@@ -50,6 +50,17 @@ export class StealResources extends DeferredAction {
     });
   }
 
+  /** The number of `resource` that stealing up to `count` takes from `target`. Does not consider protection. */
+  public static getQuantity(target: IPlayer, resource: Resource, count: number): number {
+    const quantity = Math.min(target.stock.get(resource), count);
+
+    // Botanical Experience hook.
+    if (resource === Resource.PLANTS && target.tableau.has(CardName.BOTANICAL_EXPERIENCE)) {
+      return Math.ceil(quantity / 2);
+    }
+    return quantity;
+  }
+
   public execute() {
     if (this.player.game.isSoloMode()) {
       this.player.stock.add(this.resource, this.count);
@@ -65,12 +76,7 @@ export class StealResources extends DeferredAction {
     }
 
     const stealOptions = candidates.map((target) => {
-      let qtyToSteal = Math.min(target.stock.get(this.resource), this.count);
-
-      // Botanical Experience hook.
-      if (this.resource === Resource.PLANTS && target.tableau.has(CardName.BOTANICAL_EXPERIENCE)) {
-        qtyToSteal = Math.ceil(qtyToSteal / 2);
-      }
+      const qtyToSteal = StealResources.getQuantity(target, this.resource, this.count);
 
       return new SelectOption(
         message('Steal ${0} ${1} from ${2}', (b) => b.number(qtyToSteal).string(this.resource).player(target)),

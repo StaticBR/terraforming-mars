@@ -1,0 +1,120 @@
+import {RAID_HOSTILITY, RAID_MARGINS, RAIDED_TEMPORARY_DEFENSE} from '@/common/conflict/constants';
+import {RaidType} from '@/common/conflict/RaidType';
+import {DeferredAction} from '../deferredActions/DeferredAction';
+import {Priority} from '../deferredActions/Priority';
+import {OrOptions} from '../inputs/OrOptions';
+import {SelectAmount} from '../inputs/SelectAmount';
+import {SelectOption} from '../inputs/SelectOption';
+import {IPlayer} from '../IPlayer';
+import {message} from '../logs/MessageBuilder';
+import {PlayerInput} from '../PlayerInput';
+import {ConflictExpansion} from './ConflictExpansion';
+import {IRaidHandler} from './IRaidHandler';
+import {PlunderRaid} from './PlunderRaid';
+import {Raid, RaidRequest} from './Raid';
+
+const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map([
+  ['plunder', new PlunderRaid()],
+]);
+
+type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {
+  /** The types of raid to offer. Default is all of them. */
+  types?: ReadonlyArray<RaidType>;
+};
+
+/** Runs one raid, from committing troops to applying its effect. */
+export class RaidDeferred extends DeferredAction {
+  private readonly handler: IRaidHandler;
+
+  constructor(private readonly request: RaidRequest) {
+    super(request.attacker, Priority.ATTACK_OPPONENT);
+    const handler = HANDLERS.get(request.type);
+    if (handler === undefined) {
+      throw new Error('Unsupported raid type ' + request.type);
+    }
+    this.handler = handler;
+  }
+
+  /** The raids `attacker` could win that would do something to their target. */
+  public static getRaids(attacker: IPlayer, options: RaidOptions = {}): ReadonlyArray<RaidRequest> {
+    const {types, ...rest} = options;
+    const raids: Array<RaidRequest> = [];
+    for (const [type, handler] of HANDLERS) {
+      if (types?.includes(type) === false) {
+        continue;
+      }
+      for (const target of Raid.getLegalTargets({attacker, type, ...rest})) {
+        const request = {attacker, target, type, ...rest};
+        if (handler.canAffect(request)) {
+          raids.push(request);
+        }
+      }
+    }
+    return raids;
+  }
+
+  /** The choice between the raids in `getRaids`, or `undefined` if there are none. */
+  public static selectRaid(attacker: IPlayer, options?: RaidOptions): OrOptions | undefined {
+    const raids = this.getRaids(attacker, options).map((request) => {
+      const raid = new RaidDeferred(request);
+      const title = message('${0}: ${1} (Defense ${2})', (b) =>
+        b.string(raid.handler.label).player(request.target).number(Raid.getDefense(request.target, request.space)));
+      return new SelectOption(title, 'Raid').andThen(() => {
+        attacker.game.defer(raid);
+        return undefined;
+      });
+    });
+    if (raids.length === 0) {
+      return undefined;
+    }
+    return new OrOptions(...raids).setTitle('Raid an opponent').setButtonLabel('Raid');
+  }
+
+  public execute(): PlayerInput {
+    const {attacker, target, space} = this.request;
+    const title = message('${0}: Commit troops against ${1} (Defense ${2})', (b) =>
+      b.string(this.handler.label).player(target).number(Raid.getDefense(target, space)));
+    return new SelectAmount(title, 'Commit troops', Raid.getTroopsNeeded(this.request), attacker.conflictData.troops)
+      .andThen((troops) => {
+        ConflictExpansion.addTroops(attacker, -troops, {log: true});
+        this.resolve(troops);
+        return undefined;
+      });
+  }
+
+  private resolve(troops: number): void {
+    const {attacker, target, type, space} = this.request;
+    const attack = troops + Raid.getAttackBonus(this.request);
+    const defense = Raid.getDefense(target, space);
+    attacker.conflictData.nextRaidAttack = 0;
+    attacker.game.log('${0} raided ${1} (${2}): Attack ${3}, Defense ${4}', (b) =>
+      b.player(attacker).player(target).string(this.handler.label).number(attack).number(defense));
+
+    if (attack - defense < RAID_MARGINS[type]) {
+      this.fail();
+      return;
+    }
+    target.maybeBlockAttack(attacker, this.handler.label, (proceed) => {
+      if (proceed) {
+        this.succeed();
+      } else {
+        this.fail();
+      }
+      return undefined;
+    });
+  }
+
+  private succeed(): void {
+    const {attacker, target} = this.request;
+    attacker.game.log('The raid by ${0} on ${1} succeeded', (b) => b.player(attacker).player(target));
+    ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
+    target.conflictData.raided = true;
+    ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});
+    attacker.defer(() => this.handler.applyEffect(this.request));
+  }
+
+  private fail(): void {
+    const {attacker, target} = this.request;
+    attacker.game.log('The raid by ${0} on ${1} failed', (b) => b.player(attacker).player(target));
+  }
+}
