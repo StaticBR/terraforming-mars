@@ -69,6 +69,9 @@ export const awardNames = [
   'Kingpin',
   'Excavator',
 
+  // Red Planet Conflict
+  'Warlord',
+
   // Ares Extreme
   'Rugged',
 
