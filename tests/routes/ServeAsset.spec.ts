@@ -90,6 +90,33 @@ describe('ServeAsset', () => {
     expect(res.statusCode).eq(statusCode.notFound);
   });
 
+  for (const language of ['en', 'de']) {
+    it('serves the Red Planet Conflict rulebook ' + language, async () => {
+      instance = new ServeAsset(undefined, false, fileApi);
+      scaffolding.url = `/assets/rulebooks/conflict/${language}.html`;
+      scaffolding.req.headers['accept-encoding'] = '';
+      await scaffolding.get(instance, res);
+      expect(res.statusCode).eq(statusCode.ok);
+      expect(res.getHeader('Content-Type')).eq('text/html; charset=utf-8');
+      expect(res.content).eq(`data: assets/rulebooks/conflict/${language}.html`);
+    });
+  }
+
+  for (const url of [
+    '/assets/rulebooks/conflict/fr.html',
+    '/assets/rulebooks/conflict/../../../build/index.html',
+    '/assets/rulebooks/other/en.html',
+    '/assets/index.html',
+  ]) {
+    it('refuses other html files ' + url, async () => {
+      instance = new ServeAsset(undefined, false, fileApi);
+      scaffolding.url = url;
+      scaffolding.req.headers['accept-encoding'] = '';
+      await scaffolding.get(instance, res);
+      expect(res.statusCode).eq(statusCode.notFound);
+    });
+  }
+
   it('serves all local assets referenced in index.html', async () => {
     const html = fs.readFileSync('build/index.html', 'utf8');
     const references = [

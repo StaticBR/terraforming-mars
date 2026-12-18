@@ -1,5 +1,7 @@
 <template>
   <div class="help-conflict-container">
+    <p><a :href="RULEBOOK_URLS.conflict" target="_blank" v-i18n>Read the illustrated rulebook</a></p>
+
     <h3 v-i18n>Troops and Defense</h3>
     <ul>
       <li v-i18n>Troops are a stock you spend on raids. Your troop production adds to it every production phase.</li>
@@ -116,6 +118,7 @@ import {
 } from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {renderIcons} from '@/client/markdown/markdown';
+import {RULEBOOK_URLS} from '@/client/utils/WikiLinks';
 
 function margin(type: RaidType): number {
   return RAID_MARGINS[type];

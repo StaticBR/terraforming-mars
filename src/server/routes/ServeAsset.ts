@@ -20,6 +20,8 @@ const FIXED_FILES: ReadonlyArray<string> = [
   'assets/Prototype-ru.ttf',
   'assets/Prototype-pl.ttf',
   'assets/futureforces.ttf',
+  'assets/rulebooks/conflict/en.html',
+  'assets/rulebooks/conflict/de.html',
 ];
 
 export class FileAPI {
