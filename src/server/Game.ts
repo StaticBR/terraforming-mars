@@ -74,6 +74,7 @@ import {GlobalParameterMaximums} from '../common/boards/GlobalParameterMaximums'
 import {MarsBoard} from './boards/MarsBoard';
 import {UnderworldData} from './underworld/UnderworldData';
 import {UnderworldExpansion} from './underworld/UnderworldExpansion';
+import {ConflictExpansion} from './conflict/ConflictExpansion';
 import {SendDelegateToArea} from './deferredActions/SendDelegateToArea';
 import {BuildColony} from './deferredActions/BuildColony';
 import {newInitialDraft, newPreludeDraft, newCEOsDraft, newStandardDraft} from './Draft';
@@ -852,6 +853,7 @@ export class Game implements IGame, Logger {
     this.drainQueue(() => {
       ColoniesHandler.endGeneration(this);
       UnderworldExpansion.endGeneration(this);
+      ConflictExpansion.endGeneration(this);
       this.gotoTurmoilPhase();
     });
   }

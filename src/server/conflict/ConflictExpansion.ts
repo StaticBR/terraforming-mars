@@ -1,4 +1,34 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
+import {MAX_DEFENSE} from '@/common/conflict/constants';
+import {IGame} from '../IGame';
+import {IPlayer} from '../IPlayer';
+
+type Track = 'troops' | 'troopProduction' | 'defense' | 'temporaryDefense' | 'hostility';
+
+type Options = {log?: boolean};
+
+const LOG_MESSAGES: Record<Track, {gained: string, lost: string}> = {
+  troops: {
+    gained: '${0} gained ${1} troop(s)',
+    lost: '${0} lost ${1} troop(s)',
+  },
+  troopProduction: {
+    gained: '${0} gained ${1} troop production',
+    lost: '${0} lost ${1} troop production',
+  },
+  defense: {
+    gained: '${0} gained ${1} Defense',
+    lost: '${0} lost ${1} Defense',
+  },
+  temporaryDefense: {
+    gained: '${0} gained ${1} temporary defense',
+    lost: '${0} lost ${1} temporary defense',
+  },
+  hostility: {
+    gained: '${0} gained ${1} Hostility',
+    lost: '${0} lost ${1} Hostility',
+  },
+};
 
 export class ConflictExpansion {
   private constructor() {}
@@ -14,5 +44,51 @@ export class ConflictExpansion {
       nextRaidAttack: 0,
       blockades: 0,
     };
+  }
+
+  /** Adds `amount` troops, or removes them if negative, down to a stock of 0. */
+  public static addTroops(player: IPlayer, amount: number, options?: Options): void {
+    this.adjust(player, 'troops', amount, options);
+  }
+
+  /** Raises troop production by `amount`, or lowers it if negative, down to 0. */
+  public static addTroopProduction(player: IPlayer, amount: number, options?: Options): void {
+    this.adjust(player, 'troopProduction', amount, options);
+  }
+
+  /** Moves the Defense track by `amount`, staying within 0 and `MAX_DEFENSE`. */
+  public static addDefense(player: IPlayer, amount: number, options?: Options): void {
+    this.adjust(player, 'defense', amount, options, MAX_DEFENSE);
+  }
+
+  /** Adds `amount` Defense that lasts until the end of the generation. */
+  public static addTemporaryDefense(player: IPlayer, amount: number, options?: Options): void {
+    this.adjust(player, 'temporaryDefense', amount, options);
+  }
+
+  /** Adds `amount` Hostility. */
+  public static addHostility(player: IPlayer, amount: number, options?: Options): void {
+    this.adjust(player, 'hostility', amount, options);
+  }
+
+  private static adjust(player: IPlayer, track: Track, amount: number, options?: Options, max: number = Infinity): void {
+    const data = player.conflictData;
+    const previous = data[track];
+    data[track] = Math.min(Math.max(previous + amount, 0), max);
+
+    const delta = data[track] - previous;
+    if (options?.log === true && delta !== 0) {
+      const messages = LOG_MESSAGES[track];
+      player.game.log(delta > 0 ? messages.gained : messages.lost, (b) => b.player(player).number(Math.abs(delta)));
+    }
+  }
+
+  /** Clears the state that only lasts for one generation. */
+  public static endGeneration(game: IGame): void {
+    for (const player of game.players) {
+      player.conflictData.temporaryDefense = 0;
+      player.conflictData.raided = false;
+      player.conflictData.blockades = 0;
+    }
   }
 }
