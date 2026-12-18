@@ -11,6 +11,7 @@ import {PlayerInput} from '../PlayerInput';
 import {ConflictExpansion} from './ConflictExpansion';
 import {IRaidHandler} from './IRaidHandler';
 import {BlockadeRaid} from './BlockadeRaid';
+import {EspionageRaid} from './EspionageRaid';
 import {LiberateRaid} from './LiberateRaid';
 import {OccupyRaid} from './OccupyRaid';
 import {PlunderRaid} from './PlunderRaid';
@@ -22,6 +23,7 @@ const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHan
   ['plunder', new PlunderRaid()],
   ['seize', new SeizeRaid()],
   ['sabotage', new SabotageRaid()],
+  ['espionage', new EspionageRaid()],
   ['blockade', new BlockadeRaid()],
   ['occupy', new OccupyRaid()],
   ['liberate', new LiberateRaid()],

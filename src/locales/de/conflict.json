@@ -52,5 +52,14 @@
   "The raid by ${0} on ${1} failed": "Der Überfall von ${0} auf ${1} ist gescheitert",
   "Select colony of ${0} to blockade": "Wähle ein Kolonieplättchen von ${0} zum Blockieren",
   "${0} blockaded ${1} at ${2}": "${0} blockiert ${1} auf ${2}",
-  "Occupied cities": "Besetzte Städte"
+  "Occupied cities": "Besetzte Städte",
+  "Espionage": "Spionage",
+  "Use an action of ${0}": "Eine Aktion von ${0} nutzen",
+  "Use action": "Aktion nutzen",
+  "Select action of ${0} to use": "Wähle eine Aktion von ${0} zum Nutzen",
+  "Take a random card from the hand of ${0}": "Eine zufällige Handkarte von ${0} nehmen",
+  "Take card": "Karte nehmen",
+  "Select espionage against ${0}": "Wähle die Spionage gegen ${0}",
+  "${0} took a card from the hand of ${1}": "${0} nahm eine Karte aus der Hand von ${1}",
+  "${0} took ${1} from the hand of ${2}": "${0} nahm ${1} aus der Hand von ${2}"
 }
