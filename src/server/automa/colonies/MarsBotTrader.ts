@@ -2,6 +2,7 @@ import {BonusCardName} from '@/common/automa/BonusCardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {IColony} from '@/server/colonies/IColony';
 import {ColoniesHandler} from '@/server/colonies/ColoniesHandler';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {pickByFlippedCard} from '@/server/automa/MarsBotCardFlip';
 
@@ -81,7 +82,7 @@ export class MarsBotTrader {
       if (playerId === marsBot.player.id) {
         continue;
       }
-      const humanPlayer = game.players.find((p) => p.id === playerId);
+      const humanPlayer = game.players.find((p) => p.id === ConflictExpansion.getColonyBonusRecipient(colony, playerId));
       if (humanPlayer !== undefined) {
         colony.giveColonyBonus(humanPlayer);
       }

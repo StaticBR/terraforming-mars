@@ -4,6 +4,7 @@ import {IGame} from '../IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {CardName} from '@/common/cards/CardName';
 import {Resource} from '@/common/Resource';
+import {PlayerId} from '@/common/Types';
 import {Space} from '../boards/Space';
 import {SelectSpace} from '../inputs/SelectSpace';
 import {IPlayer} from '../IPlayer';
@@ -131,6 +132,11 @@ export class ConflictExpansion {
   public static isBlockadeTarget(target: IPlayer, colony: IColony): boolean {
     return colony.colonies.includes(target.id) &&
       colony.blockades.every((blockade) => blockade.target !== target.id);
+  }
+
+  /** The player who receives a bonus `owner` would get for a colony on `colony`: a blockader, or else `owner`. */
+  public static getColonyBonusRecipient(colony: IColony, owner: PlayerId): PlayerId {
+    return colony.blockades.find((blockade) => blockade.target === owner)?.attacker ?? owner;
   }
 
   /**

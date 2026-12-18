@@ -8,6 +8,7 @@ import {Size} from '../../../common/cards/render/Size';
 import {ColonyName} from '../../../common/colonies/ColonyName';
 import {uppercase} from '../Options';
 import {comparing} from '../../../common/utils/Ordering';
+import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
 
 export class ProductiveOutpost extends Card implements IProjectCard {
   private rank: Readonly<Partial<Record<ColonyName, number>>> = {
@@ -37,7 +38,7 @@ export class ProductiveOutpost extends Card implements IProjectCard {
     sorted.forEach((colony) => {
       colony.colonies.filter((owner) => owner === player.id).forEach((owner) => {
         // Not using GiveColonyBonus deferred action because it's only for the active player
-        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(owner)));
+        player.defer(() => colony.giveColonyBonus(player.game.getPlayerById(ConflictExpansion.getColonyBonusRecipient(colony, owner))));
       });
     });
     return undefined;

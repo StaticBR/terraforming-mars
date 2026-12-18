@@ -26,6 +26,20 @@ describe('ProductiveOutpost', () => {
     expect(player.titanium).to.eq(1);
   });
 
+  it('gives the bonuses of a blockaded colony to the blockader', () => {
+    const [game, player, player2] = testGame(2);
+    const luna = new Luna();
+    game.colonies.push(luna);
+    luna.colonies.push(player.id);
+    luna.blockades.push({attacker: player2.id, target: player.id});
+
+    new ProductiveOutpost().play(player);
+    runAllActions(game);
+
+    expect(player.megaCredits).eq(0);
+    expect(player2.megaCredits).eq(2);
+  });
+
   it('order is somewhat deterministic', () => {
     const card = new ProductiveOutpost();
     const [game, player/* , player2 */] = testGame(2);
