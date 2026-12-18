@@ -22,6 +22,11 @@
         <span v-i18n>Political Parties</span>
       </label>
 
+      <input type="radio" name="help-tab" id="radio-conflict" value="conflict" v-model="currentPage">
+      <label for="radio-conflict">
+        <span v-i18n>Red Planet Conflict</span>
+      </label>
+
       <input type="radio" name="help-tab" id="radio-hotkeys" value="hotkeys" v-model="currentPage">
       <label for="radio-hotkeys">
         <span v-i18n>Hot Keys</span>
@@ -42,6 +47,7 @@
     <HelpStandardProjects v-if="isOpen('standard-projects')" />
     <HelpPhases v-if="isOpen('phases')" />
     <HelpTurmoilParties v-if="isOpen('turmoil-parties')" />
+    <HelpConflict v-if="isOpen('conflict')" />
     <HelpRulebooks v-if="isOpen('rulebooks')" />
     <HelpHotkeys v-if="isOpen('hotkeys')" />
     <HelpSoloRules v-if="isOpen('solo-rules')" />
@@ -50,6 +56,7 @@
 <script lang="ts">
 import {defineComponent} from 'vue';
 import HelpIconology from '@/client/components/help/HelpIconology.vue';
+import HelpConflict from '@/client/components/help/HelpConflict.vue';
 import HelpPhases from '@/client/components/help/HelpPhases.vue';
 import HelpHotkeys from '@/client/components/help/HelpHotkeys.vue';
 import HelpRulebooks from '@/client/components/help/HelpRulebooks.vue';
@@ -57,7 +64,7 @@ import HelpSoloRules from '@/client/components/help/HelpSoloRules.vue';
 import HelpStandardProjects from '@/client/components/help/HelpStandardProjects.vue';
 import HelpTurmoilParties from '@/client/components/help/HelpTurmoilParties.vue';
 
-const TABS = ['iconology', 'standard-projects', 'phases', 'turmoil-parties', 'hotkeys', 'rulebooks', 'solo-rules'] as const;
+const TABS = ['iconology', 'standard-projects', 'phases', 'turmoil-parties', 'conflict', 'hotkeys', 'rulebooks', 'solo-rules'] as const;
 type Tab = typeof TABS[number];
 
 export interface HelpPageModel {
@@ -72,6 +79,7 @@ export default defineComponent({
     };
   },
   components: {
+    HelpConflict,
     HelpIconology,
     HelpPhases,
     HelpRulebooks,
