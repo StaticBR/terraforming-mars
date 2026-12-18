@@ -48,8 +48,13 @@ export class VictoryPointsBreakdownBuilder {
     this.points.total += this.points.victoryPoints;
   }
 
-  public setVictoryPoints(key: VictoryPoints, points: number, message?: string, messageArgs?: Array<string>) {
-    if (points < 0) {
+  /**
+   * Adds `points` to the `key` category.
+   *
+   * Negative points count toward `negativeVP`, what Underworld bribes can offset, unless `bribable` is false.
+   */
+  public setVictoryPoints(key: VictoryPoints, points: number, message?: string, messageArgs?: Array<string>, bribable: boolean = true) {
+    if (points < 0 && bribable) {
       this.points.negativeVP += points;
     }
     switch (key) {

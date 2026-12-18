@@ -1,5 +1,6 @@
 import {expect} from 'chai';
 import {ConflictExpansion} from '@/server/conflict/ConflictExpansion';
+import {calculateVictoryPoints} from '@/server/game/calculateVictoryPoints';
 import {IGame} from '@/server/IGame';
 import {TestPlayer} from '../TestPlayer';
 import {testGame} from '../TestGame';
@@ -51,6 +52,21 @@ describe('ConflictExpansion', () => {
     expect(player.conflictData.troops).eq(3);
     expect(player.conflictData.troopProduction).eq(2);
   });
+
+  for (const run of [
+    {hostility: 3, expected: {victoryPoints: -3, rows: 1}},
+    {hostility: 0, expected: {victoryPoints: 0, rows: 0}},
+  ] as const) {
+    it('scores Hostility ' + JSON.stringify(run), () => {
+      player.conflictData.hostility = run.hostility;
+
+      const breakdown = calculateVictoryPoints(player);
+
+      expect(breakdown.victoryPoints).eq(run.expected.victoryPoints);
+      expect(breakdown.detailsCards).has.length(run.expected.rows);
+      expect(breakdown.negativeVP).eq(0);
+    });
+  }
 
   it('resets generational state at the end of the generation', () => {
     player.conflictData = {
