@@ -18,6 +18,7 @@ import {CommandeerShipment} from '@/server/cards/conflict/CommandeerShipment';
 import {LiberationFront} from '@/server/cards/conflict/LiberationFront';
 import {SpySatellite} from '@/server/cards/conflict/SpySatellite';
 import {DroneCarrier} from '@/server/cards/conflict/DroneCarrier';
+import {PrivateerFleet} from '@/server/cards/conflict/PrivateerFleet';
 import {NeutralityPact} from '@/server/cards/conflict/NeutralityPact';
 
 export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
@@ -43,6 +44,7 @@ export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
     [CardName.LIBERATION_FRONT]: {Factory: LiberationFront},
     [CardName.SPY_SATELLITE]: {Factory: SpySatellite},
     [CardName.DRONE_CARRIER]: {Factory: DroneCarrier, compatibility: 'venus'},
+    [CardName.PRIVATEER_FLEET]: {Factory: PrivateerFleet, compatibility: 'colonies'},
     [CardName.NEUTRALITY_PACT]: {Factory: NeutralityPact},
   },
 });

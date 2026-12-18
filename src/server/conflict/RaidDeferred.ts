@@ -161,10 +161,13 @@ export class RaidDeferred extends DeferredAction {
   }
 
   private succeed(): void {
-    const {attacker, target} = this.request;
+    const {attacker, target, type} = this.request;
     attacker.game.log('The raid by ${0} on ${1} succeeded', (b) => b.player(attacker).player(target));
     if (this.handler.skipsRaidConsequences !== true) {
-      ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
+      // `ConflictExpansion.blockade` gives the Hostility for blockades.
+      if (type !== 'blockade') {
+        ConflictExpansion.addHostility(attacker, RAID_HOSTILITY, {log: true});
+      }
       target.conflictData.raided = true;
       ConflictExpansion.addTemporaryDefense(target, RAIDED_TEMPORARY_DEFENSE, {log: true});
     }

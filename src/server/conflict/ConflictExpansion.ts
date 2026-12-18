@@ -1,5 +1,5 @@
 import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
-import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP} from '@/common/conflict/constants';
+import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP, RAID_HOSTILITY} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
 import {Resource} from '@/common/Resource';
@@ -126,15 +126,22 @@ export class ConflictExpansion {
     owner.production.add(Resource.MEGACREDITS, 1, {log: true});
   }
 
+  /** True if `target` has a colony on `colony` and is not yet blockaded there. */
+  public static isBlockadeTarget(target: IPlayer, colony: IColony): boolean {
+    return colony.colonies.includes(target.id) &&
+      colony.blockades.every((blockade) => blockade.target !== target.id);
+  }
+
   /**
    * Redirects the colony bonuses of `target` on `colony` to `attacker` until the end of the generation.
    *
-   * Counts as one more blockade by `attacker` this generation.
+   * Counts as one more blockade by `attacker` this generation, and gives them its Hostility.
    */
   public static blockade(attacker: IPlayer, target: IPlayer, colony: IColony): void {
     colony.blockades.push({attacker: attacker.id, target: target.id});
     attacker.conflictData.blockades++;
     attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
+    this.addHostility(attacker, RAID_HOSTILITY, {log: true});
   }
 
   /** Adds the victory points from occupied cities and the points lost to Hostility. */

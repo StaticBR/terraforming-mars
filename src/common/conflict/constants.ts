@@ -21,7 +21,7 @@ export const RAID_MARGINS: Readonly<Record<RaidType, number>> = {
   liberate: 1,
 };
 
-/** Hostility the attacker gains from a successful raid. */
+/** Hostility the attacker gains from a successful raid, or from a blockade without one. */
 export const RAID_HOSTILITY = 1;
 
 /** Temporary defense the target gains from a successful raid. */
