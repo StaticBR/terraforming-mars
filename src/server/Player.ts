@@ -650,6 +650,7 @@ export class Player implements IPlayer {
     this.plants += this.production.plants;
     this.energy += this.production.energy;
     this.heat += this.production.heat;
+    ConflictExpansion.addTroops(this, this.conflictData.troopProduction);
 
     for (const card of this.tableau) {
       card.onProductionPhase?.(this);

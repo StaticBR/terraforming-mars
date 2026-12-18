@@ -2,5 +2,15 @@
   "Red Planet Conflict rules": "Regeln für Red Planet Conflict",
   "Alpha — work in progress": "Alpha — in Arbeit",
   "Military": "Militär",
-  "military": "Militär"
+  "military": "Militär",
+  "${0} gained ${1} troop(s)": "${0} erhielt ${1} Truppe(n)",
+  "${0} lost ${1} troop(s)": "${0} verlor ${1} Truppe(n)",
+  "${0} gained ${1} troop production": "${0} erhielt ${1} Truppenproduktion",
+  "${0} lost ${1} troop production": "${0} verlor ${1} Truppenproduktion",
+  "${0} gained ${1} Defense": "${0} erhielt ${1} Verteidigung",
+  "${0} lost ${1} Defense": "${0} verlor ${1} Verteidigung",
+  "${0} gained ${1} temporary defense": "${0} erhielt ${1} temporäre Verteidigung",
+  "${0} lost ${1} temporary defense": "${0} verlor ${1} temporäre Verteidigung",
+  "${0} gained ${1} Hostility": "${0} erhielt ${1} Feindseligkeit",
+  "${0} lost ${1} Hostility": "${0} verlor ${1} Feindseligkeit"
 }
