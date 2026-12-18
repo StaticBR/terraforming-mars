@@ -115,5 +115,10 @@
   "When a raid against you fails, gain 3 M€.": "Wenn ein Überfall auf dich fehlschlägt, erhältst du 3 M€.",
   "You start with 1 extra trade fleet and 40 M€.": "Du beginnst mit 1 zusätzlichen Handelsflotte und 40 M€.",
   "Your first blockade each generation gives no Hostility.": "Deine erste Blockade jeder Generation gibt keine Feindseligkeit.",
-  "Defense (+ temporary defense) = total Defense with card bonuses": "Verteidigung (+ temporäre Verteidigung) = gesamte Verteidigung mit Kartenboni"
+  "Defense (+ temporary defense) = total Defense with card bonuses": "Verteidigung (+ temporäre Verteidigung) = gesamte Verteidigung mit Kartenboni",
+  "Deimos Garrison": "Deimos-Garnison",
+  "Deimos Garrison - (Troops)": "Deimos-Garnison - (Truppen)",
+  "Gain 1 troop production": "Erhalte 1 Truppenproduktion",
+  "Gain n troops": "Erhalte n Truppen",
+  "Gain 1 troop": "Erhalte 1 Truppe"
 }

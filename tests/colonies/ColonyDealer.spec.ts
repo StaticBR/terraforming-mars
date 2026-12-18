@@ -66,4 +66,20 @@ describe('ColonyDealer', () => {
       'Enceladus',
     ]);
   });
+
+  for (const run of [
+    {conflict: false, expected: false},
+    {conflict: true, expected: true},
+  ] as const) {
+    it('Deimos Garrison dealt only with the expansion: ' + JSON.stringify(run), () => {
+      const dealer = new ColonyDealer(new SeededRandom(1), {
+        ...options,
+        expansions: {...options.expansions, conflict: run.conflict},
+        customColoniesList: [],
+      });
+      dealer.drawColonies(5);
+      const names = dealer.colonies.concat(dealer.discardedColonies).map(toName);
+      expect(names.includes(ColonyName.DEIMOS_GARRISON)).eq(run.expected);
+    });
+  }
 });

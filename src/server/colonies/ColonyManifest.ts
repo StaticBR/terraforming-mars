@@ -23,6 +23,7 @@ import {IapetusII} from '../cards/pathfinders/IapetusII';
 import {Deimos} from './Deimos';
 import {Terra} from '../cards/community/Terra';
 import {Kuiper} from '../cards/community/Kuiper';
+import {DeimosGarrison} from './DeimosGarrison';
 // import {LeavittII} from '../cards/pathfinders/LeavittII';
 
 export interface IColonyFactory<T> {
@@ -62,7 +63,11 @@ export const PATHFINDERS_COLONIES_TILES: Array<IColonyFactory<Colony>> = [
   {colonyName: ColonyName.IAPETUS_II, Factory: IapetusII},
 ];
 
-export const ALL_COLONIES_TILES = [...BASE_COLONIES_TILES, ...COMMUNITY_COLONIES_TILES, ...PATHFINDERS_COLONIES_TILES];
+export const CONFLICT_COLONIES_TILES: Array<IColonyFactory<Colony>> = [
+  {colonyName: ColonyName.DEIMOS_GARRISON, Factory: DeimosGarrison},
+];
+
+export const ALL_COLONIES_TILES = [...BASE_COLONIES_TILES, ...COMMUNITY_COLONIES_TILES, ...PATHFINDERS_COLONIES_TILES, ...CONFLICT_COLONIES_TILES];
 
 export function getColonyModule(name: ColonyName): GameModule {
   if (COMMUNITY_COLONIES_TILES.some((f) => f.colonyName === name)) {
@@ -70,6 +75,9 @@ export function getColonyModule(name: ColonyName): GameModule {
   }
   if (PATHFINDERS_COLONIES_TILES.some((f) => f.colonyName === name)) {
     return 'pathfinders';
+  }
+  if (CONFLICT_COLONIES_TILES.some((f) => f.colonyName === name)) {
+    return 'conflict';
   }
   return 'colonies';
 }

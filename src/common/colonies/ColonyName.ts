@@ -30,5 +30,8 @@ export enum ColonyName {
     LEAVITT_II = 'Leavitt II',
     IAPETUS_II = 'Iapetus II',
 
+    // Red Planet Conflict
+    DEIMOS_GARRISON = 'Deimos Garrison',
+
     // WHEN ADDING A NEW COLONY, ADD IT TO AllColonies.ts
 }
