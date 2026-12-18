@@ -51,9 +51,13 @@ export default defineComponent({
     },
     defenseText(): string {
       const {defense, temporaryDefense} = this.data;
-      return temporaryDefense > 0 ? `${defense} (+${temporaryDefense})` : String(defense);
+      const base = temporaryDefense > 0 ? `${defense} (+${temporaryDefense})` : String(defense);
+      return this.player.raidDefense === defense + temporaryDefense ? base : `${base} = ${this.player.raidDefense}`;
     },
     defenseTooltip(): string {
+      if (this.player.raidDefense !== this.data.defense + this.data.temporaryDefense) {
+        return this.$t('Defense (+ temporary defense) = total Defense with card bonuses');
+      }
       return this.data.temporaryDefense > 0 ? this.$t('Defense (+ temporary defense)') : this.$t('Defense');
     },
   },

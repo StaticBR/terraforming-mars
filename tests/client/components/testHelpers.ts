@@ -145,6 +145,7 @@ export function fakePublicPlayerModel(overrides?: RecursivePartial<PublicPlayerM
       nextRaidAttack: 0,
       blockades: 0,
     },
+    raidDefense: 0,
     energy: 0,
     energyProduction: 0,
     fleetSize: 1,

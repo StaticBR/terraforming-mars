@@ -5,10 +5,12 @@ import PlayerConflict from '@/client/components/conflict/PlayerConflict.vue';
 import {fakePublicPlayerModel} from '../testHelpers';
 
 describe('PlayerConflict', () => {
-  function render(conflictData: Partial<ReturnType<typeof fakePublicPlayerModel>['conflictData']>) {
+  function render(conflictData: Partial<ReturnType<typeof fakePublicPlayerModel>['conflictData']>, raidDefense?: number) {
+    conflictData = {...fakePublicPlayerModel().conflictData, ...conflictData};
+    const {defense, temporaryDefense} = conflictData;
     return mount(PlayerConflict, {
       ...globalConfig,
-      props: {player: fakePublicPlayerModel({conflictData})},
+      props: {player: fakePublicPlayerModel({conflictData, raidDefense: raidDefense ?? (defense ?? 0) + (temporaryDefense ?? 0)})},
     });
   }
 
@@ -23,6 +25,11 @@ describe('PlayerConflict', () => {
   it('shows temporary defense', () => {
     const wrapper = render({defense: 4, temporaryDefense: 3});
     expect(wrapper.find('[data-test="defense"]').text()).eq('4 (+3)');
+  });
+
+  it('shows the total Defense when card bonuses add to it', () => {
+    const wrapper = render({defense: 4, temporaryDefense: 3}, 10);
+    expect(wrapper.find('[data-test="defense"]').text()).eq('4 (+3) = 10');
   });
 
   it('hides optional parts by default', () => {
