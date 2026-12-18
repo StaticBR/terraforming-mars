@@ -41,15 +41,21 @@
         <div class="card-athena-logo">Athena</div>
       </template>
       <template v-else-if="title === CardName.BASTION_HOLDINGS">
-        <div class="card-bastion-holdings-logo" style="font-size:12px;">
-          <span style="color:white;background:#4a4a4a;padding:0 4px;">BASTION</span>
-          <span style="color:#4a4a4a;background:white;padding:0 4px;">HOLDINGS</span>
+        <div class="card-bastion-holdings-logo">
+          <div class="bastion-holdings-svg-logo"><img src="assets/conflict/corp-logo-bastion-holdings.svg"></div>
+          <div class="bastion-holdings-title">
+            <div class="bastion-holdings-row-1">BASTION</div>
+            <div class="bastion-holdings-row-2">HOLDINGS</div>
+          </div>
         </div>
       </template>
       <template v-else-if="title === CardName.CORSAIR_LOGISTICS">
-        <div class="card-corsair-logistics-logo" style="font-size:12px;">
-          <span style="color:white;background:#1f4a7a;padding:0 4px;">CORSAIR</span>
-          <span style="color:#1f4a7a;background:white;padding:0 4px;">LOGISTICS</span>
+        <div class="card-corsair-logistics-logo">
+          <div class="corsair-logistics-svg-logo"><img src="assets/conflict/corp-logo-corsair-logistics.svg"></div>
+          <div class="corsair-logistics-title">
+            <div class="corsair-logistics-row-1">CORSAIR</div>
+            <div class="corsair-logistics-row-2">LOGISTICS</div>
+          </div>
         </div>
       </template>
       <template v-else-if="title === CardName.HOTSPRINGS">
@@ -282,9 +288,12 @@
         </div>
       </template>
       <template v-else-if="title === CardName.VALKYRIE_SECURITY">
-        <div class="card-valkyrie-security-logo" style="font-size:12px;">
-          <span style="color:white;background:#7a1f1f;padding:0 4px;">VALKYRIE</span>
-          <span style="color:#7a1f1f;background:white;padding:0 4px;">SECURITY</span>
+        <div class="card-valkyrie-security-logo">
+          <div class="valkyrie-security-svg-logo"><img src="assets/conflict/corp-logo-valkyrie-security.svg"></div>
+          <div class="valkyrie-security-title">
+            <div class="valkyrie-security-row-1">VALKYRIE</div>
+            <div class="valkyrie-security-row-2">SECURITY</div>
+          </div>
         </div>
       </template>
       <template v-else-if="title === CardName.VALLEY_TRUST">
