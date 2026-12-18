@@ -32,10 +32,11 @@ describe('Colony', () => {
           name: ColonyName.GANYMEDE,
           trackPosition: 1,
           visitors: [],
-          blockades: [{attacker: 'red', target: 'blue'}],
+          blockades: [{attacker: 'red', target: 'blue', lastGeneration: 5}],
         },
       },
     });
     expect(wrapper.findAll('[data-test="blockade"]')).has.length(1);
+    expect(wrapper.find('.colony-card').attributes('data-tooltip')).contains('Until the end of generation 5: red blockades blue');
   });
 });

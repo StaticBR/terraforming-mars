@@ -57,7 +57,7 @@
         <tr>
           <td v-i18n>Blockade</td>
           <td>{{ margin('blockade') }}</td>
-          <td v-i18n>Colonies only. Receive their colony bonuses from one colony tile until the end of the generation.</td>
+          <td v-i18n>Colonies only. Gain the trade income of one colony tile and their colony bonuses there. Then its track marker drops as after a trade. You also receive their colony bonuses there until the end of the next generation.</td>
         </tr>
         <tr>
           <td v-i18n>Occupy</td>

@@ -54,7 +54,7 @@ describe('PrivateerFleet', () => {
     orOptions.options[0].cb();
     runAllActions(game);
 
-    expect(luna.blockades).deep.eq([{attacker: player.id, target: player2.id}]);
+    expect(luna.blockades).deep.eq([{attacker: player.id, target: player2.id, lastGeneration: game.generation + 1}]);
     expect(player.megaCredits).eq(income + 2);
     expect(player2.megaCredits).eq(0);
     expect(player3.megaCredits).eq(2);
@@ -93,7 +93,7 @@ describe('PrivateerFleet', () => {
     const options = cast(player.popWaitingFor(), OrOptions).options;
     expect(options).has.length(2);
     options[0].cb();
-    expect(luna.blockades[1]).deep.eq({attacker: player.id, target: player3.id});
+    expect(luna.blockades[1]).deep.include({attacker: player.id, target: player3.id});
   });
 
   it('Does not ask when no opponent has a colony there', () => {

@@ -22,7 +22,7 @@ export class PrivateerFleet extends Card implements IProjectCard {
         cardNumber: 'RPC16',
         // The effect is implemented in `Colony.handleTrade`.
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you trade, you may blockade an opponent on that colony tile without a raid. If you do, gain 1 Hostility.', (eb) => {
+          b.effect('When you trade, you may blockade an opponent there without a raid: get their colony bonuses from that tile until the end of the next generation. If you do, gain 1 Hostility.', (eb) => {
             eb.trade().startEffect.text('Blockade', {size: Size.SMALL}).hostility(1);
           }).br;
           b.tradeFleet();

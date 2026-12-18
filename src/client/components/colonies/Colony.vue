@@ -143,7 +143,8 @@ import ColonyTradeRow from '@/client/components/colonies/ColonyTradeRow.vue';
 import {getColonyOrThrow} from '@/client/colonies/ClientColonyManifest';
 import {ColonyBenefit} from '@/common/colonies/ColonyBenefit';
 import {Resource} from '@/common/Resource';
-import {translateText} from '@/client/directives/i18n';
+import {translateMessage, translateText} from '@/client/directives/i18n';
+import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
 
 export default defineComponent({
   name: 'Colony',
@@ -183,9 +184,16 @@ export default defineComponent({
       const descriptions = [this.metadata.build, this.metadata.trade, this.metadata.colony].map((b) => b.description);
       const titles = ['Build Colony bonus', 'Trade bonus', 'Colony bonus'].map(translateText);
 
-      return `${titles[0]}: ${translateText(descriptions[0])}
-${titles[1]}: ${translateText(descriptions[1])}
-${titles[2]}: ${translateText(descriptions[2])}`;
+      const blockades = this.colony.blockades.map(({attacker, target, lastGeneration}) => translateMessage({
+        message: 'Until the end of generation ${0}: ${1} blockades ${2}',
+        data: [
+          {type: LogMessageDataType.RAW_STRING, value: String(lastGeneration)},
+          {type: LogMessageDataType.PLAYER, value: attacker},
+          {type: LogMessageDataType.PLAYER, value: target},
+        ],
+      }));
+
+      return titles.map((title, idx) => `${title}: ${translateText(descriptions[idx])}`).concat(blockades).join('\n');
     },
     ColonyName(): typeof ColonyName {
       return ColonyName;

@@ -504,7 +504,17 @@ describe('Colony', () => {
       expect(dirigibles.resourceCount).eq(0);
     });
 
-    it('is cleared at the end of the generation', () => {
+    it('lasts until the end of its last generation', () => {
+      luna.blockades.push({attacker: player3.id, target: player.id, lastGeneration: game.generation + 1});
+      luna.endGeneration(game);
+      expect(luna.blockades).has.length(1);
+
+      game.generation++;
+      luna.endGeneration(game);
+      expect(luna.blockades).is.empty;
+    });
+
+    it('without a last generation is cleared at the end of the generation', () => {
       luna.blockades.push({attacker: player3.id, target: player.id});
       luna.endGeneration(game);
       expect(luna.blockades).is.empty;
@@ -566,7 +576,7 @@ describe('Colony', () => {
     io.colonies = ['p1', 'p2', 'p3'];
     io.trackPosition = 3;
     io.visitors = ['p4'];
-    io.blockades = [{attacker: 'p4', target: 'p1'}];
+    io.blockades = [{attacker: 'p4', target: 'p1', lastGeneration: 3}];
 
     const pallas = new Pallas();
     pallas.isActive = true;
@@ -582,7 +592,7 @@ describe('Colony', () => {
     expect(colonies[0].colonies).deep.eq(['p1', 'p2', 'p3']);
     expect(colonies[0].trackPosition).eq(3);
     expect(colonies[0].visitors).deep.eq(['p4']);
-    expect(colonies[0].blockades).deep.eq([{attacker: 'p4', target: 'p1'}]);
+    expect(colonies[0].blockades).deep.eq([{attacker: 'p4', target: 'p1', lastGeneration: 3}]);
 
     expect(colonies[1].name).eq(ColonyName.PALLAS);
     expect(colonies[1].isActive).is.true;

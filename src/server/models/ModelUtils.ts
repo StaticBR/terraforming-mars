@@ -97,6 +97,7 @@ export function coloniesToModel(game: IGame, colonies: Array<IColony>, showTileO
       blockades: colony.blockades.map((blockade) => ({
         attacker: game.getPlayerById(blockade.attacker).color,
         target: game.getPlayerById(blockade.target).color,
+        lastGeneration: blockade.lastGeneration ?? game.generation,
       })),
     }),
   );

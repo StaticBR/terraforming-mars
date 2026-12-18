@@ -109,6 +109,7 @@ describe('Red Planet Conflict full game', () => {
     const byCorporation = (name: CardName) => game.players.find((player) => player.tableau.has(name))!;
     const getAttacker = () => byCorporation(CardName.VALKYRIE_SECURITY);
     const getTarget = () => byCorporation(CardName.CORSAIR_LOGISTICS);
+    const getBlockades = () => game.colonies.flatMap((colony) => colony.blockades);
 
     expect(getAttacker().conflictData).deep.include({troops: 2, troopProduction: 1});
     expect(byCorporation(CardName.BASTION_HOLDINGS).conflictData.defense).eq(3);
@@ -172,10 +173,10 @@ describe('Red Planet Conflict full game', () => {
     startRaid(getAttacker(), getTarget(), 'Blockade');
     getAttacker().process({type: 'colony', colonyName: ColonyName.LUNA});
     commit(getAttacker(), 2);
-    expect(luna.blockades).deep.eq([{attacker: getAttacker().id, target: getTarget().id}]);
+    expect(luna.blockades).deep.eq([{attacker: getAttacker().id, target: getTarget().id, lastGeneration: game.generation + 1}]);
     game.addCity(getTarget(), game.board.getSpaceOrThrow(city));
     finishGeneration();
-    expect(luna.blockades).is.empty;
+    expect(luna.blockades).has.length(1);
 
     // Occupy, then the owner buys the city back.
     passUntil(getAttacker());
@@ -186,8 +187,10 @@ describe('Red Planet Conflict full game', () => {
     reload();
     expect(game.board.getSpaceOrThrow(city).occupier).eq(getAttacker());
     expect(getAttacker().production.megacredits).eq(1);
+    expect(getBlockades()).has.length(1);
     expect(getAttacker().getVictoryPoints().victoryPoints).eq(2 - Math.floor(getAttacker().conflictData.hostility / 2));
     finishGeneration();
+    expect(getBlockades()).is.empty;
     passUntil(getTarget());
     choose(getTarget(), 'Standard projects', {type: 'projectCard', card: CardName.LIBERATE_STANDARD_PROJECT, payment: Payment.of({megacredits: 12})});
     expect(game.board.getSpaceOrThrow(city).occupier).is.undefined;

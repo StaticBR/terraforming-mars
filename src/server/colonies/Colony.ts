@@ -55,7 +55,7 @@ export abstract class Colony implements IColony {
   }
 
   public endGeneration(game: IGame): void {
-    this.blockades = [];
+    this.blockades = this.blockades.filter((blockade) => (blockade.lastGeneration ?? game.generation) > game.generation);
     if (this.isActive) {
       this.increaseTrack();
     }
@@ -154,8 +154,7 @@ export abstract class Colony implements IColony {
   private handleTrade(player: IPlayer, options: TradeOptions) {
     // !== false because default is true.
     if (options.giveTradeIncome !== false) {
-      const resource = Array.isArray(this.metadata.trade.resource) ? this.metadata.trade.resource[this.trackPosition] : this.metadata.trade.resource;
-      this.giveBonus(player, this.metadata.trade.type, this.metadata.trade.quantity[this.trackPosition], resource);
+      this.giveTradeIncome(player);
     }
 
     // !== false because default is true.
@@ -182,10 +181,19 @@ export abstract class Colony implements IColony {
 
     // !== false because default is true.
     if (options.decreaseTrackAfterTrade !== false) {
-      player.defer(() => {
-        this.trackPosition = this.colonies.length;
-      }, Priority.DECREASE_COLONY_TRACK_AFTER_TRADE);
+      this.resetTrack(player);
     }
+  }
+
+  public giveTradeIncome(player: IPlayer): void {
+    const resource = Array.isArray(this.metadata.trade.resource) ? this.metadata.trade.resource[this.trackPosition] : this.metadata.trade.resource;
+    this.giveBonus(player, this.metadata.trade.type, this.metadata.trade.quantity[this.trackPosition], resource);
+  }
+
+  public resetTrack(player: IPlayer): void {
+    player.defer(() => {
+      this.trackPosition = this.colonies.length;
+    }, Priority.DECREASE_COLONY_TRACK_AFTER_TRADE);
   }
 
   public giveColonyBonus(player: IPlayer, isGiveColonyBonus: boolean = false): undefined | PlayerInput {

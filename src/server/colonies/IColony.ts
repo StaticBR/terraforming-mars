@@ -14,7 +14,16 @@ export type TradeOptions = {
   selfishTrade?: boolean;
 };
 
-export type Blockade = {attacker: PlayerId, target: PlayerId};
+export type Blockade = {
+  attacker: PlayerId;
+  target: PlayerId;
+  /**
+   * The blockade ends with this generation.
+   *
+   * Older saves lack it. Those blockades end with the current generation.
+   */
+  lastGeneration?: number;
+};
 
 export interface IColony {
   readonly name: ColonyName;
@@ -29,7 +38,7 @@ export interface IColony {
    * Multiple visitors is a special case for Coordinated Raid.
    */
   visitors: Array<PlayerId>;
-  /** Blockades in effect until the end of the generation: `attacker` receives the colony bonuses `target` would get. */
+  /** Blockades in effect: `attacker` receives the colony bonuses `target` would get. */
   blockades: Array<Blockade>;
 
   endGeneration(game: IGame): void;
@@ -38,6 +47,10 @@ export interface IColony {
   isFull(): boolean;
   addColony(player: IPlayer, options?: {giveBonusTwice: boolean}): void;
   trade(player: IPlayer, tradeOptions?: TradeOptions, bonusTradeOffset?: number): void;
+  /** Gives `player` the trade income at the current track position, without trading. */
+  giveTradeIncome(player: IPlayer): void;
+  /** Queues the drop of the track to the number of colonies, after the income and bonuses `player` still has to resolve. */
+  resetTrack(player: IPlayer): void;
   giveColonyBonus(player: IPlayer, isGiveColonyBonus?: boolean): undefined | PlayerInput;
   serialize(): SerializedColony;
 }

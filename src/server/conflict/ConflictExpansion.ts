@@ -159,13 +159,13 @@ export class ConflictExpansion {
   }
 
   /**
-   * Redirects the colony bonuses of `target` on `colony` to `attacker` until the end of the generation.
+   * Redirects the colony bonuses of `target` on `colony` to `attacker` until the end of the next generation.
    *
    * Counts as one more blockade by `attacker` this generation, and gives them its Hostility,
    * except for the first one of the generation if they are Corsair Logistics.
    */
   public static blockade(attacker: IPlayer, target: IPlayer, colony: IColony): void {
-    colony.blockades.push({attacker: attacker.id, target: target.id});
+    colony.blockades.push({attacker: attacker.id, target: target.id, lastGeneration: attacker.game.generation + 1});
     attacker.conflictData.blockades++;
     attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
     const free = attacker.tableau.has(CardName.CORSAIR_LOGISTICS) && attacker.conflictData.blockades === 1;
