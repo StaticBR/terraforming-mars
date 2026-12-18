@@ -1093,6 +1093,7 @@ export enum CardName {
   LIBERATION_FRONT = 'Liberation Front',
   SPY_SATELLITE = 'Spy Satellite',
   DRONE_CARRIER = 'Drone Carrier',
+  NEUTRALITY_PACT = 'Neutrality Pact',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',
