@@ -1097,6 +1097,7 @@ export enum CardName {
   NEUTRALITY_PACT = 'Neutrality Pact',
   VALKYRIE_SECURITY = 'Valkyrie Security',
   BASTION_HOLDINGS = 'Bastion Holdings',
+  CORSAIR_LOGISTICS = 'Corsair Logistics',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',

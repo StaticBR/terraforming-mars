@@ -22,6 +22,7 @@ import {PrivateerFleet} from '@/server/cards/conflict/PrivateerFleet';
 import {NeutralityPact} from '@/server/cards/conflict/NeutralityPact';
 import {ValkyrieSecurity} from '@/server/cards/conflict/ValkyrieSecurity';
 import {BastionHoldings} from '@/server/cards/conflict/BastionHoldings';
+import {CorsairLogistics} from '@/server/cards/conflict/CorsairLogistics';
 
 export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
   module: 'conflict',
@@ -33,6 +34,7 @@ export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
   corporationCards: {
     [CardName.VALKYRIE_SECURITY]: {Factory: ValkyrieSecurity},
     [CardName.BASTION_HOLDINGS]: {Factory: BastionHoldings},
+    [CardName.CORSAIR_LOGISTICS]: {Factory: CorsairLogistics, compatibility: 'colonies'},
   },
   projectCards: {
     [CardName.MILITIA_RECRUITMENT]: {Factory: MilitiaRecruitment},

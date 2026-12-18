@@ -2,6 +2,7 @@ import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {HOSTILITY_VP, MAX_DEFENSE, OCCUPIED_CITY_VP, RAID_HOSTILITY} from '@/common/conflict/constants';
 import {IGame} from '../IGame';
 import {PRODUCTION_MINIMUMS} from '@/common/constants';
+import {CardName} from '@/common/cards/CardName';
 import {Resource} from '@/common/Resource';
 import {Space} from '../boards/Space';
 import {SelectSpace} from '../inputs/SelectSpace';
@@ -135,13 +136,17 @@ export class ConflictExpansion {
   /**
    * Redirects the colony bonuses of `target` on `colony` to `attacker` until the end of the generation.
    *
-   * Counts as one more blockade by `attacker` this generation, and gives them its Hostility.
+   * Counts as one more blockade by `attacker` this generation, and gives them its Hostility,
+   * except for the first one of the generation if they are Corsair Logistics.
    */
   public static blockade(attacker: IPlayer, target: IPlayer, colony: IColony): void {
     colony.blockades.push({attacker: attacker.id, target: target.id});
     attacker.conflictData.blockades++;
     attacker.game.log('${0} blockaded ${1} at ${2}', (b) => b.player(attacker).player(target).colony(colony));
-    this.addHostility(attacker, RAID_HOSTILITY, {log: true});
+    const free = attacker.tableau.corporations().some((corp) => corp.name === CardName.CORSAIR_LOGISTICS) && attacker.conflictData.blockades === 1;
+    if (!free) {
+      this.addHostility(attacker, RAID_HOSTILITY, {log: true});
+    }
   }
 
   /** Adds the victory points from occupied cities and the points lost to Hostility. */
