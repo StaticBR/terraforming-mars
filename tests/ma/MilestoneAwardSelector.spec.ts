@@ -111,12 +111,14 @@ describe('MilestoneAwardSelector', () => {
       awardManifest.expansions['moon'],
       awardManifest.expansions['venus'],
       awardManifest.expansions['underworld'],
+      awardManifest.expansions['conflict'],
     ].flat();
     const avoidedMilestones = [
       milestoneManifest.expansions['ares'],
       milestoneManifest.expansions['moon'],
       milestoneManifest.expansions['venus'],
       milestoneManifest.expansions['underworld'],
+      milestoneManifest.expansions['conflict'],
     ].flat();
 
     avoidedMilestones.push('Pioneer', 'Martian');
@@ -129,6 +131,17 @@ describe('MilestoneAwardSelector', () => {
 
     expect(intersection(awards, avoidedAwards)).is.empty;
     expect(intersection(milestones, avoidedMilestones)).is.empty;
+  });
+
+  it('Conflict milestones and awards are candidates only with the expansion', () => {
+    const options = {...DEFAULT_GAME_OPTIONS, randomMA: RandomMAOptionType.LIMITED};
+    const [without, withoutAwards] = getCandidates(options);
+    expect(without).does.not.include('Fortress');
+    expect(withoutAwards).does.not.include('Warlord');
+
+    const [milestones, awards] = getCandidates({...options, expansions: {...options.expansions, conflict: true}});
+    expect(milestones).includes('Fortress');
+    expect(awards).includes('Warlord');
   });
 
   it('nova maps with no randomness render correctly', () => {

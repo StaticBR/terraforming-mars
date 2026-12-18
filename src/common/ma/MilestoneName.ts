@@ -70,6 +70,9 @@ export const milestoneNames = [
   'Tunneler',
   'Risktaker',
 
+  // Red Planet Conflict
+  'Fortress',
+
   // Ares Extreme
   'Purifier',
 

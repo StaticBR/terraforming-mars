@@ -35,6 +35,7 @@ import {TPolitician} from './terraCimmeria/TPolitician';
 import {Urbanist} from './terraCimmeria/Urbanist';
 import {Warmonger} from './terraCimmeria/Warmonger';
 import {AZoologist} from './amazonisPlanitia/AZoologist';
+import {Warlord} from './conflict/Warlord';
 import {Kingpin} from './underworld/Kingpin';
 import {Excavator} from './underworld/Excavator';
 import {Administrator} from './modular/Administrator';
@@ -117,6 +118,7 @@ export const awardManifest: MAManifest<AwardName, IAward> = {
     'Venuphile': {Factory: Venuphile, compatibility: 'venus'},
     'Visionary': {Factory: Visionary, random: 'both'},
     'Voyager': {Factory: Voyager},
+    'Warlord': {Factory: Warlord, compatibility: 'conflict'},
     'Warmonger': {Factory: Warmonger},
     'Zoologist': {Factory: Zoologist},
   },
@@ -139,6 +141,7 @@ export const awardManifest: MAManifest<AwardName, IAward> = {
     ares: ['Entrepreneur', 'Rugged'],
     moon: ['Full Moon', 'Lunar Magnate'],
     underworld: ['Kingpin', 'Excavator'],
+    conflict: ['Warlord'],
   },
   create: (name: string): IAward | undefined => {
     try {

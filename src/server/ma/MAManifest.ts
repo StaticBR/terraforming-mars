@@ -12,7 +12,7 @@ type MAManifestSpec<V> = {
   /** Drawn in modular games, both types, or (undefined) only non-modular games. */
   random?: 'modular' | 'both';
 }
-type ExpansionsWithMAs = 'venus' | 'ares' | 'moon' | 'underworld';
+type ExpansionsWithMAs = 'venus' | 'ares' | 'moon' | 'underworld' | 'conflict';
 
 export type MAManifest<K extends string, V> = {
   all: Record<K, MAManifestSpec<V>>,

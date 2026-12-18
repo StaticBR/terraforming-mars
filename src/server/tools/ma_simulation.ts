@@ -8,7 +8,7 @@ import {MilestoneName} from '../../common/ma/MilestoneName';
 import {AwardName} from '../../common/ma/AwardName';
 
 /** The expansions that change which milestones and awards can be drawn. */
-export const MA_EXPANSIONS = ['venus', 'colonies', 'turmoil', 'ares', 'moon', 'pathfinders', 'underworld'] as const;
+export const MA_EXPANSIONS = ['venus', 'colonies', 'turmoil', 'ares', 'moon', 'pathfinders', 'underworld', 'conflict'] as const;
 export type MAExpansion = typeof MA_EXPANSIONS[number];
 
 /** Everything about a game that affects how its milestones and awards are drawn. */

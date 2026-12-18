@@ -28,6 +28,7 @@
       <label for="moon">The Moon: </label><input type="checkbox" id="moon" name="moon"><br/>
       <label for="pathfinders">Pathfinders: </label><input type="checkbox" id="pathfinders" name="pathfinders"><br/>
       <label for="underworld">Underworld: </label><input type="checkbox" id="underworld" name="underworld"><br/>
+      <label for="conflict">Red Planet Conflict: </label><input type="checkbox" id="conflict" name="conflict"><br/>
       <label for="fan-maps">Fan MAs: </label><input type="checkbox" id="fan-maps" name="fan-maps"><br/>
       <label for="modular">Modular MAs: </label><input type="checkbox" id="modular" name="modular"><br/>
 
@@ -60,7 +61,7 @@
         var params = new URLSearchParams();
         params.set("runs", d3.select("#runs").property("value"));
         params.set("board", d3.select("#board").property("value"));
-        for (const name of ["venus", "colonies", "turmoil", "ares", "moon", "pathfinders", "underworld", "fan-maps", "modular"]) {
+        for (const name of ["venus", "colonies", "turmoil", "ares", "moon", "pathfinders", "underworld", "conflict", "fan-maps", "modular"]) {
           params.set(name, d3.select("#" + name).property("checked"));
         }
         params.set("type", d3.select('input[name="type"]:checked').node().value);

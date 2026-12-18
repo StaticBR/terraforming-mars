@@ -36,6 +36,7 @@ import {Firestarter} from './terraCimmeria/Firestarter';
 import {Gambler} from './terraCimmeria/Gambler';
 import {TSpacefarer} from './terraCimmeria/TSpacefarer';
 import {TerraPioneer} from './terraCimmeria/TerraPioneer';
+import {Fortress} from './conflict/Fortress';
 import {Risktaker} from './underworld/Risktaker';
 import {Tunneler} from './underworld/Tunneler';
 import {CForester, Forester} from './modular/Forester';
@@ -91,6 +92,7 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     'Forester': {Factory: Forester, deprecated: true},
     'Fundraiser': {Factory: Fundraiser, random: 'modular'},
     'Gambler': {Factory: Gambler},
+    'Fortress': {Factory: Fortress, compatibility: 'conflict'},
     'Gardener': {Factory: Gardener, random: 'both'},
     'Generalist': {Factory: Generalist, random: 'both'},
     'Geologist': {Factory: Geologist, random: 'modular'},
@@ -163,6 +165,7 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     ares: ['Networker', 'Purifier'],
     moon: ['One Giant Step', 'Lunarchitect'],
     underworld: ['Risktaker', 'Tunneler'],
+    conflict: ['Fortress'],
   },
   create: (name: string): IMilestone | undefined => {
     try {
