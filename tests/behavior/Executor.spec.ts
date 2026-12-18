@@ -1209,11 +1209,11 @@ describe('Executor', () => {
   });
 
   for (const run of [
-    {conflict: {troops: 2}, expected: {data: {troops: 2}, log: 'blue gained 2 troop(s)'}},
-    {conflict: {troops: {tag: Tag.MILITARY}}, expected: {data: {troops: 3}, log: 'blue gained 3 troop(s)'}},
-    {conflict: {troopProduction: 1}, expected: {data: {troopProduction: 1}, log: 'blue gained 1 troop production'}},
-    {conflict: {defense: 4}, expected: {data: {defense: 4}, log: 'blue gained 4 Defense'}},
-    {conflict: {temporaryDefense: 3}, expected: {data: {temporaryDefense: 3}, log: 'blue gained 3 temporary defense'}},
+    {conflict: {troops: 2}, expected: {data: {troops: 2}, log: 'blue gained 2:r:troop:'}},
+    {conflict: {troops: {tag: Tag.MILITARY}}, expected: {data: {troops: 3}, log: 'blue gained 3:r:troop:'}},
+    {conflict: {troopProduction: 1}, expected: {data: {troopProduction: 1}, log: 'blue gained 1:r:troop: production'}},
+    {conflict: {defense: 4}, expected: {data: {defense: 4}, log: 'blue gained 4:r:defense:'}},
+    {conflict: {temporaryDefense: 3}, expected: {data: {temporaryDefense: 3}, log: 'blue gained 3 temporary :r:defense:'}},
   ]) {
     it('conflict ' + JSON.stringify(run.conflict), () => {
       player.tagsForTest = {military: 3};

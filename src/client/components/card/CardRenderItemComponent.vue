@@ -276,6 +276,14 @@ export default defineComponent({
         return ['card-geoscan-icon'];
       case CardRenderItemType.UNDERGROUND_SHELTERS:
         return ['card-underground-shelters'];
+      case CardRenderItemType.TROOP:
+        return [cardResource, 'card-resource-troop'];
+      case CardRenderItemType.DEFENSE:
+        return [cardResource, 'card-resource-defense'];
+      case CardRenderItemType.HOSTILITY:
+        return [cardResource, 'card-resource-hostility'];
+      case CardRenderItemType.RAID:
+        return [cardResource, 'card-resource-raid'];
       default:
         return [];
       }

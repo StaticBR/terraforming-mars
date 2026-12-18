@@ -14,14 +14,14 @@ describe('ConflictExpansion', () => {
   });
 
   for (const run of [
-    {method: 'addTroops', field: 'troops', amount: 12, expected: {value: 15, log: 'blue gained 12 troop(s)'}},
-    {method: 'addTroops', field: 'troops', amount: -5, expected: {value: 0, log: 'blue lost 3 troop(s)'}},
-    {method: 'addTroopProduction', field: 'troopProduction', amount: 1, expected: {value: 4, log: 'blue gained 1 troop production'}},
-    {method: 'addTroopProduction', field: 'troopProduction', amount: -5, expected: {value: 0, log: 'blue lost 3 troop production'}},
-    {method: 'addDefense', field: 'defense', amount: 12, expected: {value: 10, log: 'blue gained 7 Defense'}},
-    {method: 'addDefense', field: 'defense', amount: -5, expected: {value: 0, log: 'blue lost 3 Defense'}},
-    {method: 'addTemporaryDefense', field: 'temporaryDefense', amount: 12, expected: {value: 15, log: 'blue gained 12 temporary defense'}},
-    {method: 'addHostility', field: 'hostility', amount: 1, expected: {value: 4, log: 'blue gained 1 Hostility'}},
+    {method: 'addTroops', field: 'troops', amount: 12, expected: {value: 15, log: 'blue gained 12:r:troop:'}},
+    {method: 'addTroops', field: 'troops', amount: -5, expected: {value: 0, log: 'blue lost 3:r:troop:'}},
+    {method: 'addTroopProduction', field: 'troopProduction', amount: 1, expected: {value: 4, log: 'blue gained 1:r:troop: production'}},
+    {method: 'addTroopProduction', field: 'troopProduction', amount: -5, expected: {value: 0, log: 'blue lost 3:r:troop: production'}},
+    {method: 'addDefense', field: 'defense', amount: 12, expected: {value: 10, log: 'blue gained 7:r:defense:'}},
+    {method: 'addDefense', field: 'defense', amount: -5, expected: {value: 0, log: 'blue lost 3:r:defense:'}},
+    {method: 'addTemporaryDefense', field: 'temporaryDefense', amount: 12, expected: {value: 15, log: 'blue gained 12 temporary :r:defense:'}},
+    {method: 'addHostility', field: 'hostility', amount: 1, expected: {value: 4, log: 'blue gained 1:r:hostility:'}},
   ] as const) {
     it(`${run.method} ${run.amount}`, () => {
       player.conflictData[run.field] = 3;
