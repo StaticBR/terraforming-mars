@@ -27,14 +27,20 @@ export const RAID_HOSTILITY = 1;
 /** Temporary defense the target gains from a successful raid. */
 export const RAIDED_TEMPORARY_DEFENSE = 2;
 
+/** Up to `amount` of `resource`, which a Plunder raid may steal. */
+export type RaidLoot = {resource: Resource, amount: number};
+
 /** What Plunder may steal. The attacker takes one of these. */
-export const PLUNDER_LOOT: ReadonlyArray<{resource: Resource, amount: number}> = [
+export const PLUNDER_LOOT: ReadonlyArray<RaidLoot> = [
   {resource: Resource.MEGACREDITS, amount: 5},
   {resource: Resource.STEEL, amount: 3},
   {resource: Resource.TITANIUM, amount: 2},
   {resource: Resource.PLANTS, amount: 3},
   {resource: Resource.HEAT, amount: 4},
 ];
+
+/** What Commandeer Shipment steals instead of the usual Plunder loot. */
+export const COMMANDEER_LOOT: ReadonlyArray<RaidLoot> = [{resource: Resource.TITANIUM, amount: 4}];
 
 /** The most resources a Seize raid moves. */
 export const SEIZE_LIMIT = 2;

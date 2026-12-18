@@ -1,4 +1,4 @@
-import {RAID_MARGINS} from '@/common/conflict/constants';
+import {RAID_MARGINS, RaidLoot} from '@/common/conflict/constants';
 import {RaidType} from '@/common/conflict/RaidType';
 import {sum} from '@/common/utils/utils';
 import {Board} from '../boards/Board';
@@ -22,6 +22,8 @@ export type RaidRequest = {
   attackBonus?: number;
   /** The fewest troops the attacker may commit. Default is 1. */
   minTroops?: number;
+  /** What a Plunder raid may steal, instead of the usual loot. */
+  loot?: ReadonlyArray<RaidLoot>;
 }
 
 /** The strength and legality of raids. */
