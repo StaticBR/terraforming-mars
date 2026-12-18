@@ -1084,6 +1084,10 @@ export enum CardName {
   BUNKER_NETWORK = 'Bunker Network',
   ORBITAL_DEFENSE_GRID = 'Orbital Defense Grid',
   PLANETARY_SHIELD_GENERATOR = 'Planetary Shield Generator',
+  WAR_BONDS = 'War Bonds',
+  EMERGENCY_MOBILIZATION = 'Emergency Mobilization',
+  BARRACKS = 'Barracks',
+  MILITARY_ACADEMY = 'Military Academy',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',

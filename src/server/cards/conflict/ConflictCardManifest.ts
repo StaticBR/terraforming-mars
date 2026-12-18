@@ -9,6 +9,10 @@ import {Armory} from '@/server/cards/conflict/Armory';
 import {BunkerNetwork} from '@/server/cards/conflict/BunkerNetwork';
 import {OrbitalDefenseGrid} from '@/server/cards/conflict/OrbitalDefenseGrid';
 import {PlanetaryShieldGenerator} from '@/server/cards/conflict/PlanetaryShieldGenerator';
+import {WarBonds} from '@/server/cards/conflict/WarBonds';
+import {EmergencyMobilization} from '@/server/cards/conflict/EmergencyMobilization';
+import {Barracks} from '@/server/cards/conflict/Barracks';
+import {MilitaryAcademy} from '@/server/cards/conflict/MilitaryAcademy';
 
 export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
   module: 'conflict',
@@ -24,5 +28,9 @@ export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
     [CardName.BUNKER_NETWORK]: {Factory: BunkerNetwork},
     [CardName.ORBITAL_DEFENSE_GRID]: {Factory: OrbitalDefenseGrid},
     [CardName.PLANETARY_SHIELD_GENERATOR]: {Factory: PlanetaryShieldGenerator},
+    [CardName.WAR_BONDS]: {Factory: WarBonds},
+    [CardName.EMERGENCY_MOBILIZATION]: {Factory: EmergencyMobilization},
+    [CardName.BARRACKS]: {Factory: Barracks},
+    [CardName.MILITARY_ACADEMY]: {Factory: MilitaryAcademy},
   },
 });
