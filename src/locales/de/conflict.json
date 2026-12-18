@@ -50,5 +50,7 @@
   "${0} raided ${1} (${2}): Attack ${3}, Defense ${4}": "${0} überfällt ${1} (${2}): Angriff ${3}, Verteidigung ${4}",
   "The raid by ${0} on ${1} succeeded": "Der Überfall von ${0} auf ${1} ist gelungen",
   "The raid by ${0} on ${1} failed": "Der Überfall von ${0} auf ${1} ist gescheitert",
+  "Select colony of ${0} to blockade": "Wähle ein Kolonieplättchen von ${0} zum Blockieren",
+  "${0} blockaded ${1} at ${2}": "${0} blockiert ${1} auf ${2}",
   "Occupied cities": "Besetzte Städte"
 }
