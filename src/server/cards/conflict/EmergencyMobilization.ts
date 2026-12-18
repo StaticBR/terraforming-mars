@@ -21,7 +21,8 @@ export class EmergencyMobilization extends Card implements IProjectCard {
         description: 'Gain 3 temporary Defense for this generation and 2 troops.',
         cardNumber: 'RPC09',
         renderData: CardRenderer.builder((b) => {
-          b.defense(3).text('temp.').nbsp.troops(2);
+          b.defense(3).text('temp.').br;
+          b.troops(2);
         }),
       },
     });
