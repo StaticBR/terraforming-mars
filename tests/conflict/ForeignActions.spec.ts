@@ -107,6 +107,7 @@ describe('ForeignActions', () => {
     [game, player, player2] = testGame(2, {
       expansions: Object.fromEntries(EXPANSIONS.map((expansion) => [expansion, true])),
       aresHazards: false,
+      skipInitialShuffling: true,
     });
     for (const p of [player, player2]) {
       p.stock.override({megacredits: 100, steel: 20, titanium: 20, plants: 20, energy: 20, heat: 20});

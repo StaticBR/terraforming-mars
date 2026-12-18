@@ -1088,6 +1088,8 @@ export enum CardName {
   EMERGENCY_MOBILIZATION = 'Emergency Mobilization',
   BARRACKS = 'Barracks',
   MILITARY_ACADEMY = 'Military Academy',
+  SURGICAL_STRIKE = 'Surgical Strike',
+  COMMANDEER_SHIPMENT = 'Commandeer Shipment',
 
   // Underworld Replacement Cards
   STANDARD_TECHNOLOGY_UNDERWORLD = 'Standard Technology:u',

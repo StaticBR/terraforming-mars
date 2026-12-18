@@ -32,8 +32,8 @@ export class PlunderRaid implements IRaidHandler {
       .reduce();
   }
 
-  private getLoot({attacker, target}: RaidRequest) {
-    return PLUNDER_LOOT.filter(({resource, amount}) => {
+  private getLoot({attacker, target, loot}: RaidRequest) {
+    return (loot ?? PLUNDER_LOOT).filter(({resource, amount}) => {
       return StealResources.getCandidates(attacker, resource, amount).includes(target);
     });
   }

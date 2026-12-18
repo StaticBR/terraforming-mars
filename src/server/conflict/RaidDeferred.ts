@@ -29,7 +29,7 @@ const HANDLERS: ReadonlyMap<RaidType, IRaidHandler> = new Map<RaidType, IRaidHan
   ['liberate', new LiberateRaid()],
 ]);
 
-type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops'> & {
+type RaidOptions = Pick<RaidRequest, 'source' | 'attackBonus' | 'minTroops' | 'loot'> & {
   /** The types of raid to offer. Default is all of them. */
   types?: ReadonlyArray<RaidType>;
 };

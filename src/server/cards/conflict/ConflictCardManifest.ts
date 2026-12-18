@@ -13,6 +13,8 @@ import {WarBonds} from '@/server/cards/conflict/WarBonds';
 import {EmergencyMobilization} from '@/server/cards/conflict/EmergencyMobilization';
 import {Barracks} from '@/server/cards/conflict/Barracks';
 import {MilitaryAcademy} from '@/server/cards/conflict/MilitaryAcademy';
+import {SurgicalStrike} from '@/server/cards/conflict/SurgicalStrike';
+import {CommandeerShipment} from '@/server/cards/conflict/CommandeerShipment';
 
 export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
   module: 'conflict',
@@ -32,5 +34,7 @@ export const CONFLICT_CARD_MANIFEST = new ModuleManifest({
     [CardName.EMERGENCY_MOBILIZATION]: {Factory: EmergencyMobilization},
     [CardName.BARRACKS]: {Factory: Barracks},
     [CardName.MILITARY_ACADEMY]: {Factory: MilitaryAcademy},
+    [CardName.SURGICAL_STRIKE]: {Factory: SurgicalStrike},
+    [CardName.COMMANDEER_SHIPMENT]: {Factory: CommandeerShipment},
   },
 });

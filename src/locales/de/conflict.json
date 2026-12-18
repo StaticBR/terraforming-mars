@@ -81,5 +81,11 @@
   "Gain 2 M€ for each Military tag you have, not counting this card.": "Erhalte 2 M€ für jedes Militärsymbol, das du hast, diese Karte nicht mitgezählt.",
   "Gain 3 temporary Defense for this generation and 2 troops.": "Erhalte 3 temporäre Verteidigung für diese Generation und 2 Truppen.",
   "Spend 1 steel to gain 2 troops.": "Zahle 1 Stahl, um 2 Truppen zu erhalten.",
-  "When you play a Military tag, including this, gain 1 troop.": "Wenn du ein Militärsymbol spielst, dieses eingeschlossen, erhalte 1 Truppe."
+  "When you play a Military tag, including this, gain 1 troop.": "Wenn du ein Militärsymbol spielst, dieses eingeschlossen, erhalte 1 Truppe.",
+  "Surgical Strike": "Gezielter Schlag",
+  "Commandeer Shipment": "Lieferung beschlagnahmen",
+  "Raid an opponent with +3 Attack. You may commit no troops.": "Überfalle einen Gegner mit +3 Angriff. Du darfst keine Truppen einsetzen.",
+  "Plunder an opponent with +1 Attack, stealing up to 4 titanium instead of the usual loot. You may commit no troops.": "Plündere einen Gegner mit +1 Angriff und klaue bis zu 4 Titan statt der üblichen Beute. Du darfst keine Truppen einsetzen.",
+  "+3 attack": "+3 Angriff",
+  "+1 attack": "+1 Angriff"
 }
