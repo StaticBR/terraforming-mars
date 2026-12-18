@@ -81,6 +81,12 @@ export interface ICard {
   getVictoryPoints(player: IPlayer, context?: GetVictoryPointsContext): number;
   /** Returns any dynamic influence value */
   getInfluenceBonus?: (player: IPlayer) => number;
+  /** The Attack this card adds to every raid by its owner, `player`. */
+  getRaidAttackBonus?(player: IPlayer): number;
+  /** The Defense this card adds when its owner, `player`, is raided. */
+  getRaidDefenseBonus?(player: IPlayer): number;
+  /** False if this card forbids its owner, `player`, to raid. */
+  canRaid?(player: IPlayer): boolean;
   /** Called when cards are played. Corps have a different callback */
   onCardPlayed?(player: IPlayer, card: ICard): PlayerInput | undefined | void;
   onCardPlayedByAnyPlayer?(thisCardOwner: IPlayer, card: ICard, activePlayer: IPlayer): PlayerInput | undefined | void;
