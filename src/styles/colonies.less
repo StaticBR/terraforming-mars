@@ -503,8 +503,11 @@ input[type="radio"]:checked + .colonies::after {
 // blockader's color and the ring around it is the blockaded player's.
 .colony-blockades {
   display: flex;
+  justify-content: flex-end;
   position: absolute;
-  margin: 12px 0 0 330px;
+  width: 400px;
+  margin: 12px 0 0 10px;
+  pointer-events: none;
   z-index: 3;
 }
 
