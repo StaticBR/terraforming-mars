@@ -8,7 +8,7 @@
       <div v-for="(visitor, idx) in colony.visitors" :key="idx" :class="'colonies-fleet colonies-fleet-'+ visitor"></div>
     </div>
 
-    <!-- Placeholder marker for each blockade: the attacker's color, bordered by the target's -->
+    <!-- Marker for each blockade: the attacker's bar across the blockaded player's ring -->
     <div v-if="colony.blockades.length > 0" class="colony-blockades">
       <div v-for="(blockade, idx) in colony.blockades" :key="idx" class="blockade-marker" :class="['blockade-marker--' + blockade.attacker, 'blockade-marker-target--' + blockade.target]" data-test="blockade"></div>
     </div>
