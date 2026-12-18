@@ -9,12 +9,12 @@ export class FortifyStandardProject extends StandardProjectCard {
   constructor() {
     super({
       name: CardName.FORTIFY_STANDARD_PROJECT,
-      cost: 10,
+      cost: 8,
       metadata: {
         cardNumber: '',
         renderData: CardRenderer.builder((b) =>
-          b.standardProject('Spend 10 M€ to increase your Defense 1 step.', (eb) => {
-            eb.megacredits(10).startAction.defense(1);
+          b.standardProject('Spend 8 M€ to increase your Defense 1 step.', (eb) => {
+            eb.megacredits(8).startAction.defense(1);
           }),
         ),
       },

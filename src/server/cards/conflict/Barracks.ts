@@ -14,15 +14,15 @@ export class Barracks extends ActionCard implements IProjectCard {
       cost: 11,
 
       action: {
-        spend: {steel: 1},
+        spend: {steel: 2},
         conflict: {troops: 2},
       },
 
       metadata: {
         cardNumber: 'RPC12',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 1 steel to gain 2 troops.', (eb) => {
-            eb.steel(1).startAction.troops(2);
+          b.action('Spend 2 steel to gain 2 troops.', (eb) => {
+            eb.steel(2).startAction.troops(2);
           });
         }),
       },

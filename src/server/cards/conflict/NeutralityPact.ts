@@ -14,7 +14,7 @@ export class NeutralityPact extends Card implements IProjectCard {
       name: CardName.NEUTRALITY_PACT,
       tags: [Tag.EARTH],
       cost: 10,
-      victoryPoints: 2,
+      victoryPoints: 1,
 
       metadata: {
         cardNumber: 'RPC17',

@@ -36,9 +36,9 @@ describe('NeutralityPact', () => {
     expect(strike.canPlay(player)).is.false;
   });
 
-  it('Is worth 2 VP', () => {
+  it('Is worth 1 VP', () => {
     const [/* game */, player] = testGame(2, {expansions: {conflict: true}});
 
-    expect(new NeutralityPact().getVictoryPoints(player)).eq(2);
+    expect(new NeutralityPact().getVictoryPoints(player)).eq(1);
   });
 });

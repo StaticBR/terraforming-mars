@@ -6,9 +6,9 @@ import {fakeCard} from '../../TestingUtils';
 
 describe('WarBonds', () => {
   for (const run of [
-    {tags: [], expected: 0},
-    {tags: [Tag.MILITARY, Tag.MILITARY, Tag.MILITARY], expected: 6},
-    {tags: [Tag.MILITARY, Tag.MILITARY, Tag.MILITARY, Tag.WILD], expected: 8},
+    {tags: [], expected: 3},
+    {tags: [Tag.MILITARY, Tag.MILITARY], expected: 9},
+    {tags: [Tag.MILITARY, Tag.MILITARY, Tag.MILITARY, Tag.WILD], expected: 15},
   ] as const) {
     it('play ' + JSON.stringify(run), () => {
       const [/* game */, player] = testGame(1, {expansions: {conflict: true}});

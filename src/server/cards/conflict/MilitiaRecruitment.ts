@@ -11,7 +11,7 @@ export class MilitiaRecruitment extends Card implements IProjectCard {
       type: CardType.AUTOMATED,
       name: CardName.MILITIA_RECRUITMENT,
       tags: [Tag.MILITARY, Tag.BUILDING],
-      cost: 8,
+      cost: 6,
 
       behavior: {
         conflict: {troopProduction: 1},

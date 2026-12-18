@@ -18,7 +18,7 @@ describe('Barracks', () => {
     expect(card.canAct(player)).is.true;
     card.action(player);
 
-    expect(player.steel).eq(1);
+    expect(player.steel).eq(0);
     expect(player.conflictData.troops).eq(2);
   });
 });

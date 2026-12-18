@@ -16,17 +16,18 @@ export class WarBonds extends Card implements IProjectCard {
       cost: 4,
 
       metadata: {
-        description: 'Gain 2 M€ for each Military tag you have, not counting this card.',
+        description: 'Gain 3 M€ for each Military tag you have, including this card.',
         cardNumber: 'RPC11',
         renderData: CardRenderer.builder((b) => {
-          b.megacredits(2).slash().tag(Tag.MILITARY);
+          b.megacredits(3).slash().tag(Tag.MILITARY);
         }),
       },
     });
   }
 
   public override bespokePlay(player: IPlayer) {
-    player.stock.add(Resource.MEGACREDITS, 2 * player.tags.count(Tag.MILITARY), {log: true, from: {card: this}});
+    // This card isn't in play yet, so its own tag is added.
+    player.stock.add(Resource.MEGACREDITS, 3 * (player.tags.count(Tag.MILITARY) + 1), {log: true, from: {card: this}});
     return undefined;
   }
 }
