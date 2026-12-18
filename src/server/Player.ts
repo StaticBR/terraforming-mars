@@ -72,6 +72,7 @@ import {ConflictPlayerData} from '@/common/conflict/ConflictPlayerData';
 import {DeltaProjectPlayerModel} from '../common/models/DeltaProjectPlayerModel';
 import {UnderworldExpansion} from './underworld/UnderworldExpansion';
 import {ConflictExpansion} from './conflict/ConflictExpansion';
+import {RaidDeferred} from './conflict/RaidDeferred';
 import {Counter} from './behavior/Counter';
 import {TRSource} from '../common/cards/TRSource';
 import {IParty} from './turmoil/parties/IParty';
@@ -1692,6 +1693,14 @@ export class Player implements IPlayer {
     const standardProjects = this.getStandardProjectOption();
     if (standardProjects.config?.enabled?.includes(true) || !headStartInEffect) {
       action.options.push(standardProjects);
+    }
+
+    // Raid
+    if (this.game.gameOptions.expansions.conflict) {
+      const raid = RaidDeferred.selectRaid(this);
+      if (raid !== undefined) {
+        action.options.push(raid);
+      }
     }
 
     // Pass. Head Start's actions can't be passed.

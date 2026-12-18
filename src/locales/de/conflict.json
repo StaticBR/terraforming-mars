@@ -24,5 +24,15 @@
   "Recruit:SP": "Rekrutieren",
   "Fortify:SP": "Befestigen",
   "Spend 8 M€ to increase your troop production 1 step.": "Bezahle 8 M€, um deine Truppenproduktion um 1 zu erhöhen.",
-  "Spend 10 M€ to increase your Defense 1 step.": "Bezahle 10 M€, um deine Verteidigung um 1 zu erhöhen."
+  "Spend 10 M€ to increase your Defense 1 step.": "Bezahle 10 M€, um deine Verteidigung um 1 zu erhöhen.",
+  "Raid": "Überfall",
+  "Plunder": "Plündern",
+  "Raid an opponent": "Einen Gegner überfallen",
+  "${0}: ${1} (Defense ${2})": "${0}: ${1} (Verteidigung ${2})",
+  "${0}: Commit troops against ${1} (Defense ${2})": "${0}: Truppen gegen ${1} einsetzen (Verteidigung ${2})",
+  "Commit troops": "Truppen einsetzen",
+  "Select what to steal from ${0}": "Wähle, was du von ${0} klaust",
+  "${0} raided ${1} (${2}): Attack ${3}, Defense ${4}": "${0} überfällt ${1} (${2}): Angriff ${3}, Verteidigung ${4}",
+  "The raid by ${0} on ${1} succeeded": "Der Überfall von ${0} auf ${1} ist gelungen",
+  "The raid by ${0} on ${1} failed": "Der Überfall von ${0} auf ${1} ist gescheitert"
 }

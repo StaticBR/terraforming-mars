@@ -1,3 +1,4 @@
+import {Resource} from '@/common/Resource';
 import {RaidType} from './RaidType';
 
 /** The top of the Defense track. Gains above it are lost. */
@@ -16,3 +17,18 @@ export const RAID_MARGINS: Readonly<Record<RaidType, number>> = {
   occupy: 3,
   liberate: 1,
 };
+
+/** Hostility the attacker gains from a successful raid. */
+export const RAID_HOSTILITY = 1;
+
+/** Temporary defense the target gains from a successful raid. */
+export const RAIDED_TEMPORARY_DEFENSE = 2;
+
+/** What Plunder may steal. The attacker takes one of these. */
+export const PLUNDER_LOOT: ReadonlyArray<{resource: Resource, amount: number}> = [
+  {resource: Resource.MEGACREDITS, amount: 5},
+  {resource: Resource.STEEL, amount: 3},
+  {resource: Resource.TITANIUM, amount: 2},
+  {resource: Resource.PLANTS, amount: 3},
+  {resource: Resource.HEAT, amount: 4},
+];
