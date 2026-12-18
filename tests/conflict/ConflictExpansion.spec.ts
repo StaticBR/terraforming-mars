@@ -64,6 +64,7 @@ describe('ConflictExpansion', () => {
 
       expect(breakdown.victoryPoints).eq(run.expected.victoryPoints);
       expect(breakdown.detailsCards).has.length(run.expected.rows);
+      expect(breakdown.negativeVP).eq(0);
     });
   }
 

@@ -88,7 +88,7 @@ export class ConflictExpansion {
   public static calculateVictoryPoints(player: IPlayer, builder: VictoryPointsBreakdownBuilder): void {
     const hostility = player.conflictData.hostility;
     if (hostility > 0) {
-      builder.setVictoryPoints('victoryPoints', hostility * HOSTILITY_VP, 'Hostility');
+      builder.setVictoryPoints('victoryPoints', hostility * HOSTILITY_VP, 'Hostility', undefined, /* bribable= */ false);
     }
   }
 
