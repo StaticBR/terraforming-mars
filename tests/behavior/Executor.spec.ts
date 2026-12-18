@@ -1208,6 +1208,24 @@ describe('Executor', () => {
     ]);
   });
 
+  for (const run of [
+    {conflict: {troops: 2}, expected: {data: {troops: 2}, log: 'blue gained 2 troop(s)'}},
+    {conflict: {troops: {tag: Tag.MILITARY}}, expected: {data: {troops: 3}, log: 'blue gained 3 troop(s)'}},
+    {conflict: {troopProduction: 1}, expected: {data: {troopProduction: 1}, log: 'blue gained 1 troop production'}},
+    {conflict: {defense: 4}, expected: {data: {defense: 4}, log: 'blue gained 4 Defense'}},
+    {conflict: {temporaryDefense: 3}, expected: {data: {temporaryDefense: 3}, log: 'blue gained 3 temporary defense'}},
+  ]) {
+    it('conflict ' + JSON.stringify(run.conflict), () => {
+      player.tagsForTest = {military: 3};
+      const initial = {...player.conflictData};
+
+      executor.execute({conflict: run.conflict}, player, fake);
+
+      expect(player.conflictData).deep.eq({...initial, ...run.expected.data});
+      expect(formatMessage(game.gameLog[game.gameLog.length - 1])).eq(run.expected.log);
+    });
+  }
+
   const logRuns = [
     {log: 'Hello', expected: {message: 'Hello', formatted: 'Hello'}},
     {

@@ -31,6 +31,7 @@ import {IdentifySpacesDeferred} from '../underworld/IdentifySpacesDeferred';
 import {ClaimSpacesDeferred} from '../underworld/ClaimSpacesDeferred';
 import {ExcavateSpacesDeferred} from '../underworld/ExcavateSpacesDeferred';
 import {UnderworldExpansion} from '../underworld/UnderworldExpansion';
+import {ConflictExpansion} from '../conflict/ConflictExpansion';
 import {SelectResource} from '../inputs/SelectResource';
 import {RemoveResourcesFromCard} from '../deferredActions/RemoveResourcesFromCard';
 import {isIProjectCard} from '../cards/IProjectCard';
@@ -713,6 +714,22 @@ export class Executor implements BehaviorExecutor {
         if (isIProjectCard(card)) {
           card.generationUsed = player.game.generation;
         }
+      }
+    }
+
+    if (behavior.conflict !== undefined) {
+      const conflict = behavior.conflict;
+      if (conflict.troops !== undefined) {
+        ConflictExpansion.addTroops(player, ctx.count(conflict.troops), {log: true});
+      }
+      if (conflict.troopProduction !== undefined) {
+        ConflictExpansion.addTroopProduction(player, conflict.troopProduction, {log: true});
+      }
+      if (conflict.defense !== undefined) {
+        ConflictExpansion.addDefense(player, conflict.defense, {log: true});
+      }
+      if (conflict.temporaryDefense !== undefined) {
+        ConflictExpansion.addTemporaryDefense(player, conflict.temporaryDefense, {log: true});
       }
     }
 

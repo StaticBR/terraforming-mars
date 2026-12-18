@@ -188,6 +188,15 @@ export type Behavior = {
     markThisGeneration?: NoAttributes,
   },
 
+  /** Gain troops, troop production and Defense. Values can't be negative. */
+  conflict?: {
+    troops?: Countable,
+    troopProduction?: number,
+    defense?: number,
+    /** Defense that lasts until the end of the generation. */
+    temporaryDefense?: number,
+  },
+
   /**
    * Log a message using a parameterized string replacement. This is not a normal template.
    *
