@@ -83,6 +83,9 @@ export const CardRenderItemType = {
   DEFENSE: 'defense',
   HOSTILITY: 'hostility',
   RAID: 'raid',
+
+  // Delta Project
+  DELTA_PROJECT: 'delta-project',
 } as const;
 
 export type CardRenderItemType = typeof CardRenderItemType[keyof typeof CardRenderItemType];

@@ -448,7 +448,7 @@
                   <div>
                     <div :class="'form-group col6 create-game-player '+getPlayerContainerColorClass(newPlayer.color)">
                       <div v-if="!requiresLogin">
-                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" v-model="newPlayer.name">
+                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" :maxlength="constants.MAX_PLAYER_NAME_LENGTH" v-model="newPlayer.name">
                       </div>
                       <div class="create-game-page-color-row">
                         <template v-for="color in PLAYER_COLORS" :key="color">
@@ -1076,7 +1076,7 @@ export default defineComponent({
             return response.text().then((res) => new Error(res));
           });
         if (gameData === undefined) {
-          alert(this.$t('Game id ' + this.clonedGameId + ' not found'));
+          alert(translateTextWithParams('Game id ${0} not found', [this.clonedGameId ?? '']));
           return undefined;
         }
         if (gameData instanceof Error) {

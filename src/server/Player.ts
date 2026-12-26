@@ -1150,7 +1150,7 @@ export class Player implements IPlayer {
   }
 
   private fundAward(award: IAward): PlayerInput {
-    return new SelectOption(award.name, 'Fund - ' + '(' + award.name + ')').andThen(() => {
+    return new SelectOption(award.name, message('Fund - (${0})', (b) => b.award(award))).andThen(() => {
       this.game.defer(new SelectPaymentDeferred(this, this.awardFundingCost(), {title: 'Select how to pay for award'}));
       this.game.fundAward(this, award);
       return undefined;
@@ -1506,9 +1506,8 @@ export class Player implements IPlayer {
       //   all 3 Awards are claimed before starting your turn as Vitor), you can skip this and
       //   proceed with other actions instead.
       // This code just uses "must skip" instead of "can skip".
-      const vitor = this.tableau.get(CardName.VITOR);
-      if (vitor !== undefined && this.game.allAwardsFunded()) {
-        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card !== vitor);
+      if (this.game.allAwardsFunded()) {
+        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card.name !== CardName.VITOR);
       }
 
       if (this.pendingInitialActions.length > 0) {
@@ -1593,7 +1592,7 @@ export class Player implements IPlayer {
     if (claimableMilestones.length > 0) {
       const milestoneOption = new OrOptions().setTitle('Claim a milestone');
       milestoneOption.options = claimableMilestones.map(
-        (milestone) => new SelectOption(milestone.name, 'Claim - ' + '('+ milestone.name + ')').andThen(() => {
+        (milestone) => new SelectOption(milestone.name, message('Claim - (${0})', (b) => b.milestone(milestone))).andThen(() => {
           this.claimMilestone(milestone);
           return undefined;
         }));
@@ -1628,10 +1627,7 @@ export class Player implements IPlayer {
     }
 
     // Turmoil
-    const turmoilInput = TurmoilHandler.partyAction(this);
-    if (turmoilInput !== undefined) {
-      action.options.push(turmoilInput);
-    }
+    action.options.push(...TurmoilHandler.partyActions(this));
 
     // Action cards
     const playableActionCards = this.getPlayableActionCards();
